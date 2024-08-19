@@ -1,0 +1,10 @@
+# database configuration
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=argel
+    username: B2M-IT/mli
+    password: 50185440Med*
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    show-sql: true
+
