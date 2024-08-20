@@ -1,9 +1,9 @@
 # database configuration
 spring:
   datasource:
-    url: jdbc:sqlserver://localhost:1433;databaseName=argel
-    username: B2M-IT/mli
-    password: 50185440Med*
+    url: jdbc:sqlserver://localhost:1433;database=argel
+    username: sa
+    password: chdoulab2m-IT
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     show-sql: true
