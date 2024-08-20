@@ -1,23 +1,38 @@
 import { Component } from '@angular/core';
-import { LayoutService } from 'src/app/layout/service/app.layout.service';
+import { AuthService } from '../auth.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
-    styles: [`
-        :host ::ng-deep .pi-eye,
-        :host ::ng-deep .pi-eye-slash {
-            transform:scale(1.6);
-            margin-right: 1rem;
-            color: var(--primary-color) !important;
-        }
-    `]
+    styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+    username: string = '';
+    password: string = '';
+    errorMessage: string | null = null; 
 
-    valCheck: string[] = ['remember'];
+    constructor(private authService: AuthService, private router: Router) {}
 
-    password!: string;
+    onLogin() {
+        this.authService.login(this.username, this.password).subscribe({
+            next: (response) => {
+                console.log('Login successful', response);
+                this.router.navigate(['/dashboard']);
+                this.errorMessage = null;
+            },
+            error: (error) => {
+                console.error('Login failed', error);
 
-    constructor(public layoutService: LayoutService) { }
+
+                if (error.status === 401) {
+                    this.errorMessage = 'E-mail ou mot de passe incorrect.';
+                } else if (error.status === 0) {
+                    this.errorMessage = 'Problème de connexion avec le serveur.';
+                } else {
+                    this.errorMessage = 'Erreur inattendue, veuillez réessayer.';
+                }
+            }
+        });
+    }
 }
