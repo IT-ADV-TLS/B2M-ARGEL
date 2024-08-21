@@ -1,8 +1,25 @@
 <div class="grid">
     <div class="col-12">
         <div class="card">
-            <h4>Empty Page</h4>
-            <p>This is your empty page template to start building beautiful applications.</p>
+            <p-tabView>
+                <p-tabPanel header="Recherche I">
+                    <p>Code client:</p>
+                    <input placeholder="Code client" pInputText class="lg:w-50rem mb-3" style="padding:1rem">
+                    <div class="mt-1"></div>
+                    <button pButton pRipple label="Rechercher" class="lg:w-10rem p-3" ></button>
+                </p-tabPanel>
+                <p-tabPanel header="Recherche II">
+                    <p>Numéro de téléphone:</p>
+                    <input placeholder="Numéro de téléphone" pInputText class="lg:w-50rem mb-3" style="padding:1rem">
+                    <p>Nom du client:</p>
+                    <input placeholder="Nom du client" pInputText class="lg:w-50rem mb-3" style="padding:1rem">
+                    <p>Code postal:</p>
+                    <input placeholder="Code postal" pInputText class="lg:w-50rem mb-3" style="padding:1rem">
+                    <div class="mt-1"></div>
+                    <button pButton pRipple label="Rechercher" class="lg:w-10rem p-3" ></button>
+                </p-tabPanel>
+            </p-tabView>
         </div>
     </div>
 </div>
+

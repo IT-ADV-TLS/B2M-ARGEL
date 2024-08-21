@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 export class LoginComponent {
     username: string = '';
     password: string = '';
-    errorMessage: string | null = null; 
+    errorMessage: string | null = null;
 
     constructor(private authService: AuthService, private router: Router) {}
 
@@ -26,13 +26,14 @@ export class LoginComponent {
 
 
                 if (error.status === 401) {
-                    this.errorMessage = 'E-mail ou mot de passe incorrect.';
+                    this.errorMessage = 'Nom d utilisateur ou mot de passe incorrect.';
                 } else if (error.status === 0) {
                     this.errorMessage = 'Problème de connexion avec le serveur.';
                 } else {
                     this.errorMessage = 'Erreur inattendue, veuillez réessayer.';
                 }
             }
+
         });
     }
 }

@@ -9,6 +9,8 @@ import { ButtonModule } from 'primeng/button';
 import { StyleClassModule } from 'primeng/styleclass';
 import { PanelMenuModule } from 'primeng/panelmenu';
 import { DashboardsRoutingModule } from './dashboard-routing.module';
+import {InputTextModule} from "primeng/inputtext";
+import {TabViewModule} from "primeng/tabview";
 
 @NgModule({
     imports: [
@@ -20,7 +22,9 @@ import { DashboardsRoutingModule } from './dashboard-routing.module';
         StyleClassModule,
         PanelMenuModule,
         ButtonModule,
-        DashboardsRoutingModule
+        DashboardsRoutingModule,
+        InputTextModule,
+        TabViewModule
     ],
     declarations: [DashboardComponent]
 })
