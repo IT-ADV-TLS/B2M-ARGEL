@@ -17,9 +17,26 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Home',
                 items: [
-                    { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard'] }
+                    {label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard']}
                 ]
             },
+            {
+                label: 'Administration',
+                icon: 'pi pi-fw pi-briefcase',
+                items: [
+                    {
+                        label: 'Paramétres',
+                        icon: 'pi pi-cog',
+                        items: [
+                            {
+                                label: 'Utilisateur',
+                                icon: 'pi pi-fw pi-user',
+                                routerLink: ['/uikit/table']
+                            }
+                        ]
+                    }
+                ]
+            }
             // {
             //     label: 'UI Components',
             //     items: [

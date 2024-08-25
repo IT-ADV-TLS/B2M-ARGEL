@@ -1,32 +1,57 @@
 import { Component } from '@angular/core';
+import { UserService } from './user.service';
+import {Router} from "@angular/router";
+import { MatSnackBar } from '@angular/material/snack-bar';
+
+
 
 @Component({
-    templateUrl: './formlayoutdemo.component.html'
+    selector: 'app-formlayoutdemo',
+    templateUrl: './formlayoutdemo.component.html',
+    styleUrls: ['./formlayoutdemo.component.css']
 })
 export class FormLayoutDemoComponent {
-
-    selectedState: any = null;
-
-    states: any[] = [
-        {name: 'Arizona', code: 'Arizona'},
-        {name: 'California', value: 'California'},
-        {name: 'Florida', code: 'Florida'},
-        {name: 'Ohio', code: 'Ohio'},
-        {name: 'Washington', code: 'Washington'}
-    ];
-
+    user = {
+        firstName: '',
+        lastName: '',
+        username: '',
+        password: '',
+        role: null
+    };
     dropdownItems = [
-        { name: 'Option 1', code: 'Option 1' },
-        { name: 'Option 2', code: 'Option 2' },
-        { name: 'Option 3', code: 'Option 3' }
+        { name: 'Admin', code: 'ADMIN' },
+        { name: 'Agent', code: 'AGENT' }
     ];
 
-    cities1: any[] = [];
+    constructor(private userService: UserService,
+                private router: Router,
+                private snackBar: MatSnackBar) {}
 
-    cities2: any[] = [];
+    saveUser() {
+        console.log('Sending user data:', this.user);
+        this.userService.createUser(this.user).subscribe(
+            response => {
+                console.log('User created successfully', response);
+                this.snackBar.open('Utilisateur créé avec succès.', 'Fermer', {
+                    duration: 2000,
+                });
 
-    city1: any = null;
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            },
+            error => {
+                console.error('Error creating user', error);
+                this.snackBar.open('Erreur lors de la création de l\'utilisateur.', 'Fermer', {
+                    duration: 2000,
+                });
+            }
+        );
+    }
 
-    city2: any = null;
+    retour() {
+        this.router.navigate(['/uikit/table']);
+    }
+
 
 }
