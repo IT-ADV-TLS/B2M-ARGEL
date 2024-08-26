@@ -14,6 +14,7 @@ import { MultiSelectModule } from "primeng/multiselect";
 import { InputTextareaModule } from "primeng/inputtextarea";
 import { InputTextModule } from "primeng/inputtext";
 import {PasswordModule} from "primeng/password";
+import {ToastModule} from "primeng/toast";
 
 @NgModule({
     imports: [
@@ -30,7 +31,8 @@ import {PasswordModule} from "primeng/password";
         MultiSelectModule,
         InputTextareaModule,
         InputTextModule,
-        PasswordModule
+        PasswordModule,
+        ToastModule
     ],
 	declarations: [FormLayoutDemoComponent]
 })

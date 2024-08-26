@@ -1,105 +1,99 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { Component, OnInit} from '@angular/core';
+import {MessageService} from 'primeng/api';
 import { Product } from '../../api/product';
 import { ProductService } from '../../service/product.service';
-import { Subscription, debounceTime } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
+import {Table} from "primeng/table";
+import {MultiSelect} from "primeng/multiselect";
+import {Commande} from "../../api/commande";
+import {Router} from "@angular/router";
 
 @Component({
     templateUrl: './dashboard.component.html',
+    providers: [MessageService]
 })
-export class DashboardComponent implements OnInit, OnDestroy {
+export class DashboardComponent implements OnInit {
 
-    items!: MenuItem[];
+    productDialog: boolean = false;
+    productList: boolean = false;
+    categorieList: String[] = [];
+    commande: Commande = {};
+    selectedProducts: Product[] = [];
+    filteredProducts: Product[] = [];
+    submitted: boolean = false;
+
+    tournees = [
+        { name: 'Tournée 1' },
+        { name: 'Tournée 2' }
+    ];
+
+    reglements = [
+        { name: 'Cash' },
+        { name: 'Credit Card' }
+    ];
+
+    etats = [
+        { name: 'En cours' },
+        { name: 'Livré' }
+    ];
 
     products!: Product[];
 
-    chartData: any;
 
-    chartOptions: any;
+    constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService, private router: Router) {
 
-    subscription!: Subscription;
-
-    constructor(private productService: ProductService, public layoutService: LayoutService) {
-        this.subscription = this.layoutService.configUpdate$
-        .pipe(debounceTime(25))
-        .subscribe((config) => {
-            this.initChart();
-        });
     }
 
     ngOnInit() {
-        this.initChart();
-        this.productService.getProductsSmall().then(data => this.products = data);
-
-        this.items = [
-            { label: 'Add New', icon: 'pi pi-fw pi-plus' },
-            { label: 'Remove', icon: 'pi pi-fw pi-minus' }
-        ];
     }
 
-    initChart() {
-        const documentStyle = getComputedStyle(document.documentElement);
-        const textColor = documentStyle.getPropertyValue('--text-color');
-        const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
-        const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
+    openNew() {
+        this.submitted = false;
+        this.productDialog = true;
+    }
 
-        this.chartData = {
-            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-            datasets: [
-                {
-                    label: 'First Dataset',
-                    data: [65, 59, 80, 81, 56, 55, 40],
-                    fill: false,
-                    backgroundColor: documentStyle.getPropertyValue('--bluegray-700'),
-                    borderColor: documentStyle.getPropertyValue('--bluegray-700'),
-                    tension: .4
-                },
-                {
-                    label: 'Second Dataset',
-                    data: [28, 48, 40, 19, 86, 27, 90],
-                    fill: false,
-                    backgroundColor: documentStyle.getPropertyValue('--green-600'),
-                    borderColor: documentStyle.getPropertyValue('--green-600'),
-                    tension: .4
-                }
-            ]
-        };
 
-        this.chartOptions = {
-            plugins: {
-                legend: {
-                    labels: {
-                        color: textColor
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: textColorSecondary
-                    },
-                    grid: {
-                        color: surfaceBorder,
-                        drawBorder: false
-                    }
-                },
-                y: {
-                    ticks: {
-                        color: textColorSecondary
-                    },
-                    grid: {
-                        color: surfaceBorder,
-                        drawBorder: false
-                    }
+    hideDialog() {
+        this.productDialog = false;
+        this.submitted = false;
+    }
+
+
+    onGlobalFilter(table: Table, event: Event) {
+        table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
+    }
+
+    getProduits() {
+        this.productService.getProductsByTournee().subscribe((data: any) => {
+            this.products = data;
+            this.filteredProducts = this.products;
+            for (let product of this.products) {
+                if (product.categorie && this.categorieList.indexOf(product.categorie) === -1) {
+                    this.categorieList.push(product.categorie);
                 }
             }
-        };
+            this.productList = true;
+            console.log(this.categorieList);
+        });
     }
 
-    ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
+    filterByCategorie(categories: MultiSelect) {
+        if(categories.value.length === 0) {
+            this.filteredProducts = this.products;
+            return;
+        } else {
+            for (let category of categories.value) {
+                this.filteredProducts = this.products.filter((product: Product) => product.categorie === category);
+            }
         }
+    }
+
+    continuer() {
+        this.commande.produits = this.selectedProducts;
+        this.commande.produits.forEach((product: Product) => {
+            product.quantite = 1;
+        });
+        console.log(this.commande);
+        this.router.navigate(['/dashboard/commande-detail'], { state: {commande: this.commande}});
     }
 }

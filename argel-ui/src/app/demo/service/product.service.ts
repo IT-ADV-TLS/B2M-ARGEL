@@ -34,4 +34,8 @@ export class ProductService {
             .then(res => res.data as Product[])
             .then(data => data);
     }
+
+    getProductsByTournee() {
+        return this.http.get<any>('http://localhost:8080/api/products/all')
+    }
 }

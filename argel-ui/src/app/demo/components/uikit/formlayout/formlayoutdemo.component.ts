@@ -2,13 +2,15 @@ import { Component } from '@angular/core';
 import { UserService } from './user.service';
 import {Router} from "@angular/router";
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {MessageService} from "primeng/api";
 
 
 
 @Component({
     selector: 'app-formlayoutdemo',
     templateUrl: './formlayoutdemo.component.html',
-    styleUrls: ['./formlayoutdemo.component.css']
+    styleUrls: ['./formlayoutdemo.component.css'],
+    providers: [MessageService]
 })
 export class FormLayoutDemoComponent {
     user = {
@@ -25,6 +27,7 @@ export class FormLayoutDemoComponent {
 
     constructor(private userService: UserService,
                 private router: Router,
+                private messageService: MessageService,
                 private snackBar: MatSnackBar) {}
 
     saveUser() {
@@ -32,19 +35,14 @@ export class FormLayoutDemoComponent {
         this.userService.createUser(this.user).subscribe(
             response => {
                 console.log('User created successfully', response);
-                this.snackBar.open('Utilisateur créé avec succès.', 'Fermer', {
-                    duration: 2000,
-                });
-
+                this.messageService.add({severity:'success', summary:'Succès', detail:'Utilisateur créé avec succès'});
                 setTimeout(() => {
                     window.location.reload();
                 }, 2000);
             },
             error => {
                 console.error('Error creating user', error);
-                this.snackBar.open('Erreur lors de la création de l\'utilisateur.', 'Fermer', {
-                    duration: 2000,
-                });
+                this.messageService.add({severity:'error', summary:'Erreur', detail:'Erreur lors de la création de l\'utilisateur'});
             }
         );
     }

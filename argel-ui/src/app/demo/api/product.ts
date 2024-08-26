@@ -3,14 +3,14 @@ interface InventoryStatus {
     value: string;
 }
 export interface Product {
-    id?: string;
-    code?: string;
-    name?: string;
-    description?: string;
-    price?: number;
-    quantity?: number;
-    inventoryStatus?: InventoryStatus;
-    category?: string;
-    image?: string;
-    rating?: number;
+    ref?: string;
+    libelle?: string;
+    prix?: number;
+    categorie?: string;
+    annee?: number;
+    codePeriode?: number;
+    catalogue?: number;
+    debut?: Date;
+    fin?: Date;
+    quantite?: number;
 }

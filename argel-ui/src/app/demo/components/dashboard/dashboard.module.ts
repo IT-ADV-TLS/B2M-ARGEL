@@ -11,6 +11,23 @@ import { PanelMenuModule } from 'primeng/panelmenu';
 import { DashboardsRoutingModule } from './dashboard-routing.module';
 import {InputTextModule} from "primeng/inputtext";
 import {TabViewModule} from "primeng/tabview";
+import {CalendarModule} from "primeng/calendar";
+import {DropdownModule} from "primeng/dropdown";
+import {InputNumberModule} from "primeng/inputnumber";
+import {InputGroupAddonModule} from "primeng/inputgroupaddon";
+import {InputGroupModule} from "primeng/inputgroup";
+import {CardModule} from "primeng/card";
+import {InputTextareaModule} from "primeng/inputtextarea";
+import {RatingModule} from "primeng/rating";
+import {RippleModule} from "primeng/ripple";
+import {ToolbarModule} from "primeng/toolbar";
+import {FileUploadModule} from "primeng/fileupload";
+import {PanelModule} from "primeng/panel";
+import {DialogModule} from "primeng/dialog";
+import {RadioButtonModule} from "primeng/radiobutton";
+import {DividerModule} from "primeng/divider";
+import {MultiSelectModule} from "primeng/multiselect";
+import {CommandeDetailComponent} from "./commande-detail/commande-detail.component";
 
 @NgModule({
     imports: [
@@ -24,7 +41,24 @@ import {TabViewModule} from "primeng/tabview";
         ButtonModule,
         DashboardsRoutingModule,
         InputTextModule,
-        TabViewModule
+        TabViewModule,
+        CalendarModule,
+        DropdownModule,
+        InputNumberModule,
+        InputGroupAddonModule,
+        InputGroupModule,
+        CardModule,
+        InputTextareaModule,
+        RatingModule,
+        RippleModule,
+        ToolbarModule,
+        FileUploadModule,
+        PanelModule,
+        DialogModule,
+        RadioButtonModule,
+        DividerModule,
+        MultiSelectModule,
+        CommandeDetailComponent
     ],
     declarations: [DashboardComponent]
 })

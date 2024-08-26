@@ -3,16 +3,21 @@ spring:
   datasource:
     url: jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true;databaseName=argel
     username: sa
-    password: chdoulab2m-IT
+    password: 50185440Med*
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
       ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     properties:
       hibernate:
         dialect: org.hibernate.dialect.SQLServerDialect
         format_sql: true
         show_sql: true
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP_WITH_TIMEZONE
+
 # JWT configuration
 jwt:
   secret: yourSecretKey
