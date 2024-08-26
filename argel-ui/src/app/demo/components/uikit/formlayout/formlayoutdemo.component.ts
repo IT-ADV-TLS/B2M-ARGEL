@@ -53,5 +53,13 @@ export class FormLayoutDemoComponent {
         this.router.navigate(['/uikit/table']);
     }
 
+    isFormValid(): boolean {
+        return this.user.lastName.trim() !== '' &&
+            this.user.firstName.trim() !== '' &&
+            this.user.username.trim() !== '' &&
+            this.user.password.trim() !== '' &&
+            this.user.role !== null;
+    }
+
 
 }
