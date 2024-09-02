@@ -104,7 +104,7 @@ public class UserService {
         return false;
     }
 
-    public boolean existsByUsername(String username) {
+    public boolean usernameExists(String username) {
         return userRepository.existsByUsername(username);
     }
 }

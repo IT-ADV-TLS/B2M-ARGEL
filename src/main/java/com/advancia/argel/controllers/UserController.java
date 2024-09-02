@@ -19,9 +19,14 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<Void> createUser(@RequestBody UserDto userDto) {
+        if (userService.usernameExists(userDto.getUsername())) {
+            // Retourner une réponse d'erreur si le nom d'utilisateur existe déjà
+            return ResponseEntity.status(HttpStatus.CONFLICT).build(); // 409 Conflict
+        }
         userService.createUser(userDto);
         return ResponseEntity.noContent().build();
     }
+
 
     @GetMapping("/check")
     public ResponseEntity<Void> checkUsersExistence() {
@@ -61,9 +66,4 @@ public class UserController {
         }
     }
 
-    @GetMapping("/users/exists")
-    public ResponseEntity<Boolean> checkUsernameExists(@RequestParam String username) {
-        boolean exists = userService.existsByUsername(username);
-        return ResponseEntity.ok(exists);
-    }
 }

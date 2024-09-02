@@ -75,29 +75,24 @@ export class UtilisateurComponent implements OnInit {
                 }
             );
         } else {
-            this.userService.checkUsernameExists(this.user.username).subscribe(exists => {
-                if (exists) {
-                    this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Le nom d\'utilisateur existe déjà.' });
-                    return;
-                }
-
-                this.userService.createUser(this.user).subscribe(
-                    response => {
-                        console.log('User created successfully', response);
-                        this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur créé avec succès' });
-                        this.router.navigate(['/parametre/listeUtilisateur']);
-                    },
-                    error => {
+            this.userService.createUser(this.user).subscribe(
+                response => {
+                    console.log('User created successfully', response);
+                    this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur créé avec succès' });
+                    this.router.navigate(['/parametre/listeUtilisateur']);
+                },
+                error => {
+                    if (error.status === 409) {
+                        this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Le nom d\'utilisateur existe déjà.' });
+                    } else {
                         console.error('Error creating user', error);
                         this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Erreur lors de la création de l\'utilisateur' });
                     }
-                );
-            }, error => {
-                console.error('Error checking username existence', error);
-                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Le nom d\'utilisateur existe déjà.' });
-            });
+                }
+            );
         }
     }
+
 
 
 

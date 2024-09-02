@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
@@ -56,12 +56,5 @@ export class UserService {
         );
     }
 
-    checkUsernameExists(username: string): Observable<boolean> {
-        return this.http.get<boolean>(`${this.apiUrl}/exists?username=${username}`).pipe(
-            catchError(error => {
-                console.error('Error checking username existence:', error);
-                return throwError(error);
-            })
-        );
-    }
+
 }
