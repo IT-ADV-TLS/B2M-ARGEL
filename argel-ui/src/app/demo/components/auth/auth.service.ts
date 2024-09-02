@@ -1,13 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService {
-    private isLoggedIn = false;
     private apiUrl = 'http://localhost:8080/api/auth/login';
+    private tokenKey = 'authToken';
+    private roleKey = 'userRole';
+    private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
 
     constructor(private http: HttpClient) { }
 
@@ -16,15 +19,51 @@ export class AuthService {
         const body = new URLSearchParams();
         body.set('username', username);
         body.set('password', password);
-        this.isLoggedIn = true;
-        return this.http.post(this.apiUrl, body.toString(), { headers });
+
+        return this.http.post<any>(this.apiUrl, body.toString(), { headers }).pipe(
+            tap(response => {
+                this.saveToken(response.token);
+                this.saveRole(response.user.role);
+            })
+        );
+    }
+
+    saveToken(token: string): void {
+        console.log('Saving token:', token);
+        localStorage.setItem(this.tokenKey, token);
+        this.isLoggedInSubject.next(true);
+    }
+
+    getToken(): string | null {
+        const token = localStorage.getItem(this.tokenKey);
+        console.log('Retrieved token:', token);
+        return token;
+    }
+
+    removeToken(): void {
+        localStorage.removeItem(this.tokenKey);
+        localStorage.removeItem(this.roleKey);
+        this.isLoggedInSubject.next(false);
     }
 
     logout(): void {
-        this.isLoggedIn = false;
+        this.removeToken();
     }
 
-    isAuthenticated(): boolean {
-        return this.isLoggedIn;
+    isAuthenticated(): Observable<boolean> {
+        return this.isLoggedInSubject.asObservable();
+    }
+
+    getUserRole(): string | null {
+        return localStorage.getItem(this.roleKey);
+    }
+
+    private hasToken(): boolean {
+        return !!localStorage.getItem(this.tokenKey);
+    }
+
+    private saveRole(role: string): void {
+        console.log('Saving role:', role); // Debugging line
+        localStorage.setItem(this.roleKey, role);
     }
 }

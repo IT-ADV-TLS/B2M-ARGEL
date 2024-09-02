@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FormLayoutDemoComponent } from './formlayoutdemo.component';
-import { FormLayoutDemoRoutingModule } from './formlayoutdemo-routing.module';
+import {FormLayoutRoutingModule} from './formlayoutdemo-routing.module';
 import { AutoCompleteModule } from "primeng/autocomplete";
 import { CalendarModule } from "primeng/calendar";
 import { ChipsModule } from "primeng/chips";
@@ -15,12 +15,12 @@ import { InputTextareaModule } from "primeng/inputtextarea";
 import { InputTextModule } from "primeng/inputtext";
 import {PasswordModule} from "primeng/password";
 import {ToastModule} from "primeng/toast";
+import {CheckboxModule} from "primeng/checkbox";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        FormLayoutDemoRoutingModule,
         AutoCompleteModule,
         CalendarModule,
         ChipsModule,
@@ -32,8 +32,12 @@ import {ToastModule} from "primeng/toast";
         InputTextareaModule,
         InputTextModule,
         PasswordModule,
-        ToastModule
+        FormLayoutRoutingModule,
+        ToastModule,
+        CheckboxModule
+
     ],
 	declarations: [FormLayoutDemoComponent]
 })
 export class FormLayoutDemoModule { }
+

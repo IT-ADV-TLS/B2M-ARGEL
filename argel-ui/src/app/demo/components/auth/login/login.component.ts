@@ -18,12 +18,12 @@ export class LoginComponent {
         this.authService.login(this.username, this.password).subscribe({
             next: (response) => {
                 console.log('Login successful', response);
+                this.authService.saveToken(response.token); // Sauvegarde le jeton JWT
                 this.router.navigate(['/dashboard']);
                 this.errorMessage = null;
             },
             error: (error) => {
                 console.error('Login failed', error);
-
 
                 if (error.status === 401) {
                     this.errorMessage = 'Nom d utilisateur ou mot de passe incorrect.';
@@ -33,7 +33,6 @@ export class LoginComponent {
                     this.errorMessage = 'Erreur inattendue, veuillez réessayer.';
                 }
             }
-
         });
     }
 }

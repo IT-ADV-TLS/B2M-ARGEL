@@ -2,21 +2,26 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { Router } from "@angular/router";
 import { UserService } from '../formlayout/user.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import {MessageService} from "primeng/api";
 
 
 @Component({
     templateUrl: './tabledemo.component.html',
-    styleUrls: ['./tabledemo.component.css']
+    styleUrls: ['./tabledemo.component.css'],
+    providers: [MessageService]
 })
 export class TableDemoComponent implements OnInit {
 
     users: any[] = [];
     filteredUsers: any[] = [];
+    msg: string;
 
     @ViewChild('dt1') dt1!: Table;
 
-    constructor(private userService: UserService, private snackBar: MatSnackBar, private router: Router) {}
+    constructor(private userService: UserService,
+                private messageService: MessageService,
+                private router: Router) {
+    }
 
     ngOnInit(): void {
         this.loadUsers();
@@ -41,26 +46,21 @@ export class TableDemoComponent implements OnInit {
 
 
     deleteUser(userId: number) {
-        console.log('ID de l’utilisateur à supprimer:', userId);
         this.userService.deleteUser(userId).subscribe(
-            () => {
-                this.users = this.users.filter(user => user.id !== userId);
+        response => {
+            this.messageService.add({severity:'success', summary:'Succès', detail:'Utilisateur créé avec succès\''});
+            this.loadUsers();
 
-                this.snackBar.open('Utilisateur supprimé avec succès.', 'Fermer', {
-                    duration: 2000,
-                });
-
-                setTimeout(() => {
-                    window.location.reload();
-                }, 2000);
+        },
+            error => {
+                this.messageService.add({severity:'error', summary:'Erreur', detail:'Erreur lors de la création de l\'utilisateur.'});
             },
-            (error) => {
-                console.error('Erreur lors de la suppression de l\'utilisateur:', error);
-                this.snackBar.open('Erreur lors de la suppression de l\'utilisateur.', 'Fermer', {
-                    duration: 2000,
-                });
-            }
-        );
+    )
     }
+
+    onEditUser(user: any) {
+        this.router.navigate(['/uikit/formlayout', user.id]);
+    }
+
 
 }

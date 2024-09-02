@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Injectable({
     providedIn: 'root'
@@ -11,17 +12,56 @@ export class UserService {
     constructor(private http: HttpClient) {}
 
     createUser(user: any): Observable<any> {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json'
-        });
-        return this.http.post<any>(this.apiUrl, user, { headers });
+        return this.http.post<any>(this.apiUrl, user).pipe(
+            catchError(error => {
+                console.error('Error creating user:', error);
+                return throwError(error);
+            })
+        );
     }
 
     getUsers(): Observable<any[]> {
-        return this.http.get<any[]>(this.apiUrl);
+        return this.http.get<any[]>(this.apiUrl).pipe(
+            catchError(error => {
+                console.error('Error fetching users:', error);
+                return throwError(error);
+            })
+        );
+    }
+
+    getUserById(userId: number): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl}/${userId}`).pipe(
+            catchError(error => {
+                console.error('Error fetching user by ID:', error);
+                return throwError(error);
+            })
+        );
+    }
+
+    updateUser(user: any): Observable<any> {
+        return this.http.put<any>(`${this.apiUrl}/${user.id}`, user).pipe(
+            catchError(error => {
+                console.error('Error updating user:', error);
+                return throwError(error);
+            })
+        );
     }
 
     deleteUser(userId: number): Observable<void> {
-        return this.http.delete<void>(`${this.apiUrl}/${userId}`);
+        return this.http.delete<void>(`${this.apiUrl}/${userId}`).pipe(
+            catchError(error => {
+                console.error('Error deleting user:', error);
+                return throwError(error);
+            })
+        );
+    }
+
+    checkUsernameExists(username: string): Observable<boolean> {
+        return this.http.get<boolean>(`${this.apiUrl}/exists?username=${username}`).pipe(
+            catchError(error => {
+                console.error('Error checking username existence:', error);
+                return throwError(error);
+            })
+        );
     }
 }

@@ -1,6 +1,8 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
 import { LayoutService } from './service/app.layout.service';
+import { AuthService } from '../demo/components/auth/auth.service';
+
 
 @Component({
     selector: 'app-menu',
@@ -10,17 +12,23 @@ export class AppMenuComponent implements OnInit {
 
     model: any[] = [];
 
-    constructor(public layoutService: LayoutService) { }
+    constructor(public layoutService: LayoutService, private authService: AuthService) { }
 
     ngOnInit() {
         this.model = [
             {
                 label: 'Home',
                 items: [
-                    {label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard']}
+                    {label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard']},
+                    {label: 'Historique Commandes', icon: 'pi pi-fw pi-box', routerLink: ['/historique']}
                 ]
-            },
-            {
+            }
+        ];
+
+        const userRole = this.authService.getUserRole();
+
+        if (userRole === 'ADMIN') {
+            this.model.push({
                 label: 'Administration',
                 icon: 'pi pi-fw pi-briefcase',
                 items: [
@@ -31,12 +39,13 @@ export class AppMenuComponent implements OnInit {
                             {
                                 label: 'Utilisateur',
                                 icon: 'pi pi-fw pi-user',
-                                routerLink: ['/uikit/table']
+                                routerLink: ['/parametre/listeUtilisateur']
                             }
                         ]
                     }
                 ]
-            }
+            });
+
             // {
             //     label: 'UI Components',
             //     items: [
@@ -177,6 +186,6 @@ export class AppMenuComponent implements OnInit {
             //         }
             //     ]
             // }
-        ];
+        }
     }
 }

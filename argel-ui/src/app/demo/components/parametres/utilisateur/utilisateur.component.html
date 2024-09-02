@@ -1,0 +1,72 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h5 style="font-size: 24px; font-weight: bold;">
+                    {{ isEditMode ? 'Modifier Utilisateur' : 'Nouveau Utilisateur' }}
+                </h5>
+                <div class="button-group">
+                    <button pButton label="Retour" (click)="retour()"></button>
+                    <button pButton
+                            [label]="isEditMode ? 'Modifier' : 'Enregistrer'"
+                            (click)="saveUser()"
+                            [disabled]="!isFormValid()">
+                    </button>
+                </div>
+            </div>
+            <p-toast></p-toast>
+
+            <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-4">
+                    <label for="lastname">Nom</label>
+                    <input pInputText id="lastname" type="text" [(ngModel)]="user.lastName" placeholder="Nom" />
+                </div>
+                <div class="field col-12 md:col-4">
+                    <label for="firstname">Prenom</label>
+                    <input pInputText id="firstname" type="text" [(ngModel)]="user.firstName"  placeholder="Prenom" />
+                </div>
+                <div class="field col-4">
+                    <label for="userName">Nom d'utilisateur</label>
+                    <input pInputText id="userName" type="text" [(ngModel)]="user.username" [disabled]="isEditMode" placeholder="Nom d'utilisateur" />
+                </div>
+                <div class="field col-12 md:col-4">
+                    <label for="password">Mot de passe</label>
+                    <p-password
+                        id="password"
+                        placeholder="Mot de passe"
+                        [toggleMask]="true"
+                        [(ngModel)]="user.password"
+                        [disabled]="isEditMode && !resetPassword">
+                    </p-password>
+                    <div class="field col-12 md:col-6">
+                        <button
+                            pButton
+                            label="Réinitialiser"
+                            *ngIf="isEditMode && !resetPassword"
+                            (click)="resetPasswordField()">
+                        </button>
+                    </div>
+                </div>
+                <div class="field col-12 md:col-4">
+                    <label for="role">Role</label>
+                    <p-dropdown
+                        id="role"
+                        [options]="dropdownItems"
+                        optionLabel="name"
+                        optionValue="code"
+                        [(ngModel)]="user.role">
+                    </p-dropdown>
+                </div>
+
+                <div class="field col-12 md">
+                    <p-checkbox
+                        id="active"
+                        label="Utilisateur actif"
+                        [(ngModel)]="user.active"
+                        binary="true">
+                    </p-checkbox>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <h5 style="font-size: 24px; font-weight: bold;">
+                Liste des commandes</h5>
+            <p-table #dt1 [value]="" [paginator]="true" [rows]="10" [globalFilterFields]="['numCommande','civilite','nom','prenom', 'dateCde', 'dateLivraison', 'dateAppel', 'montant', 'etat']" [rowHover]="true" styleClass="p-datatable-gridlines" responsiveLayout="scroll">
+                <ng-template pTemplate="caption">
+                    <div class="flex justify-content-between flex-column sm:flex-row">
+<!--                        <button pButton label="Nouveau" class="p-button-outlined mb-2" icon="pi pi-plus" (click)=""></button>-->
+                        <span class="p-input-icon-left mb-2">
+                            <i class="pi pi-search"></i>
+<!--                            <input pInputText type="text" #filter (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Recherche" class="w-full"/>-->
+                        </span>
+                    </div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="numCommande">Numéro<p-sortIcon field="numCommande"></p-sortIcon></th>
+                        <th>Civilité</th>
+                        <th>Nom</th>
+                        <th>Prènom</th>
+                        <th pSortableColumn="dateCde">Date commande<p-sortIcon field="dateCde"></p-sortIcon></th>
+                        <th pSortableColumn="dateLivraison">Date de livraison<p-sortIcon field="dateLivraison"></p-sortIcon></th>
+                        <th pSortableColumn="dateAppel">Date appel<p-sortIcon field="dateAppel"></p-sortIcon></th>
+                        <th>Montant</th>
+                        <th>Etat</th>
+                        <th>Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-user>
+                    <tr>
+                        <td style="min-width: 200px;">
+                            <span [class]="'customer-badge status-' + user.lastName">{{user.lastName}}</span>
+                        </td>
+                        <td style="min-width: 200px;">
+                            <span [class]="'customer-badge status-' + user.firstName">{{user.firstName}}</span>
+                        </td>
+                        <td style="min-width: 200px;">
+                            <span [class]="'customer-badge status-' + user.firstName">{{user.username}}</span>
+                        </td>
+                        <td style="min-width: 200px;">
+                            <span [class]="'customer-badge status-' + user.role">
+                                {{user.role}}</span>
+                        </td>
+                        <td style="min-width: 200px;">
+                            <span [class]="'customer-badge status-' + user.active">
+                            {{ user.active ? 'Actif' : 'Non actif' }}</span>
+                        </td>
+                        <td>
+                            <!-- Bouton de modification -->
+                            <button
+                                pButton
+                                type="button"
+                                icon="pi pi-pencil"
+                                class="p-button-rounded p-button-text p-button-sm"
+                                >
+                            </button>
+                            <!-- Bouton de suppression -->
+                            <button
+                                pButton
+                                type="button"
+                                icon="pi pi-trash"
+                                class="p-button-rounded p-button-text p-button-sm p-button-danger"
+                                >
+                            </button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="10">Pas de commande enregistré</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+<p-toast></p-toast>

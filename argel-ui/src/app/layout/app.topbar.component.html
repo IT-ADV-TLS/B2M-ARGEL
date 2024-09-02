@@ -1,5 +1,5 @@
 <div class="layout-topbar">
-    <a class="layout-topbar-logo" routerLink="">
+    <a class="layout-topbar-logo">
         <img src="assets/demo/images/login/logo.png">
     </a>
 
@@ -12,7 +12,7 @@
     </button>
 
     <div #topbarmenu class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <div *ngIf="isAuthenticated()">
+        <div *ngIf="(isAuthenticated$ | async)">
             <button class="p-link layout-topbar-button" (click)="toggleDropdown()">
                 <i class="pi pi-user"></i>
                 <span>Options</span>

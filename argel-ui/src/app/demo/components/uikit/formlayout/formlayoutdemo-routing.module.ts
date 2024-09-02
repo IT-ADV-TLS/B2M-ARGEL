@@ -1,11 +1,15 @@
+// formlayout-routing.module.ts
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { FormLayoutDemoComponent } from './formlayoutdemo.component';
 
+const routes: Routes = [
+    { path: '', component: FormLayoutDemoComponent },
+    { path: 'edit/:id', component: FormLayoutDemoComponent }
+];
+
 @NgModule({
-	imports: [RouterModule.forChild([
-		{ path: '', component: FormLayoutDemoComponent }
-	])],
-	exports: [RouterModule]
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule]
 })
-export class FormLayoutDemoRoutingModule { }
+export class FormLayoutRoutingModule { }
