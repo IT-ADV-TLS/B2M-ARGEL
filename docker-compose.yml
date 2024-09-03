@@ -1,0 +1,46 @@
+# run spring boot application && angular app in argel-ui folder with sql server database with network name argel-network
+
+version: '3.8'
+
+services:
+#  argel-db:
+#    image: "abrarov/mssql-server-2016-developer-windows"
+#    container_name: argel-db
+#    environment:
+#      SA_PASSWORD: "50185440Med*"
+#      ACCEPT_EULA: "Y"
+#    ports:
+#      - "1433:1433"
+#    volumes:
+#        - ./data:/var/opt/mssql
+#    networks:
+#      - argel-network
+
+
+  argel-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: argel-app
+    ports:
+      - "8080:8080"
+    networks:
+      - argel-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  argel-ui:
+    build:
+      context: .
+      dockerfile: argel-ui/Dockerfile
+    container_name: argel-ui
+    working_dir: /app
+    volumes:
+      - ./argel-ui:/app
+    ports:
+        - "80:80"
+    networks:
+      - argel-network
+networks:
+    argel-network:
+        driver: bridge

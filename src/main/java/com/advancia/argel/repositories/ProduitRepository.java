@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface ProduitRepository extends JpaRepository<Produit, Integer> {
+public interface ProduitRepository extends JpaRepository<Produit, String> {
 
     List<Produit> findAllByDebutLessThanEqualAndFinGreaterThanEqual(LocalDateTime debut, LocalDateTime fin);
 

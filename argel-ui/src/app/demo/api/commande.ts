@@ -1,4 +1,5 @@
 import {Product} from "./product";
+import {LigneCommande} from "./ligneCommande";
 
 export interface Commande {
     easycode?: number;
@@ -10,6 +11,7 @@ export interface Commande {
     detailAdr?: string;
     ville?: string;
     pCode?: string;
+    codeIris?: string;
     mtCde?: number;
     commentaireBl?: string;
     reglement?: string;
@@ -29,5 +31,5 @@ export interface Commande {
     dateCde?: Date;
     agent?: string;
     fichier?: string;
-    produits?: Product[];
+    ligneCommandes?: LigneCommande[];
 }

@@ -2,13 +2,20 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-4">
             <ng-template pTemplate="left">
-                <div class="my-2">
-                    <h5>Formulaire Commande</h5>
-                </div>
+<!--                <div class="my-2">-->
+                    <h2>Formulaire Commande</h2>
+<!--                </div>-->
             </ng-template>
-
+            <ng-template pTemplate="center">
+<!--                <div class="col-6">-->
+<!--                    <h2 class="label-control titleText">Date de la commande :</h2>-->
+<!--                </div>-->
+<!--                <div class="col-6 ">-->
+                    <h2 class="mb-0" style="color:red">{{dateOuverture | date: 'dd-MM-yyyy HH:mm:ss' : '+0100' }}</h2>
+<!--                </div>-->
+            </ng-template>
             <ng-template pTemplate="right">
-                <button pButton pRipple label="Rechercher client" icon="pi pi-search" class="p-button-danger mr-2" (click)="openNew()"></button>
+                <button pButton pRipple label="Rechercher client" icon="pi pi-search" class="p-button-danger p-button-outlined mr-2" (click)="openNew()"></button>
                 <p-dialog [(visible)]="productDialog" [style]="{width: '450px'}" header="Recherche Client" [modal]="true" class="p-fluid">
                     <ng-template pTemplate="content">
                         <p-divider type="solid">
@@ -52,20 +59,8 @@
             </ng-template>
         </p-toolbar>
                     <p-panel class="col-12" header="Données Client" [toggleable]="true"
-                             expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down"
-                    [collapsed]="true">
+                             expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
                         <div class="grid p-fluid mt-3">
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="easycode"
-                    pInputText
-                    [(ngModel)]="commande.easycode"
-                />
-                <label for="easycode">Easycode</label>
-            </span>
-                    </div>
                     <div class="field col-12 md:col-4">
                         <p-inputGroup>
             <span class="p-float-label">
@@ -75,26 +70,15 @@
                     pInputText
                     [(ngModel)]="commande.codeCliargel"
                 />
-                <label for="code_cliargel">Code Cliargel</label>
+                <label for="code_cliargel">Code Client</label>
             </span>
 <!--                            <p-inputGroupAddon>-->
 <!--                                <i class="pi pi-search"></i>-->
 <!--                            </p-inputGroupAddon>-->
                         </p-inputGroup>
                     </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="civilite"
-                    pInputText
-                    [(ngModel)]="commande.civilite"
-                />
-                <label for="civilite">Civilité</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-                        <p-inputGroup>
+                            <div class="field col-12 md:col-4">
+                                <p-inputGroup>
             <span class="p-float-label">
                 <input
                     type="text"
@@ -104,12 +88,9 @@
                 />
                 <label for="nom">Nom</label>
             </span>
-<!--                        <p-inputGroupAddon>-->
-<!--                            <i class="pi pi-search"></i>-->
-<!--                        </p-inputGroupAddon>-->
-                        </p-inputGroup>
-                    </div>
-                    <div class="field col-12 md:col-4">
+                                </p-inputGroup>
+                            </div>
+                            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <input
                     type="text"
@@ -119,34 +100,57 @@
                 />
                 <label for="prenom">Prénom</label>
             </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
+                            </div>
+                            <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                <input
-                    type="text"
+                <textarea
                     id="adresse"
-                    pInputText
+                    rows="3"
+                    cols="30"
                     [(ngModel)]="commande.adresse"
-                />
+                    pInputTextarea
+                ></textarea>
                 <label for="adresse">Adresse</label>
             </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-                        <p-inputGroup>
+                            </div>
+                            <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                <input
+                <textarea
+                    id="détail_adr"
+                    rows="3"
+                    cols="30"
+                    [(ngModel)]="commande.detailAdr"
+                    pInputTextarea
+                ></textarea>
+                <label for="détail_adr">Détail adresse</label>
+            </span>
+                            </div>
+                    <div class="field col-12 md:col-4">
+                        <p-inputGroup class="mb-2">
+            <span class="p-float-label">
+                <input #pCode
                     type="text"
                     id="pcode"
                     pInputText
                     [(ngModel)]="commande.pCode"
-                    required
                 />
                 <label for="pcode">Code Postal</label>
             </span>
-<!--                            <p-inputGroupAddon (click)="getProduits()">-->
-<!--                                <i class="pi pi-search"></i>-->
-<!--                            </p-inputGroupAddon>-->
-                            <button type="button" class="p-button-danger" [disabled]="commande.pCode == null || commande.pCode == '' || commande.pCode == undefined" pButton icon="pi pi-search" (click)="getProduits()"></button>
+<!--                            <button type="button" class="p-button-danger" [disabled]="commande.pCode == null || commande.pCode == '' || commande.pCode == undefined"-->
+<!--                                    pTooltip="Chercher par code postal prospect" pButton icon="pi pi-search" (click)="getValidTournees(commande.pCode)"></button>-->
+                        </p-inputGroup>
+                        <p-inputGroup>
+            <span class="p-float-label">
+                <input #codeIris
+                    type="text"
+                    id="codeIris"
+                    pInputText
+                    [(ngModel)]="commande.codeIris"
+                />
+                <label for="codeIris">Code Iris</label>
+            </span>
+                            <!--                            <button type="button" class="p-button-danger" [disabled]="commande.pCode == null || commande.pCode == '' || commande.pCode == undefined"-->
+                            <!--                                    pTooltip="Chercher par code postal prospect" pButton icon="pi pi-search" (click)="getValidTournees(commande.pCode)"></button>-->
                         </p-inputGroup>
                     </div>
                     <div class="field col-12 md:col-4">
@@ -161,17 +165,6 @@
             </span>
                     </div>
                     <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="detail_adr"
-                    pInputText
-                    [(ngModel)]="commande.detailAdr"
-                />
-                <label for="detail_adr">Détail Adresse</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
                         <p-inputGroup>
             <span class="p-float-label">
                 <input
@@ -182,33 +175,19 @@
                 />
                 <label for="telephone">Téléphone</label>
             </span>
-<!--                            <p-inputGroupAddon>-->
-<!--                                <i class="pi pi-search"></i>-->
-<!--                            </p-inputGroupAddon>-->
                         </p-inputGroup>
                     </div>
-                    <div class="field col-12 md:col-4">
+                            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <input
                     type="text"
-                    id="cp"
+                    id="civilite"
                     pInputText
-                    [(ngModel)]="commande.cp"
+                    [(ngModel)]="commande.civilite"
                 />
-                <label for="cp">Campagne</label>
+                <label for="civilite">Civilité</label>
             </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="fichier"
-                    pInputText
-                    [(ngModel)]="commande.fichier"
-                />
-                <label for="fichier">Fichier</label>
-            </span>
-                    </div>
+                            </div>
                             <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <textarea
@@ -221,66 +200,100 @@
                 <label for="commentaire">Commentaire</label>
             </span>
                             </div>
-<!--                    <div class="field col-12 md:col-4">-->
-<!--            <span class="p-float-label">-->
-<!--                    <button pButton pRipple label="Rechercher" class="lg:w-10rem p-3" ></button>-->
-<!--            </span>-->
-<!--                    </div>-->
-                        </div>
-                    </p-panel>
-                    <p-panel class="col-12" header="Données de la commande et de la livraison" [toggleable]="true"
-                             expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down" [collapsed]="true">
-                        <div class="grid p-fluid mt-3">
-                    <!-- Section Données Commande et Livraison -->
                     <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                <p-calendar
-                    inputId="date_appel"
-                    [(ngModel)]="commande.dateAppel"
-                ></p-calendar>
-                <label for="date_appel">Date d'appel</label>
+                    <button pButton pRipple [disabled]="!commande.pCode || !commande.codeIris" (click)="getValidTournees(commande.pCode)"
+                            label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
                     </div>
+                        </div>
+                    </p-panel>
+        <p-divider type="solid" *ngIf="afficheTournes">
+            <b>Dates des livraisons possibles</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3 justify-content-center" *ngIf="afficheTournes" >
+<!--            <div *ngFor="let tour of tournees" class="field col-12 md:col-4">-->
+<!--                <div class="field-radiobutton">-->
+<!--                    <p-radioButton class="mr-2" [value]="tour" [(ngModel)]="selectedTournee" (onClick)="searchByPostalCode(selectedTournee)"></p-radioButton>-->
+<!--&lt;!&ndash;                    <label>{{tour.dateLivraison | date: 'dd/MM/yyyy'}}</label>&ndash;&gt;-->
+<!--                    <h2 class="mb-0" style="color:red">{{tour.dateLivraison | date: 'dd-MM-yyyy' : '+0100' }}</h2>-->
+<!--                </div>-->
+<!--            </div>-->
+            <p-treeTable [value]="tourneeTree" [(selection)]="selectedTournee"  selectionMode="single"
+                         dataKey="tournee" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }"
+            (onNodeSelect)="searchByPostalCode(selectedTournee)">
+<!--                <ng-template pTemplate="caption"><div class="text-xl font-bold">File Viewer</div> </ng-template>-->
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Tournee</th>
+                        <th>Date livraison</th>
+                        <th>Date butoir</th>
+                        <th>Secteur</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+                    <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+                        <td>
+                            <p-treeTableToggler [rowNode]="rowNode" />
+                            {{rowData.tournee}}</td>
+                        <td>{{rowData.dateLivraison | date: 'dd-MM-yyyy' : '+0100' }}</td>
+                        <td>{{rowData.dateButoir | date: 'dd-MM-yyyy' : '+0100' }}</td>
+                        <td>{{rowData.secteur}}</td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+        </div>
+                    <p-panel class="col-12" header="Données de la commande et de la livraison" [toggleable]="true" *ngIf="afficheCommande"
+                             expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
+                        <div class="grid p-fluid mt-3">
                     <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                <input
-                    pInputText
-                    [(ngModel)]="commande.secteur"
+                <p-dropdown
+                    inputId="reglement"
+                    [options]="reglements"
+                    [(ngModel)]="commande.reglement"
                     optionLabel="name"
-                >
-                <label for="secteur">Secteur</label>
+                    optionValue="name"
+                ></p-dropdown>
+                <label for="reglement">Règlement</label>
             </span>
                     </div>
                     <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <p-dropdown
-                    inputId="tournee"
-                    [options]="tournees"
-                    [(ngModel)]="commande.tournee"
+                    inputId="etat"
+                    [options]="etats"
+                    optionValue="name"
+                    [(ngModel)]="commande.etat"
                     optionLabel="name"
                 ></p-dropdown>
-                <label for="tournee">Tournée</label>
+                <label for="etat">État</label>
             </span>
                     </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <p-calendar
-                    inputId="date_cde"
-                    [(ngModel)]="commande.dateCde"
-                ></p-calendar>
-                <label for="date_cde">Date de commande</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <p-inputNumber
-                    inputId="mt_cde"
-                    [(ngModel)]="commande.mtCde"
-                ></p-inputNumber>
-                <label for="mt_cde">Montant Commande</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
+<!--            visible que pour l'admin-->
+<!--                    <div class="field col-12 md:col-4">-->
+<!--            <span class="p-float-label">-->
+<!--                <input-->
+<!--                    pInputText-->
+<!--                    [(ngModel)]="commande.motif"-->
+<!--                    optionLabel="name"-->
+<!--                >-->
+<!--                <label for="motif">Motif</label>-->
+<!--            </span>-->
+<!--                    </div>-->
+<!--                    <div class="field col-12 md:col-4">-->
+<!--            <span class="p-float-label">-->
+<!--                <textarea-->
+<!--                    id="commentaire_quali"-->
+<!--                    rows="3"-->
+<!--                    cols="30"-->
+<!--                    [(ngModel)]="commande.commentaireQual"-->
+<!--                    pInputTextarea-->
+<!--                ></textarea>-->
+<!--                <label for="commentaire_quali">Commentaire Qualité</label>-->
+<!--            </span>-->
+<!--                    </div>-->
+                            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <textarea
                     id="commentaire_bl"
@@ -291,94 +304,76 @@
                 ></textarea>
                 <label for="commentaire_bl">Commentaire BL</label>
             </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <p-dropdown
-                    inputId="reglement"
-                    [options]="reglements"
-                    [(ngModel)]="commande.reglement"
-                    optionLabel="name"
-                ></p-dropdown>
-                <label for="reglement">Règlement</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <p-inputNumber
-                    inputId="nb_famille"
-                    [(ngModel)]="commande.nbFamille"
-                ></p-inputNumber>
-                <label for="nb_famille">Nombre de familles</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input pInputText
-                    [(ngModel)]="commande.cuisine"
-                    optionLabel="name"
-                >
-                <label for="cuisine">Cuisine</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <p-dropdown
-                    inputId="etat"
-                    [options]="etats"
-                    [(ngModel)]="commande.etat"
-                    optionLabel="name"
-                ></p-dropdown>
-                <label for="etat">État</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    pInputText
-                    [(ngModel)]="commande.motif"
-                    optionLabel="name"
-                >
-                <label for="motif">Motif</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <textarea
-                    id="commentaire_quali"
-                    rows="3"
-                    cols="30"
-                    [(ngModel)]="commande.commentaireQual"
-                    pInputTextarea
-                ></textarea>
-                <label for="commentaire_quali">Commentaire Qualité</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="agent"
-                    pInputText
-                    [(ngModel)]="commande.agent"
-                />
-                <label for="agent">Agent</label>
-            </span>
-                    </div>
+                            </div>
                         </div>
                     </p-panel>
+        <p-divider type="solid" *ngIf="selectedProducts.length>0">
+            <b>Produits à commander</b>
+        </p-divider>
+        <p-table [value]="selectedProducts" *ngIf="selectedProducts.length>0" responsiveLayout="scroll" [rows]="10" [paginator]="true" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix total : {{commande.mtCde | currency:'EUR'}}" [rowsPerPageOptions]="[10,20,30]" dataKey="ref">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Référence</th>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Categorie</th>
+                    <th>Quantité</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-product>
+                <tr>
+                    <td><span class="p-column-title">Référence</span>
+                        {{product.ref}}
+                    </td>
+                    <td>
+                        <span class="p-column-title">Produit</span>
+                        {{product.libelle}}
+                    </td>
+                    <td>
+                        <span class="p-column-title">Prix</span>
+                        {{product.prix | currency:'EUR'}}
+                    </td>
+                    <td>
+                        <span class="p-column-title">Categorie</span>
+                        {{product.categorie}}
+                    </td>
+                    <td>
+                        <span class="p-column-title">Quantité</span>
+                            <input class="mr-2" type="number" pInputText [(ngModel)]="product.quantite" required/>
+                            <button pButton pRipple icon="pi pi-trash" class="p-button-secondary p-button-outlined mr-2" (click)="removeProduct(product)"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
         <p-panel class="col-12" header="Liste des produits" [toggleable]="true" *ngIf="productList"
-                 expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down" [collapsed]="false">
-                    <p-table #dt [value]="filteredProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
+                 expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
+            <div class="grid p-fluid mt-3" *ngIf="showCategories">
+<!--                                                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
+<!--                                                    <ng-template let-category pTemplate="item">-->
+<!--                                                        <div class="flex align-items-center">-->
+<!--                                                            <span class="ml-2">{{category}}</span>-->
+<!--                                                        </div>-->
+<!--                                                    </ng-template>-->
+<!--                                                </p-multiSelect>-->
+                <p-card class="col-12 md:col-4" *ngFor="let categorie of categorieList"
+                        [header]="categorie" [style]="{width: '100%'}"
+                (click)="listProductPerCategory(categorie)">
+                </p-card>
+            </div>
+                    <p-table #dt [value]="filteredProducts" *ngIf="showProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
                         <ng-template pTemplate="caption">
                             <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-                                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">
-                                    <ng-template let-category pTemplate="item">
-                                        <div class="flex align-items-center">
-                                            <span class="ml-2">{{category}}</span>
-                                        </div>
-                                    </ng-template>
-                                </p-multiSelect>
+<!--                                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
+<!--                                    <ng-template let-category pTemplate="item">-->
+<!--                                        <div class="flex align-items-center">-->
+<!--                                            <span class="ml-2">{{category}}</span>-->
+<!--                                        </div>-->
+<!--                                    </ng-template>-->
+<!--                                </p-multiSelect>-->
+<!--                                retour vers categories button-->
+                                <button pButton pRipple label="Categories" icon="pi pi-arrow-left"
+                                        class="p-button-secondary p-button-outlined border-0 mr-2"
+                                (click)="backToCategories()"></button>
                                 <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
                             <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
@@ -387,21 +382,21 @@
                         </ng-template>
                         <ng-template pTemplate="header">
                             <tr>
-                                <th style="width: 3rem">
-                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-                                </th>
+<!--                                <th style="width: 3rem">-->
+<!--                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>-->
+<!--                                </th>-->
                                 <th pSortableColumn="ref">Référence <p-sortIcon field="ref"></p-sortIcon></th>
                                 <th pSortableColumn="name">Produit <p-sortIcon field="name"></p-sortIcon></th>
                                 <th pSortableColumn="price">Prix <p-sortIcon field="price"></p-sortIcon></th>
                                 <th pSortableColumn="category">Categorie <p-sortIcon field="category"></p-sortIcon></th>
-                                <th>Quantité</th>
+                                <th></th>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-product>
                             <tr>
-                                <td>
-                                    <p-tableCheckbox [value]="product"></p-tableCheckbox>
-                                </td>
+<!--                                <td>-->
+<!--                                    <p-tableCheckbox [value]="product"></p-tableCheckbox>-->
+<!--                                </td>-->
                                 <td><span class="p-column-title">Référence</span>
                                     {{product.ref}}
                                 </td>
@@ -411,7 +406,7 @@
                                 </td>
                                 <td>
                                     <span class="p-column-title">Prix</span>
-                                    {{product.prix | currency:'USD'}}
+                                    {{product.prix | currency:'EUR'}}
                                 </td>
                                 <td>
                                     <span class="p-column-title">Categorie</span>
@@ -419,21 +414,30 @@
                                 </td>
                                 <td>
                                     <span class="p-column-title">Quantité</span>
-                                    <input type="number" pInputText [(ngModel)]="product.quantite"/>
+                                    <div *ngIf="product.isEditing">
+                                        <input class="mr-2" type="number" [min]="0" pInputText [(ngModel)]="product.quantite" required/>
+                                        <button pButton pRipple icon="pi pi-check" class="p-button-success p-button-outlined mr-2" (click)="confirmProduct(product)"></button>
+                                    </div>
+                                    <div *ngIf="!product.isEditing">
+                                        <button pButton pRipple icon="pi pi-plus" class="p-button-danger p-button-outlined mr-2" (click)="addProduct(product)"></button>
+                                    </div>
                                 </td>
                             </tr>
                         </ng-template>
                     </p-table>
+        </p-panel>
         <p-toolbar styleClass="mb-4">
             <ng-template pTemplate="left">
                 <div class="my-2">
+                    <h2 *ngIf="selectedProducts.length>0">Total de la commande : {{commande.mtCde | currency:'EUR'}}</h2>
                 </div>
             </ng-template>
             <ng-template pTemplate="right">
-                <button pButton pRipple label="Continuer" class="p-button-primary mr-2" (click)="continuer()"></button>
+                    <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+                    <button *ngIf="selectedProducts.length>0" pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
             </ng-template>
         </p-toolbar>
-        </p-panel>
     </div>
 </div>
+<p-toast></p-toast>
 

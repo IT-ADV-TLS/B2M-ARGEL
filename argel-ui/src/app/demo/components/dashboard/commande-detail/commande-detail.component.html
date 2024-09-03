@@ -1,15 +1,14 @@
-<p-card header="Récapitulatif de la commande">
-    <p-divider type="solid">
-        <b>Dates des livraisons</b>
-    </p-divider>
-    <div class="grid p-fluid mt-3 justify-content-center">
-        <div *ngFor="let tour of tournees" class="field col-12 md:col-4">
-            <div class="field-radiobutton">
-                <p-radioButton [value]="tour.dateLivraison" [(ngModel)]="selectedTournee"></p-radioButton>
-                <label>{{tour.dateLivraison | date: 'dd/MM/yyyy'}}</label>
-            </div>
+<p-toolbar styleClass="mb-4">
+    <ng-template pTemplate="left">
+        <div class="my-2">
         </div>
-    </div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+    </ng-template>
+</p-toolbar>
+<p-card header="Détails de la commande">
     <p-divider type="solid">
         <b>Données Client</b>
     </p-divider>
@@ -43,17 +42,12 @@
         </div>
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Adresse : {{commande.adresse}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Code postal : {{commande.pCode}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
                 Ville : {{commande.ville}}
+            </span>
+        </div>
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Adresse : {{commande.adresse}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
@@ -63,17 +57,12 @@
         </div>
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
+                Code postal : {{commande.pCode}}
+            </span>
+        </div>
+        <div class="field col-12 md:col-4">
+            <span class="p-float-label">
                 N° téléphone : {{commande.telephone}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Campagne : {{commande.cp}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Fichier : {{commande.fichier}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
@@ -89,27 +78,12 @@
         <!-- Section Données Commande et Livraison -->
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Date d'appel : {{commande.dateAppel | date: 'dd/MM/yyyy'}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Secteur : {{commande.secteur}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Tournée : {{commande.tournee}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
                 Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Montant de la commande : {{commande.mtCde}}
+                Montant de la commande : {{commande.mtCde | currency:'EUR'}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
@@ -120,16 +94,6 @@
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Règlement : {{commande.reglement}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Nombre de la famille : {{commande.nbFamille}}
-            </span>
-        </div>
-        <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Cuisine : {{commande.cuisine}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
@@ -154,9 +118,9 @@
         </div>
     </div>
     <p-divider type="solid">
-        <b>Liste des produits</b>
+        <b>Produits commandés</b>
     </p-divider>
-    <p-table #dt [value]="commande.produits" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [rowHover]="true" dataKey="ref">
+    <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
 <!--        <ng-template pTemplate="caption">-->
 <!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
 <!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
@@ -174,51 +138,45 @@
 <!--        </ng-template>-->
         <ng-template pTemplate="header">
             <tr>
-                <th style="width: 3rem">
-                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-                </th>
-                <th pSortableColumn="ref">Référence <p-sortIcon field="ref"></p-sortIcon></th>
-                <th pSortableColumn="name">Produit <p-sortIcon field="name"></p-sortIcon></th>
-                <th pSortableColumn="price">Prix <p-sortIcon field="price"></p-sortIcon></th>
-                <th pSortableColumn="category">Categorie <p-sortIcon field="category"></p-sortIcon></th>
+                <th>Référence</th>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Categorie</th>
                 <th>Quantité</th>
             </tr>
         </ng-template>
-        <ng-template pTemplate="body" let-product>
+        <ng-template pTemplate="body" let-ligne>
             <tr>
-                <td>
-                    <p-tableCheckbox [value]="product"></p-tableCheckbox>
-                </td>
                 <td><span class="p-column-title">Référence</span>
-                    {{product.ref}}
+                    {{ligne.ref}}
                 </td>
                 <td>
                     <span class="p-column-title">Produit</span>
-                    {{product.libelle}}
+                    {{ligne.libelle}}
                 </td>
                 <td>
                     <span class="p-column-title">Prix</span>
-                    {{product.prix | currency:'USD'}}
+                    {{ligne.prixU | currency:'EUR'}}
                 </td>
                 <td>
                     <span class="p-column-title">Categorie</span>
-                    {{product.categorie}}
+                    {{ligne.categorie}}
                 </td>
                 <td>
                     <span class="p-column-title">Quantité</span>
-                    <input type="number" pInputText [(ngModel)]="product.quantite"/>
+                    {{ligne.quantite}}
                 </td>
             </tr>
         </ng-template>
     </p-table>
-    <p-toolbar styleClass="mb-4">
-        <ng-template pTemplate="left">
-            <div class="my-2">
-            </div>
-        </ng-template>
-        <ng-template pTemplate="right">
-            <button pButton pRipple label="Annuler" class="p-button-secondary mr-2" [routerLink]="['/dashboard']"></button>
-            <button pButton pRipple label="Valider" class="p-button-primary mr-2"></button>
-        </ng-template>
-    </p-toolbar>
 </p-card>
+<p-toolbar styleClass="mb-4 mt-4">
+    <ng-template pTemplate="left">
+        <div class="my-2">
+        </div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+    </ng-template>
+</p-toolbar>

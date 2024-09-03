@@ -28,6 +28,8 @@ import {RadioButtonModule} from "primeng/radiobutton";
 import {DividerModule} from "primeng/divider";
 import {MultiSelectModule} from "primeng/multiselect";
 import {CommandeDetailComponent} from "./commande-detail/commande-detail.component";
+import {ToastModule} from "primeng/toast";
+import {TreeTableModule} from "primeng/treetable";
 
 @NgModule({
     imports: [
@@ -58,7 +60,9 @@ import {CommandeDetailComponent} from "./commande-detail/commande-detail.compone
         RadioButtonModule,
         DividerModule,
         MultiSelectModule,
-        CommandeDetailComponent
+        CommandeDetailComponent,
+        ToastModule,
+        TreeTableModule
     ],
     declarations: [DashboardComponent]
 })

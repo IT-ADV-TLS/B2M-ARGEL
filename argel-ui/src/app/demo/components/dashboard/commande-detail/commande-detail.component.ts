@@ -51,24 +51,15 @@ import {RadioButtonModule} from "primeng/radiobutton";
 export class CommandeDetailComponent implements OnInit{
 
     commande: Commande = {};
-    tournees: Tournee[] = [];
-    selectedTournee: Tournee = {};
 
-    constructor(private router: Router, private tourneeService: TourneeService) {
+    constructor(private router: Router) {
         if (this.router.getCurrentNavigation()?.extras.state) {
             this.commande = this.router.getCurrentNavigation()?.extras.state['commande'];
         }
     }
 
     ngOnInit(): void {
-        this.getValidTournees();
     }
 
-    getValidTournees() {
-        this.tourneeService.getValidTournees().subscribe((data:any) => {
-            this.tournees = data;
-            console.log(this.tournees)
-        })
-    }
 
 }

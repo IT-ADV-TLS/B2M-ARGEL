@@ -1,0 +1,40 @@
+package com.advancia.argel.dtos;
+
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+public class CommandeDto {
+
+    private Integer easycode;
+    private String civilite;
+    private String nom;
+    private String prenom;
+    private String adresse;
+    private String ville;
+    private String pCode;
+    private String detailAdr;
+    private double mtCde;
+    private String commentaireBL;
+    private String reglement;
+    private Integer nbFamille;
+    private String cuisine;
+    private String etat;
+    private String commentaire;
+    private LocalDateTime dateAppel;
+    private String tournee;
+    private String secteur;
+    private String commentaireQual;
+    private String motif;
+    private String contrainteH;
+    private String validationHLiv;
+    private String cp;
+    private String telephone;
+    private String agent;
+    private LocalDateTime dateCde;
+    private String codeCliargel;
+    private String fichier;
+    private List<LigneCommandeDto> ligneCommandes;
+}
