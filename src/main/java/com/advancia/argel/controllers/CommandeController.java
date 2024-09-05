@@ -7,10 +7,10 @@ import com.advancia.argel.services.LigneCommandeService;
 import org.apache.catalina.mapper.Mapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/commandes")
@@ -34,4 +34,13 @@ public class CommandeController {
         (commandeDto.getLigneCommandes()).forEach(ligneCommandeDto -> ligneCommandeService.setLibelleAndCategorie(ligneCommandeDto));
         return commandeDto;
     }
+
+    @GetMapping("/all")
+    public List<CommandeDto> getAllCommandes() {
+        List<Commande> commandes = commandeService.getAllCommandes();
+        return commandes.stream()
+                .map(commande -> modelMapper.map(commande, CommandeDto.class))
+                .collect(Collectors.toList());
+    }
+
 }

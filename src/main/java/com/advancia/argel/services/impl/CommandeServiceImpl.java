@@ -6,6 +6,8 @@ import com.advancia.argel.services.CommandeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CommandeServiceImpl implements CommandeService {
 
@@ -18,5 +20,11 @@ public class CommandeServiceImpl implements CommandeService {
             commande.getLigneCommandes().get(i).setEasycode(commande);
         }
         return argelRe.save(commande);
+    }
+
+    @Override
+    public List<Commande> getAllCommandes() {
+        // Récupération de toutes les commandes
+        return argelRe.findAll();
     }
 }

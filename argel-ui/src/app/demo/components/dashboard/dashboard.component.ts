@@ -170,7 +170,7 @@ export class DashboardComponent implements OnInit {
 
     saveCommande() {
         this.commande.dateCde = this.dateOuverture
-        this.commande.easycode = 99000000;
+        this.commande.easycode = 99000001;
         this.commande.ligneCommandes = [];
         console.log(this.selectedProducts);
         for (let product of this.selectedProducts) {

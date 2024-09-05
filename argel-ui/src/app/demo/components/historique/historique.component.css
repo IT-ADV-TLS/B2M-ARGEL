@@ -1,17 +1,27 @@
-/* Centre les en-têtes du tableau */
 ::ng-deep .p-datatable-thead > tr > th {
     text-align: center;
 }
 
-/* Centre les cellules du tableau */
 ::ng-deep .p-datatable-tbody > tr > td {
     text-align: center;
 }
 
-/* Centre les boutons à l'intérieur des cellules */
 ::ng-deep .p-datatable-tbody > tr > td > button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    margin: 0 2px; /* Espace entre les boutons */
+    margin: 0 2px;
 }
+
+.p-table tbody tr {
+    cursor: pointer;
+}
+
+.p-input-icon-left {
+    margin-right: 8px;
+}
+
+.calendar-spacing {
+    margin-right: 10px;
+}
+

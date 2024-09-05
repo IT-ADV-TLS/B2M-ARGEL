@@ -37,7 +37,7 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-cog',
                         items: [
                             {
-                                label: 'Utilisateur',
+                                label: 'Utilisateurs',
                                 icon: 'pi pi-fw pi-user',
                                 routerLink: ['/parametre/listeUtilisateur']
                             }
