@@ -15,19 +15,9 @@ spring:
         dialect: org.hibernate.dialect.SQLServerDialect
         format_sql: true
         show_sql: true
-        show_error_details: true
         type:
           preferred_instant_jdbc_type: TIMESTAMP_WITH_TIMEZONE
 
-# logging configuration
-logging:
-  level:
-    org:
-#      springframework:
-#        web: DEBUG
-#        security: DEBUG
-      hibernate:
-        sql: DEBUG
 # JWT configuration
 jwt:
   secret: Le1eC1uvpqkGbSXHtzEDEJtghMLaUlKjZi9cmj4QkQgpJyAYR8asWQOiqMnLogOET7aFhZyj0CbcYpSt6tCr/g==
