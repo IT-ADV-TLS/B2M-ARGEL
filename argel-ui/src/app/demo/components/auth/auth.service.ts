@@ -24,6 +24,7 @@ export class AuthService {
             tap(response => {
                 this.saveToken(response.token);
                 this.saveRole(response.user.role);
+                this.saveUsername(response.user.username);
             })
         );
     }
@@ -61,7 +62,14 @@ export class AuthService {
     }
 
     private saveRole(role: string): void {
-        console.log('Saving role:', role); // Debugging line
         localStorage.setItem(this.roleKey, role);
+    }
+
+    private saveUsername(username: string): void {
+        localStorage.setItem('username', username);
+    }
+
+    getUsername(): string | null {
+        return localStorage.getItem('username');
     }
 }

@@ -27,4 +27,12 @@ public class CommandeServiceImpl implements CommandeService {
         // Récupération de toutes les commandes
         return argelRe.findAll();
     }
+
+    @Override
+    public Integer generateNewEasycode() {
+        // Récupération du dernier easycode
+        Integer lastEasycode = argelRe.findLastEasycode();
+        // Génération du nouveau easycode
+        return lastEasycode == null ? 1 : lastEasycode + 1;
+    }
 }

@@ -8,5 +8,5 @@ public interface CommandeService {
 
     Commande saveCommande(Commande commande);
     List<Commande> getAllCommandes();
-
+    Integer generateNewEasycode();
 }

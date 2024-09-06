@@ -1,9 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Product } from '../api/product';
+import {environment} from "../../../environments/environment";
 
 @Injectable()
 export class ProductService {
+
+    baseUrl = environment.baseUrl;
+    wsUrl = environment.wsUrl;
+
+    httpOptions = {
+        headers: {
+            'content-type': 'text/plain',
+        }
+    }
 
     constructor(private http: HttpClient) { }
 
@@ -21,21 +31,7 @@ export class ProductService {
             .then(data => data);
     }
 
-    getProductsMixed() {
-        return this.http.get<any>('assets/demo/data/products-mixed.json')
-            .toPromise()
-            .then(res => res.data as Product[])
-            .then(data => data);
-    }
-
-    getProductsWithOrdersSmall() {
-        return this.http.get<any>('assets/demo/data/products-orders-small.json')
-            .toPromise()
-            .then(res => res.data as Product[])
-            .then(data => data);
-    }
-
-    getProductsByTournee() {
-        return this.http.get<any>('http://localhost:8080/api/products/all')
+    getProductsByTournee(dateLivraison: Date) {
+        return this.http.post<any>(this.baseUrl + '/api/products/all', dateLivraison)
     }
 }

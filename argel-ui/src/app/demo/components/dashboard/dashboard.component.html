@@ -24,11 +24,12 @@
                         <div class="grid">
                             <div class="col-9">
                                 <p-inputGroup>
-                                    <input type="text" pInputText placeholder="Code client"/>
+                                    <input type="text" [(ngModel)]="commande.codeCliargel" pInputText placeholder="Code client"/>
                                 </p-inputGroup>
                             </div>
                             <div class="col-3">
-                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"></button>
+                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"
+                                        (click)="searchByCodeClient()" [disabled]="!commande.codeCliargel"></button>
                             </div>
                         </div>
                         <p-divider type="solid">
@@ -37,17 +38,19 @@
                         <div class="grid">
                             <div class="col-9">
                                 <p-inputGroup class="mb-2">
-                                    <input type="text" pInputText placeholder="Numéro de téléphone"/>
+                                    <input type="text" [(ngModel)]="commande.telephone" pInputText placeholder="Numéro de téléphone"/>
                                 </p-inputGroup>
                                 <p-inputGroup class="mb-2">
-                                    <input type="text" pInputText placeholder="Nom du client"/>
+                                    <input type="text" [(ngModel)]="commande.nom" pInputText placeholder="Nom du client"/>
                                 </p-inputGroup>
                                 <p-inputGroup class="mb-2">
-                                    <input type="text" pInputText placeholder="Code postal"/>
+                                    <input type="text" [(ngModel)]="commande.pCode" pInputText placeholder="Code postal"/>
                                 </p-inputGroup>
                             </div>
                             <div class="col-3 align-content-center justify-content-center">
-                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"></button>
+                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"
+                                        (click)="serchByByTelAndNomAndPCode()"
+                                        [disabled]="!commande.telephone || !commande.nom || !commande.pCode"></button>
                             </div>
                         </div>
                     </ng-template>
@@ -202,7 +205,7 @@
                             </div>
                     <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                    <button pButton pRipple [disabled]="!commande.pCode || !commande.codeIris" (click)="getValidTournees(commande.pCode)"
+                    <button pButton pRipple [disabled]="!commande.pCode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
                     </div>
@@ -219,8 +222,9 @@
 <!--                    <h2 class="mb-0" style="color:red">{{tour.dateLivraison | date: 'dd-MM-yyyy' : '+0100' }}</h2>-->
 <!--                </div>-->
 <!--            </div>-->
-            <p-treeTable [value]="tourneeTree" [(selection)]="selectedTournee"  selectionMode="single"
-                         dataKey="tournee" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }"
+            <p-treeTable #treeTable [value]="tourneeTree" [(selection)]="selectedTournee"  selectionMode="single" dataKey="HeureDebut"
+                         [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }"
+                         on
             (onNodeSelect)="searchByPostalCode(selectedTournee)">
 <!--                <ng-template pTemplate="caption"><div class="text-xl font-bold">File Viewer</div> </ng-template>-->
                 <ng-template pTemplate="header">
@@ -229,6 +233,8 @@
                         <th>Date livraison</th>
                         <th>Date butoir</th>
                         <th>Secteur</th>
+                        <th>Debut</th>
+                        <th>Fin</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -239,6 +245,8 @@
                         <td>{{rowData.dateLivraison | date: 'dd-MM-yyyy' : '+0100' }}</td>
                         <td>{{rowData.dateButoir | date: 'dd-MM-yyyy' : '+0100' }}</td>
                         <td>{{rowData.secteur}}</td>
+                        <td>{{rowData.HeureDebut}}</td>
+                        <td>{{rowData.HeureFin}}</td>
                     </tr>
                 </ng-template>
             </p-treeTable>
@@ -426,7 +434,7 @@
                         </ng-template>
                     </p-table>
         </p-panel>
-        <p-toolbar styleClass="mb-4">
+        <p-toolbar styleClass="mt-4 mb-4">
             <ng-template pTemplate="left">
                 <div class="my-2">
                     <h2 *ngIf="selectedProducts.length>0">Total de la commande : {{commande.mtCde | currency:'EUR'}}</h2>

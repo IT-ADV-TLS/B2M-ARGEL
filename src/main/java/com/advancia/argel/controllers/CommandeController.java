@@ -31,7 +31,7 @@ public class CommandeController {
         modelMapper.map(commandeDto, commande);
         commande = commandeService.saveCommande(commande);
         modelMapper.map(commande, commandeDto);
-        (commandeDto.getLigneCommandes()).forEach(ligneCommandeDto -> ligneCommandeService.setLibelleAndCategorie(ligneCommandeDto));
+//        (commandeDto.getLigneCommandes()).forEach(ligneCommandeDto -> ligneCommandeService.setLibelleAndCategorie(ligneCommandeDto));
         return commandeDto;
     }
 
@@ -41,6 +41,11 @@ public class CommandeController {
         return commandes.stream()
                 .map(commande -> modelMapper.map(commande, CommandeDto.class))
                 .collect(Collectors.toList());
+    }
+
+    @GetMapping("/easycode")
+    public Integer getEasycode() {
+        return commandeService.generateNewEasycode();
     }
 
 }

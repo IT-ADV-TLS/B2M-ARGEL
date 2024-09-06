@@ -145,18 +145,18 @@
         <ng-template pTemplate="header">
             <tr>
                 <th>Référence</th>
-                <th>Produit</th>
+<!--                <th>Produit</th>-->
                 <th>Prix</th>
-                <th>Categorie</th>
+<!--                <th>Categorie</th>-->
                 <th>Quantité</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-ligne>
             <tr>
                 <td>{{ligne.ref}}</td>
-                <td>{{ligne.libelle}}</td>
+<!--                <td>{{ligne.libelle}}</td>-->
                 <td>{{ligne.prixU | currency:'EUR'}}</td>
-                <td>{{ligne.categorie}}</td>
+<!--                <td>{{ligne.categorie}}</td>-->
                 <td>{{ligne.quantite}}</td>
             </tr>
         </ng-template>

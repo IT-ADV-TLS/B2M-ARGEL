@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.util.ArrayBuilders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,14 +28,13 @@ public class ProduitServiceImpl implements ProduitService {
     private PeriodeRepository periodeRepository;
 
     @Override
-    public List<Produit> getAllProduits() {
-//        Tournee tournee = tourneeRepository.findAll().get(0);
-//        List<Periode> periodes = periodeRepository.findAllByDebutLessThanEqualAndFinGreaterThanEqual(tournee.getDateLivraison(), tournee.getDateLivraison());
-//        List<Produit> produits = new ArrayList<>();
-//        for (Periode periode : periodes) {
-//            produits.addAll(produitRepository.findAllByCodePeriode(periode.getCodePeriode()));
-//        }
-//        return produits;
-        return produitRepository.findAll();
+    public List<Produit> getAllProduits(LocalDateTime dateLivraison) {
+        List<Periode> periodes = periodeRepository.findAllByDebutLessThanEqualAndFinGreaterThanEqual(dateLivraison, dateLivraison);
+        List<Produit> produits = new ArrayList<>();
+        for (Periode periode : periodes) {
+            produits.addAll(produitRepository.findAllByCodePeriode(periode.getCodePeriode()));
+        }
+        return produits;
+//        return produitRepository.findAll();
     }
 }

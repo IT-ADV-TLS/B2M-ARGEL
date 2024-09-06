@@ -71,13 +71,13 @@ public class Commande {
     @Column(name = "Motif", length = 50)
     private String motif;
 
-    @Column(name = "contrainte_H", length = 10)
+    @Column(name = "contrainte_H", length = 100)
     private String contrainteH;
 
     @Column(name = "Validation_H_Liv", length = 10)
     private String validationHLiv;
 
-    @Column(name = "CP", length = 10)
+    @Column(name = "CP", length = 100)
     private String cp;
 
     @Column(name = "Telephone", length = 20)
@@ -97,4 +97,5 @@ public class Commande {
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "easycode", fetch = FetchType.LAZY)
     private List<LigneCommande> ligneCommandes;
+
 }

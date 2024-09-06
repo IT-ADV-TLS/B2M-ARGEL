@@ -1,8 +1,8 @@
-import { Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {MessageService, TreeNode} from 'primeng/api';
-import { Product } from '../../api/product';
-import { ProductService } from '../../service/product.service';
-import { LayoutService } from 'src/app/layout/service/app.layout.service';
+import {Product} from '../../api/product';
+import {ProductService} from '../../service/product.service';
+import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {Table} from "primeng/table";
 import {MultiSelect} from "primeng/multiselect";
 import {Commande} from "../../api/commande";
@@ -12,6 +12,10 @@ import {TourneeService} from "../../service/tournee.service";
 import {LigneCommande} from "../../api/ligneCommande";
 import {CommandeService} from "../../service/commande.service";
 import {single} from "rxjs";
+import {CustomerService} from "../../service/customer.service";
+import {Tree} from "primeng/tree";
+import {TreeTable} from "primeng/treetable";
+import {AuthService} from "../auth/auth.service";
 
 @Component({
     templateUrl: './dashboard.component.html',
@@ -19,6 +23,8 @@ import {single} from "rxjs";
 })
 export class DashboardComponent implements OnInit {
 
+    @ViewChild('treeTable')
+    treeTable!: TreeTable;
     productDialog: boolean = false;
     productList: boolean = false;
     showCategories: boolean = true;
@@ -29,7 +35,7 @@ export class DashboardComponent implements OnInit {
     filteredProducts: Product[] = [];
     submitted: boolean = false;
     dateOuverture = new Date();
-    selectedTournee: Tournee = {};
+    selectedTournee: TreeNode = {};
     afficheTournes: boolean = false;
     afficheCommande: boolean = false;
     ligneCommande: LigneCommande = {};
@@ -38,22 +44,22 @@ export class DashboardComponent implements OnInit {
     tourneeTree: TreeNode[] = [];
 
     reglements = [
-        { name: 'Chèque' },
-        { name: 'Espèce' },
-        { name: 'Carte bancaire' }
+        {name: 'Chèque'},
+        {name: 'Espèce'},
+        {name: 'Carte bancaire'}
     ];
 
     etats = [
-        { name: 'Commande' },
-        { name: 'Hors_contraintes' }
+        {name: 'Commande'},
+        {name: 'Hors_contraintes'}
     ];
 
     products!: Product[];
 
 
     constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService,
-                private router: Router, private tourneeService: TourneeService,
-    private commandeService: CommandeService) {
+                private router: Router, private tourneeService: TourneeService, private clientService: CustomerService,
+                private commandeService: CommandeService, private userService: AuthService) {
 
     }
 
@@ -61,8 +67,11 @@ export class DashboardComponent implements OnInit {
         setInterval(() => {
             this.dateOuverture = new Date();
         }, 1);
+        this.generateEasyCode();
         this.commande.mtCde = 0;
         this.commande.etat = 'Commande';
+        this.commande.cp = 'Service CLT ARGEL';
+        this.commande.agent = this.userService.getUsername();
     }
 
     openNew() {
@@ -76,20 +85,80 @@ export class DashboardComponent implements OnInit {
         this.submitted = false;
     }
 
+    searchByCodeClient() {
+        this.clientService.getCustomerByCodeClient(this.commande.codeCliargel).subscribe((data: any) => {
+                console.log(data);
+                if (data === null) {
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
+                    return;
+                } else {
+                    this.commande.nom = data.Client.sLibelle;
+                    this.commande.prenom = data.Client.sPrenom;
+                    this.commande.adresse = data.Client.sAdresse1;
+                    this.commande.detailAdr = data.Client.sAdresse2;
+                    this.commande.ville = data.Client.sVille;
+                    this.commande.pCode = data.Client.sCodPostal;
+                    this.commande.codeIris = data.Client.sIris;
+                    this.commande.telephone = data.Client.tabTel[0].NUMERO;
+                    this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
+                    this.productDialog = false
+                    this.getValidTourneesForClient();
+                }
+            }, (error) => {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
+            }
+        )
+    }
+
+    serchByByTelAndNomAndPCode() {
+        this.clientService.getCustomerByTelAndNomAndPCode(this.commande.telephone, this.commande.nom, this.commande.pCode).subscribe((data: any) => {
+            console.log(data);
+            if (data === null) {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
+                return;
+            } else {
+                this.commande.nom = data.Client.sLibelle;
+                this.commande.prenom = data.Client.sPrenom;
+                this.commande.adresse = data.Client.sAdresse1;
+                this.commande.detailAdr = data.Client.sAdresse2;
+                this.commande.ville = data.Client.sVille;
+                this.commande.pCode = data.Client.sCodPostal;
+                this.commande.telephone = data.Client.tabTel[0].NUMERO;
+                this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
+                this.productDialog = false
+                this.getValidTourneesForClient();
+            }
+        }, (error) => {
+            this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
+        })
+    }
+
 
     onGlobalFilter(table: Table, event: Event) {
         table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
     }
 
-    searchByPostalCode(selectedTournee: Tournee) {
+    searchByPostalCode(selectedTournee: TreeNode) {
+        console.log(selectedTournee);
+        if(selectedTournee.data.HeureDebut === undefined || selectedTournee.data.HeureFin === undefined) {
+            // new this.treeTable.onNodeExpand({node: selectedTournee});
+            this.treeTable.selection = [];
+            this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Veuillez sélectionner un créneau horaire'});
+            return
+        }
         this.selectedTournee = selectedTournee;
-        this.commande.tournee = selectedTournee.tournee
-        this.commande.dateAppel = selectedTournee.dateButoir
-        this.commande.secteur = selectedTournee.secteur
-        this.productService.getProductsByTournee().subscribe((data: any) => {
+        this.commande.tournee = selectedTournee.parent.data.tournee;
+        this.commande.dateAppel = new Date(selectedTournee.parent.data.dateButoir);
+        this.commande.secteur = selectedTournee.parent.data.secteur;
+        this.commande.contrainteH = selectedTournee.data.HeureDebut + ' - ' + selectedTournee.data.HeureFin;
+        this.productService.getProductsByTournee(new Date(this.selectedTournee.parent.data.dateLivraison)).subscribe((data: any) => {
             this.products = data;
-            if(this.products.length === 0) {
-                this.messageService.add({severity:'error', summary: 'Erreur', detail: 'Aucun produit disponible pour cette tournée'});
+            if (this.products.length === 0) {
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Erreur',
+                    detail: 'Aucun produit disponible pour cette tournée'
+                });
                 return;
             } else {
                 this.filteredProducts = this.products;
@@ -102,13 +171,17 @@ export class DashboardComponent implements OnInit {
                 }
                 this.afficheCommande = true;
                 this.productList = true;
-                this.messageService.add({severity:'success', summary: 'Succès', detail: 'Produits chargés avec succès'});
+                this.messageService.add({
+                    severity: 'success',
+                    summary: 'Succès',
+                    detail: 'Produits chargés avec succès'
+                });
             }
         });
     }
 
     filterByCategorie(categories: MultiSelect) {
-        if(categories.value.length === 0) {
+        if (categories.value.length === 0) {
             this.filteredProducts = this.products;
             return;
         } else {
@@ -118,23 +191,61 @@ export class DashboardComponent implements OnInit {
         }
     }
 
-    getValidTournees(pCode: string) {
-        this.commande.pCode = pCode;
-        this.tourneeService.getValidTournees().subscribe((data:any) => {
-            this.tournees = data;
-            if (this.tournees.length > 0) {
-                for (let tournee of this.tournees) {
+    getValidTourneesForClient() {
+        this.tourneeService.getValidTourneesForClient(this.commande.codeCliargel).subscribe((data: any) => {
+            if(data.Tournees === null) {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+                return;
+            } else {
+                for(let tournee of data.Tournees.tabStInfosTournées) {
                     this.tourneeTree.push({
-                        label: tournee.tournee,
-                        data: tournee
+                        data: {
+                            tournee: tournee.CodTour.slice(4,-1),
+                            secteur: tournee.CodTour.slice(0,3),
+                            dateLivraison: tournee.StDatLiv.DatLiv,
+                            dateButoir: tournee.StDatLiv.DatButoir
+                        },
+                        children:
+                            tournee.StDatLiv.tabStCreneaux.map((creneau: any) => {
+                                return {
+                                    // label: creneau.sLibelle,
+                                    data: {
+                                        HeureDebut: creneau.HeureDebut.slice(0,5),
+                                        HeureFin: creneau.HeureFin.slice(0,5)
+                                    }
+                                }
+                            })
                     });
                 }
                 this.afficheTournes = true;
-                this.messageService.add({severity:'success', summary: 'Succès', detail: 'Tournees chargées avec succès'});
-            } else {
-                this.messageService.add({severity:'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+                this.messageService.add({
+                    severity: 'success',
+                    summary: 'Succès',
+                    detail: 'Tournees chargées avec succès'
+                });
             }
+        }, error => {
+            this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
         })
+    }
+
+    getValidTourneesForProspect() {
+        this.tourneeService.getValidTourneesForProspect(this.commande.pCode, this.commande.codeIris).subscribe((data: any) => {
+            console.log(data);
+            if(data === null) {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+                return;
+            } else {
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournees chargées avec succès'
+                    });
+            }
+        }, error => {
+            this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
+            }
+        )
     }
 
     addProduct(product: Product) {
@@ -148,12 +259,16 @@ export class DashboardComponent implements OnInit {
     }
 
     confirmProduct(product: Product) {
-        if(product.quantite > 0) {
+        if (product.quantite > 0) {
             this.commande.mtCde += product.prix * product.quantite;
             this.selectedProducts.push(product);
             product.isEditing = false;
         } else {
-            this.messageService.add({severity:'error', summary: 'Erreur', detail: 'Veuillez saisir une quantité supérieure à 0'});
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Erreur',
+                detail: 'Veuillez saisir une quantité supérieure à 0'
+            });
         }
     }
 
@@ -170,7 +285,6 @@ export class DashboardComponent implements OnInit {
 
     saveCommande() {
         this.commande.dateCde = this.dateOuverture
-        this.commande.easycode = 99000001;
         this.commande.ligneCommandes = [];
         console.log(this.selectedProducts);
         for (let product of this.selectedProducts) {
@@ -178,18 +292,28 @@ export class DashboardComponent implements OnInit {
             this.ligneCommande.quantite = product.quantite;
             this.ligneCommande.prixU = product.prix;
             this.ligneCommande.dateCde = this.commande.dateCde;
-            this.ligneCommande.secteur = this.selectedTournee.secteur;
-            this.ligneCommande.tournee = this.selectedTournee.tournee;
-            this.ligneCommande.dateLivraison = this.selectedTournee.dateLivraison;
+            this.ligneCommande.secteur = this.commande.secteur;
+            this.ligneCommande.tournee = this.commande.tournee;
+            this.ligneCommande.dateLivraison = new Date(this.selectedTournee.parent.data.dateLivraison);
             this.commande.ligneCommandes.push(this.ligneCommande);
             this.ligneCommande = {};
         }
         console.log(this.commande);
         this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
-            this.messageService.add({severity:'success', summary: 'Succès', detail: 'Commande enregistrée avec succès'});
+            this.messageService.add({
+                severity: 'success',
+                summary: 'Succès',
+                detail: 'Commande enregistrée avec succès'
+            });
             this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
         });
 
+    }
+
+    generateEasyCode() {
+        this.commandeService.generateEasyCode().subscribe((data: any) => {
+            this.commande.easycode = data;
+        });
     }
 
     protected readonly single = single;
