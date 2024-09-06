@@ -8,5 +8,5 @@ RUN mvn clean install -DskipTests
 FROM openjdk:17
 COPY --from=build /app/target/**.war /app/argel.war
 EXPOSE 8080
-CMD ["java", "-jar", "/app/argel.war"]
+CMD ["java", "-jar", "/app/argel.war", "--spring.profiles.active=prod"]
 

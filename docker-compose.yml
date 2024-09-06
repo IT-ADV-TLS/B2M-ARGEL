@@ -4,7 +4,7 @@ version: '3.8'
 
 services:
 #  argel-db:
-#    image: "abrarov/mssql-server-2016-developer-windows"
+#    image: "mcr.microsoft.com/mssql/server:2019-latest"
 #    container_name: argel-db
 #    environment:
 #      SA_PASSWORD: "50185440Med*"
@@ -12,15 +12,13 @@ services:
 #    ports:
 #      - "1433:1433"
 #    volumes:
-#        - ./data:/var/opt/mssql
+#        - C:\Program Files\Microsoft SQL Server\MSSQL13.SQLEXPRESS\MSSQL\DATA:/var/opt/mssql
 #    networks:
 #      - argel-network
 
 
   argel-app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: medlaajili97/advancia-argel:argel-back
     container_name: argel-app
     ports:
       - "8080:8080"
@@ -30,15 +28,10 @@ services:
       - "host.docker.internal:host-gateway"
 
   argel-ui:
-    build:
-      context: .
-      dockerfile: argel-ui/Dockerfile
+    image: medlaajili97/advancia-argel:argel-front
     container_name: argel-ui
-    working_dir: /app
-    volumes:
-      - ./argel-ui:/app
     ports:
-        - "80:80"
+        - "4200:4200"
     networks:
       - argel-network
 networks:
