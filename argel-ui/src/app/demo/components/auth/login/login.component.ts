@@ -17,8 +17,8 @@ export class LoginComponent {
     onLogin() {
         this.authService.login(this.username, this.password).subscribe({
             next: (response) => {
-                console.log('Login successful', response);
-                this.authService.saveToken(response.token); // Sauvegarde le jeton JWT
+                console.log('Login successful');
+                this.authService.saveToken(response.token);
                 this.router.navigate(['/dashboard']);
                 this.errorMessage = null;
             },

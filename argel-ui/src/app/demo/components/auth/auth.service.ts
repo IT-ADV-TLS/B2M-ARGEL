@@ -29,14 +29,12 @@ export class AuthService {
     }
 
     saveToken(token: string): void {
-        console.log('Saving token:', token);
         localStorage.setItem(this.tokenKey, token);
         this.isLoggedInSubject.next(true);
     }
 
     getToken(): string | null {
         const token = localStorage.getItem(this.tokenKey);
-        console.log('Retrieved token:', token);
         return token;
     }
 

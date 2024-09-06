@@ -2,11 +2,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { NotfoundComponent } from './demo/components/notfound/notfound.component';
 import { AppLayoutComponent } from "./layout/app.layout.component";
-import { AuthGuard } from './demo/components/auth/authGard';  //
+import { AuthGuard } from './demo/components/auth/authGard';
 
 const routes: Routes = [
     {
-        path: '', redirectTo: 'auth/login', pathMatch: 'full'
+        path: '', redirectTo: 'dashboard', pathMatch: 'full'
     },
     {
         path: '', component: AppLayoutComponent,
@@ -24,6 +24,7 @@ const routes: Routes = [
     { path: 'landing', loadChildren: () => import('./demo/components/landing/landing.module').then(m => m.LandingModule) },
     { path: 'notfound', component: NotfoundComponent },
     { path: '**', redirectTo: '/notfound' },
+
 ];
 
 @NgModule({

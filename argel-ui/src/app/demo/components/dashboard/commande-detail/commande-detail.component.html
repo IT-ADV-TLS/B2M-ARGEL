@@ -1,16 +1,19 @@
-<p-toolbar styleClass="mb-4">
-    <ng-template pTemplate="left">
-        <div class="my-2">
+<p-toolbar style="width: 100%;" class="mb-4">
+    <div class="flex justify-content-between align-items-center w-full">
+        <h2 class="m-0">Détails de la commande</h2>
+        <div>
+            <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2"
+                    [routerLink]="['/dashboard']"
+                    *ngIf="userRole === 'ADMIN'">
+            </button>
+            <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined" [routerLink]="['/dashboard']"></button>
         </div>
-    </ng-template>
-    <ng-template pTemplate="right">
-        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
-        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
-    </ng-template>
+    </div>
 </p-toolbar>
-<p-card header="Détails de la commande">
+
+<p-card>
     <p-divider type="solid">
-        <b>Données Client</b>
+        <b class="card-title">Données Client</b>
     </p-divider>
     <div class="grid p-fluid mt-3">
         <div class="field col-12 md:col-4">
@@ -20,7 +23,7 @@
         </div>
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Code Client :{{commande.codeCliargel}}
+                Code Client : {{commande.codeCliargel}}
             </span>
         </div>
         <div class="field col-12 md:col-4">
@@ -29,11 +32,9 @@
             </span>
         </div>
         <div class="field col-12 md:col-4">
-            <p-inputGroup>
             <span class="p-float-label">
                 Nom : {{commande.nom}}
             </span>
-            </p-inputGroup>
         </div>
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
@@ -71,11 +72,13 @@
             </span>
         </div>
     </div>
+</p-card>
+
+<p-card class="mb-4">
     <p-divider type="solid">
-        <b>Données Commandes</b>
+        <b class="card-title">Données Commandes</b>
     </p-divider>
     <div class="grid p-fluid mt-3">
-        <!-- Section Données Commande et Livraison -->
         <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
@@ -117,25 +120,28 @@
             </span>
         </div>
     </div>
+</p-card>
+
+<p-card>
     <p-divider type="solid">
-        <b>Produits commandés</b>
+        <b class="card-title">Produits commandés</b>
     </p-divider>
     <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
-<!--        <ng-template pTemplate="caption">-->
-<!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
-<!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
-<!--                    <ng-template let-category pTemplate="item">-->
-<!--                        <div class="flex align-items-center">-->
-<!--                            <span class="ml-2">{{category}}</span>-->
-<!--                        </div>-->
-<!--                    </ng-template>-->
-<!--                </p-multiSelect>-->
-<!--                <span class="block mt-2 md:mt-0 p-input-icon-left">-->
-<!--                            <i class="pi pi-search"></i>-->
-<!--                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>-->
-<!--                        </span>-->
-<!--            </div>-->
-<!--        </ng-template>-->
+        <!--        <ng-template pTemplate="caption">-->
+        <!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
+        <!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
+        <!--                    <ng-template let-category pTemplate="item">-->
+        <!--                        <div class="flex align-items-center">-->
+        <!--                            <span class="ml-2">{{category}}</span>-->
+        <!--                        </div>-->
+        <!--                    </ng-template>-->
+        <!--                </p-multiSelect>-->
+        <!--                <span class="block mt-2 md:mt-0 p-input-icon-left">-->
+        <!--                            <i class="pi pi-search"></i>-->
+        <!--                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>-->
+        <!--                        </span>-->
+        <!--            </div>-->
+        <!--        </ng-template>-->
         <ng-template pTemplate="header">
             <tr>
                 <th>Référence</th>
@@ -147,36 +153,23 @@
         </ng-template>
         <ng-template pTemplate="body" let-ligne>
             <tr>
-                <td><span class="p-column-title">Référence</span>
-                    {{ligne.ref}}
-                </td>
-                <td>
-                    <span class="p-column-title">Produit</span>
-                    {{ligne.libelle}}
-                </td>
-                <td>
-                    <span class="p-column-title">Prix</span>
-                    {{ligne.prixU | currency:'EUR'}}
-                </td>
-                <td>
-                    <span class="p-column-title">Categorie</span>
-                    {{ligne.categorie}}
-                </td>
-                <td>
-                    <span class="p-column-title">Quantité</span>
-                    {{ligne.quantite}}
-                </td>
+                <td>{{ligne.ref}}</td>
+                <td>{{ligne.libelle}}</td>
+                <td>{{ligne.prixU | currency:'EUR'}}</td>
+                <td>{{ligne.categorie}}</td>
+                <td>{{ligne.quantite}}</td>
             </tr>
         </ng-template>
     </p-table>
 </p-card>
+
 <p-toolbar styleClass="mb-4 mt-4">
     <ng-template pTemplate="left">
         <div class="my-2">
         </div>
     </ng-template>
     <ng-template pTemplate="right">
-        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']" *ngIf="userRole === 'ADMIN'"></button>
         <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
     </ng-template>
 </p-toolbar>
