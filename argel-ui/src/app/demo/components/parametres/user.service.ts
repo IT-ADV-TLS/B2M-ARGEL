@@ -2,17 +2,19 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import {environment} from "../../../../environments/environment";
+
 
 @Injectable({
     providedIn: 'root'
 })
 export class UserService {
-    private apiUrl = 'http://localhost:8080/api/users';
+    baseUrl = environment.baseUrl;
 
     constructor(private http: HttpClient) {}
 
     createUser(user: any): Observable<any> {
-        return this.http.post<any>(this.apiUrl, user).pipe(
+        return this.http.post<any>(this.baseUrl + '/api/users', user).pipe(
             catchError(error => {
                 console.error('Error creating user:', error);
                 return throwError(error);
@@ -21,7 +23,7 @@ export class UserService {
     }
 
     getUsers(): Observable<any[]> {
-        return this.http.get<any[]>(this.apiUrl).pipe(
+        return this.http.get<any[]>(this.baseUrl + '/api/users').pipe(
             catchError(error => {
                 console.error('Error fetching users:', error);
                 return throwError(error);
@@ -30,7 +32,7 @@ export class UserService {
     }
 
     getUserById(userId: number): Observable<any> {
-        return this.http.get<any>(`${this.apiUrl}/${userId}`).pipe(
+        return this.http.get<any>(`${this.baseUrl + '/api/users'}/${userId}`).pipe(
             catchError(error => {
                 console.error('Error fetching user by ID:', error);
                 return throwError(error);
@@ -39,7 +41,7 @@ export class UserService {
     }
 
     updateUser(user: any): Observable<any> {
-        return this.http.put<any>(`${this.apiUrl}/${user.id}`, user).pipe(
+        return this.http.put<any>(`${this.baseUrl + '/api/users'}/${user.id}`, user).pipe(
             catchError(error => {
                 console.error('Error updating user:', error);
                 return throwError(error);
@@ -48,7 +50,7 @@ export class UserService {
     }
 
     deleteUser(userId: number): Observable<void> {
-        return this.http.delete<void>(`${this.apiUrl}/${userId}`).pipe(
+        return this.http.delete<void>(`${this.baseUrl + '/api/users'}/${userId}`).pipe(
             catchError(error => {
                 console.error('Error deleting user:', error);
                 return throwError(error);

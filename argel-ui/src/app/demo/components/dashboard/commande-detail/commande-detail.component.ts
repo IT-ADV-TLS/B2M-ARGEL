@@ -65,7 +65,11 @@ export class CommandeDetailComponent implements OnInit{
 
     ngOnInit(): void {
         this.userRole = this.authService.getUserRole();
-        console.log(this.userRole);
+    }
+
+    modifier() {
+        this.router.navigate(['/dashboard'], {state: {commande: this.commande}});
+
     }
 
 

@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import {environment} from "../../../../environments/environment";
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService {
-    private apiUrl = 'http://localhost:8080/api/auth/login';
+    baseUrl = environment.baseUrl;
     private tokenKey = 'authToken';
     private roleKey = 'userRole';
     private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
@@ -20,7 +21,7 @@ export class AuthService {
         body.set('username', username);
         body.set('password', password);
 
-        return this.http.post<any>(this.apiUrl, body.toString(), { headers }).pipe(
+        return this.http.post<any>(this.baseUrl + 'api/auth/login', body.toString(), { headers }).pipe(
             tap(response => {
                 this.saveToken(response.token);
                 this.saveRole(response.user.role);

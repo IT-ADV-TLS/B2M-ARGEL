@@ -39,6 +39,9 @@ export class DashboardComponent implements OnInit {
     afficheTournes: boolean = false;
     afficheCommande: boolean = false;
     ligneCommande: LigneCommande = {};
+    userRole: string = '';
+    isEditing: boolean = false;
+
 
     tournees = [];
     tourneeTree: TreeNode[] = [];
@@ -49,9 +52,15 @@ export class DashboardComponent implements OnInit {
         {name: 'Carte bancaire'}
     ];
 
-    etats = [
+    etats: {name: string}[] = [
         {name: 'Commande'},
         {name: 'Hors_contraintes'}
+    ];
+
+
+    civilite = [
+        { name: 'Mr' },
+        { name: 'Mme' }
     ];
 
     products!: Product[];
@@ -59,24 +68,43 @@ export class DashboardComponent implements OnInit {
 
     constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService,
                 private router: Router, private tourneeService: TourneeService, private clientService: CustomerService,
-                private commandeService: CommandeService, private userService: AuthService) {
-
+                private commandeService: CommandeService, private userService: AuthService ,
+                ) {
+        if (this.router.getCurrentNavigation()?.extras.state) {
+            this.commande = this.router.getCurrentNavigation()?.extras.state['commande'];
+            this.isEditing = true;
+        }
     }
 
     ngOnInit() {
-        setInterval(() => {
-            this.dateOuverture = new Date();
-        }, 1);
-        this.generateEasyCode();
-        this.commande.mtCde = 0;
-        this.commande.etat = 'Commande';
-        this.commande.cp = 'Service CLT ARGEL';
-        this.commande.agent = this.userService.getUsername();
+        console.log(this.isEditing);
+        if(!this.isEditing) {
+            setInterval(() => {
+                this.dateOuverture = new Date();
+            }, 1);
+            this.generateEasyCode();
+            this.commande.mtCde = 0;
+            this.commande.etat = 'Commande';
+            this.commande.cp = 'Service CLT ARGEL';
+            this.commande.agent = this.userService.getUsername();
+        } else {
+            this.getValidTourneesForClient()
+
+        }
+        this.userRole = this.userService.getUserRole();
+        if (this.userRole === 'ADMIN') {
+            this.etats.push(
+                { name: 'Annulé Qualité' },
+                { name: 'Hors_contraintes_ NOK' }
+            );
+        }
     }
+
 
     openNew() {
         this.submitted = false;
         this.productDialog = true;
+        this.isEditing = false;
     }
 
 
@@ -217,12 +245,28 @@ export class DashboardComponent implements OnInit {
                             })
                     });
                 }
-                this.afficheTournes = true;
-                this.messageService.add({
-                    severity: 'success',
-                    summary: 'Succès',
-                    detail: 'Tournees chargées avec succès'
-                });
+
+                if(this.isEditing){
+                    this.selectedTournee = this.tourneeTree.find((value: TreeNode) => {
+                        value.data.tournee === this.commande.tournee;
+                        value.data.secteur === this.commande.secteur;
+                        value.data.dateButoir === this.commande.dateAppel;
+                        value.data.HeureDebut + ' - ' + value.data.HeureFin === this.commande.contrainteH
+                    });
+                    this.afficheTournes = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournees chargées avec succès'
+                    });
+                } else {
+                    this.afficheTournes = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournees chargées avec succès'
+                    });
+                }
             }
         }, error => {
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
@@ -232,15 +276,36 @@ export class DashboardComponent implements OnInit {
     getValidTourneesForProspect() {
         this.tourneeService.getValidTourneesForProspect(this.commande.pCode, this.commande.codeIris).subscribe((data: any) => {
             console.log(data);
-            if(data === null) {
+            if(data.Tournees === null) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
                 return;
             } else {
-                    this.messageService.add({
-                        severity: 'success',
-                        summary: 'Succès',
-                        detail: 'Tournees chargées avec succès'
+                for(let tournee of data.Tournees.tabStInfosTournées) {
+                    this.tourneeTree.push({
+                        data: {
+                            tournee: tournee.CodTour.slice(4,-1),
+                            secteur: tournee.CodTour.slice(0,3),
+                            dateLivraison: tournee.StDatLiv.DatLiv,
+                            dateButoir: tournee.StDatLiv.DatButoir
+                        },
+                        children:
+                            tournee.StDatLiv.tabStCreneaux.map((creneau: any) => {
+                                return {
+                                    // label: creneau.sLibelle,
+                                    data: {
+                                        HeureDebut: creneau.HeureDebut.slice(0,5),
+                                        HeureFin: creneau.HeureFin.slice(0,5)
+                                    }
+                                }
+                            })
                     });
+                }
+                this.afficheTournes = true;
+                this.messageService.add({
+                    severity: 'success',
+                    summary: 'Succès',
+                    detail: 'Tournees chargées avec succès'
+                });
             }
         }, error => {
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
@@ -284,29 +349,39 @@ export class DashboardComponent implements OnInit {
     }
 
     saveCommande() {
-        this.commande.dateCde = this.dateOuverture
-        this.commande.ligneCommandes = [];
-        console.log(this.selectedProducts);
-        for (let product of this.selectedProducts) {
-            this.ligneCommande.ref = product.ref;
-            this.ligneCommande.quantite = product.quantite;
-            this.ligneCommande.prixU = product.prix;
-            this.ligneCommande.dateCde = this.commande.dateCde;
-            this.ligneCommande.secteur = this.commande.secteur;
-            this.ligneCommande.tournee = this.commande.tournee;
-            this.ligneCommande.dateLivraison = new Date(this.selectedTournee.parent.data.dateLivraison);
-            this.commande.ligneCommandes.push(this.ligneCommande);
-            this.ligneCommande = {};
-        }
-        console.log(this.commande);
-        this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
-            this.messageService.add({
-                severity: 'success',
-                summary: 'Succès',
-                detail: 'Commande enregistrée avec succès'
+        if (this.isEditing) {
+            this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
+                this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Commande mise à jour avec succès' });
+                this.productDialog = false;
+                this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
+            }, () => {
+                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Erreur lors de la mise à jour de la commande' });
             });
-            this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
-        });
+        } else {
+            this.commande.dateCde = this.dateOuverture
+            this.commande.ligneCommandes = [];
+            console.log(this.selectedProducts);
+            for (let product of this.selectedProducts) {
+                this.ligneCommande.ref = product.ref;
+                this.ligneCommande.quantite = product.quantite;
+                this.ligneCommande.prixU = product.prix;
+                this.ligneCommande.dateCde = this.commande.dateCde;
+                this.ligneCommande.secteur = this.commande.secteur;
+                this.ligneCommande.tournee = this.commande.tournee;
+                this.ligneCommande.dateLivraison = new Date(this.selectedTournee.parent.data.dateLivraison);
+                this.commande.ligneCommandes.push(this.ligneCommande);
+                this.ligneCommande = {};
+            }
+            console.log(this.commande);
+            this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
+                this.messageService.add({
+                    severity: 'success',
+                    summary: 'Succès',
+                    detail: 'Commande enregistrée avec succès'
+                });
+                this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
+            });
+        }
 
     }
 

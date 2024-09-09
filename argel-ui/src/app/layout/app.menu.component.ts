@@ -19,8 +19,8 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Home',
                 items: [
-                    {label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/dashboard']},
-                    {label: 'Historique Commandes', icon: 'pi pi-fw pi-box', routerLink: ['/historique']}
+                    {label: 'Prise de commande', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/dashboard']},
+                    {label: 'Historique Commandes', icon: 'pi pi-fw pi-history', routerLink: ['/historique']}
                 ]
             }
         ];

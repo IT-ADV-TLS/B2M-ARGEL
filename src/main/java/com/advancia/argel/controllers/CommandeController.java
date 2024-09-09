@@ -1,12 +1,14 @@
 package com.advancia.argel.controllers;
 
 import com.advancia.argel.dtos.CommandeDto;
+import com.advancia.argel.dtos.UserDto;
 import com.advancia.argel.entities.Commande;
 import com.advancia.argel.services.CommandeService;
 import com.advancia.argel.services.LigneCommandeService;
 import org.apache.catalina.mapper.Mapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -47,5 +49,6 @@ public class CommandeController {
     public Integer getEasycode() {
         return commandeService.generateNewEasycode();
     }
+
 
 }

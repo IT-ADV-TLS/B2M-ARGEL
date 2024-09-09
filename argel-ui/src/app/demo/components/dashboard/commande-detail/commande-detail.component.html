@@ -3,7 +3,7 @@
         <h2 class="m-0">Détails de la commande</h2>
         <div>
             <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2"
-                    [routerLink]="['/dashboard']"
+                    (click)="modifier()"
                     *ngIf="userRole === 'ADMIN'">
             </button>
             <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined" [routerLink]="['/dashboard']"></button>
