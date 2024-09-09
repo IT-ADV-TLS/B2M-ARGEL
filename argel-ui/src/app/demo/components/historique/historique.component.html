@@ -5,7 +5,7 @@
                 Liste des commandes
             </h5>
             <p-table #dt1 [value]="commandes" [paginator]="true" [rows]="10"
-                     [globalFilterFields]="['easycode', 'nom', 'prenom', 'dateCde']"
+                     [globalFilterFields]="['easycode', 'nom', 'prenom', 'agent']"
                      [rowHover]="true" styleClass="p-datatable-gridlines"
                      responsiveLayout="scroll">
                 <ng-template pTemplate="caption">

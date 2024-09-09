@@ -14,6 +14,7 @@ export class AppTopBarComponent {
     isDropdownVisible = false;
     items!: MenuItem[];
     isAuthenticated$: Observable<boolean>;
+    username : string;
 
     @ViewChild('menubutton') menuButton!: ElementRef;
     @ViewChild('topbarmenubutton') topbarMenuButton!: ElementRef;
@@ -22,8 +23,9 @@ export class AppTopBarComponent {
     constructor(
         private authService: AuthService,
         private router: Router,
-        public layoutService: LayoutService
+        public layoutService: LayoutService,
     ) {
+        this.username=this.authService.getUsername();
         this.isAuthenticated$ = this.authService.isAuthenticated();
     }
 
@@ -34,5 +36,6 @@ export class AppTopBarComponent {
     onLogout() {
         this.authService.logout();
         this.router.navigate(['/auth/login']);
+        localStorage.clear();
     }
 }

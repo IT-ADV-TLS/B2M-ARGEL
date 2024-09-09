@@ -45,6 +45,15 @@ public class CommandeController {
                 .collect(Collectors.toList());
     }
 
+    @GetMapping("/agent")
+    public List<CommandeDto> getCommandesByAgent(@RequestParam String agent) {
+        List<Commande> commandes = commandeService.getCommandesByAgent(agent); // Filtrer par agent dans le service
+        return commandes.stream()
+                .map(commande -> modelMapper.map(commande, CommandeDto.class))
+                .collect(Collectors.toList());
+    }
+
+
     @GetMapping("/easycode")
     public Integer getEasycode() {
         return commandeService.generateNewEasycode();

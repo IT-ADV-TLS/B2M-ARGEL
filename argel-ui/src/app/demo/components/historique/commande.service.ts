@@ -15,4 +15,9 @@ export class CommandeService {
     getCommandes(): Observable<any[]> {
         return this.http.get<any[]>(`${this.baseUrl + '/api/commandes'}/all`);
     }
+    getCommandesByAgent(agent: string): Observable<any[]> {
+        return this.http.get<any[]>(`${this.baseUrl + '/api/commandes'}/agent`, {
+            params: { agent }
+        });
+    }
 }

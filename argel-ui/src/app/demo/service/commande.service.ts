@@ -26,5 +26,5 @@ export class CommandeService {
     generateEasyCode() {
         return this.http.get<any>(this.baseUrl + '/api/commandes/easycode')
     }
-    
+
 }

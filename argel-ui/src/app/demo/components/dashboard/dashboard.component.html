@@ -37,13 +37,13 @@
                                     <input type="text" [(ngModel)]="commande.nom" pInputText placeholder="Nom du client"/>
                                 </p-inputGroup>
                                 <p-inputGroup class="mb-2">
-                                    <input type="text" [(ngModel)]="commande.pCode" pInputText placeholder="Code postal"/>
+                                    <input type="text" [(ngModel)]="commande.pcode" pInputText placeholder="Code postal"/>
                                 </p-inputGroup>
                             </div>
                             <div class="col-3 align-content-center justify-content-center">
                                 <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"
                                         (click)="serchByByTelAndNomAndPCode()"
-                                        [disabled]="!commande.telephone || !commande.nom || !commande.pCode"></button>
+                                        [disabled]="!commande.telephone || !commande.nom || !commande.pcode"></button>
                             </div>
                         </div>
                     </ng-template>
@@ -125,7 +125,7 @@
                     type="text"
                     id="pcode"
                     pInputText
-                    [(ngModel)]="commande.pCode"
+                    [(ngModel)]="commande.pcode"
                 />
                 <label for="pcode">Code Postal</label>
             </span>
@@ -193,7 +193,7 @@
                             </div>
                     <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                    <button pButton pRipple [disabled]="!commande.pCode || !commande.codeIris" (click)="getValidTourneesForProspect()"
+                    <button pButton pRipple [disabled]="!commande.pcode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
                     </div>

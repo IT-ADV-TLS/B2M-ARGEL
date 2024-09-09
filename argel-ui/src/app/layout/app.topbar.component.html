@@ -18,7 +18,9 @@
                 <span>Options</span>
             </button>
 
+
             <div [ngClass]="{'dropdown-menu': true, 'show': isDropdownVisible}">
+                <span>{{ username }}</span>
                 <button class="p-link logout" (click)="onLogout()" aria-label="Se déconnecter">
                     <i class="pi pi-sign-out"></i>
                     <span> Se déconnecter</span>

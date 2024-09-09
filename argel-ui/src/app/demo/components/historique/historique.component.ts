@@ -3,6 +3,7 @@ import { Table } from 'primeng/table';
 import { MessageService } from "primeng/api";
 import { CommandeService } from "./commande.service";
 import {Router} from "@angular/router";
+import {AuthService} from "../auth/auth.service";
 
 @Component({
     templateUrl: './historique.component.html',
@@ -14,19 +15,31 @@ export class HistoriqueComponent implements OnInit {
     @ViewChild('dt1') dt1: Table;
     commandes: any[] = [];
     selectedDate: Date;
+    userRole : string;
+    username : string;
 
 
     constructor(private commandeService: CommandeService,
-                private router: Router) {}
+                private router: Router,
+                private userService: AuthService) {}
 
     ngOnInit() {
+        this.username=this.userService.getUsername();
+        this.userRole = this.userService.getUserRole();
         this.getCommandes();
     }
 
     getCommandes() {
-        this.commandeService.getCommandes().subscribe((data) => {
-            this.commandes = data;
-        });
+        if(this.userRole === 'ADMIN'){
+            this.commandeService.getCommandes().subscribe((data) => {
+                this.commandes = data;
+            });
+        }
+        else{
+            this.commandeService.getCommandesByAgent(this.username).subscribe((data) => {
+                this.commandes = data;
+            });
+        }
     }
 
     nouvelleCommande() {

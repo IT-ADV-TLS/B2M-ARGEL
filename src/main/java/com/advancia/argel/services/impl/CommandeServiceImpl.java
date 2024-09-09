@@ -35,4 +35,8 @@ public class CommandeServiceImpl implements CommandeService {
         // Génération du nouveau easycode
         return lastEasycode == null ? 1 : lastEasycode + 1;
     }
+
+    public List<Commande> getCommandesByAgent(String agent) {
+        return argelRe.findByAgent(agent); // Utilisez une requête JPA pour filtrer par agent
+    }
 }

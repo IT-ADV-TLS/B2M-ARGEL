@@ -10,7 +10,7 @@ export interface Commande {
     adresse?: string;
     detailAdr?: string;
     ville?: string;
-    pCode?: string;
+    pcode?: string;
     codeIris?: string;
     mtCde?: number;
     commentaireBl?: string;

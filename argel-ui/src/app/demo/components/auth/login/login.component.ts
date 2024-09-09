@@ -21,6 +21,7 @@ export class LoginComponent {
                 this.authService.saveToken(response.token);
                 this.router.navigate(['/dashboard']);
                 this.errorMessage = null;
+
             },
             error: (error) => {
                 console.error('Login failed', error);

@@ -125,7 +125,7 @@ export class DashboardComponent implements OnInit {
                     this.commande.adresse = data.Client.sAdresse1;
                     this.commande.detailAdr = data.Client.sAdresse2;
                     this.commande.ville = data.Client.sVille;
-                    this.commande.pCode = data.Client.sCodPostal;
+                    this.commande.pcode = data.Client.sCodPostal;
                     this.commande.codeIris = data.Client.sIris;
                     this.commande.telephone = data.Client.tabTel[0].NUMERO;
                     this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
@@ -139,7 +139,7 @@ export class DashboardComponent implements OnInit {
     }
 
     serchByByTelAndNomAndPCode() {
-        this.clientService.getCustomerByTelAndNomAndPCode(this.commande.telephone, this.commande.nom, this.commande.pCode).subscribe((data: any) => {
+        this.clientService.getCustomerByTelAndNomAndPCode(this.commande.telephone, this.commande.nom, this.commande.pcode).subscribe((data: any) => {
             console.log(data);
             if (data === null) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
@@ -150,7 +150,7 @@ export class DashboardComponent implements OnInit {
                 this.commande.adresse = data.Client.sAdresse1;
                 this.commande.detailAdr = data.Client.sAdresse2;
                 this.commande.ville = data.Client.sVille;
-                this.commande.pCode = data.Client.sCodPostal;
+                this.commande.pcode = data.Client.sCodPostal;
                 this.commande.telephone = data.Client.tabTel[0].NUMERO;
                 this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
                 this.productDialog = false
@@ -274,7 +274,7 @@ export class DashboardComponent implements OnInit {
     }
 
     getValidTourneesForProspect() {
-        this.tourneeService.getValidTourneesForProspect(this.commande.pCode, this.commande.codeIris).subscribe((data: any) => {
+        this.tourneeService.getValidTourneesForProspect(this.commande.pcode, this.commande.codeIris).subscribe((data: any) => {
             console.log(data);
             if(data.Tournees === null) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});

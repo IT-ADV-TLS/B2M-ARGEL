@@ -30,7 +30,7 @@ public class Commande {
     private String ville;
 
     @Column(name = "PCode", length = 5)
-    private String pCode;
+    private String pcode;
 
     @Column(name = "Detail_Adr", length = 200)
     private String detailAdr;

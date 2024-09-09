@@ -17,11 +17,23 @@ public class JwtUtil {
     @Value("${jwt.expiration-ms}")
     private long jwtExpirationInMs;
 
+    @Value("${jwt.refresh-expiration-ms}")
+    private long refreshExpirationInMs;
+
     public String generateToken(String username) {
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(new Date().getTime() + jwtExpirationInMs))
+                .signWith(SignatureAlgorithm.HS512, secretKey.getBytes())
+                .compact();
+    }
+
+    public String generateRefreshToken(String username) {
+        return Jwts.builder()
+                .setSubject(username)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(new Date().getTime() + refreshExpirationInMs))
                 .signWith(SignatureAlgorithm.HS512, secretKey.getBytes())
                 .compact();
     }

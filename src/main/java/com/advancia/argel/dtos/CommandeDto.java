@@ -14,7 +14,7 @@ public class CommandeDto {
     private String prenom;
     private String adresse;
     private String ville;
-    private String pCode;
+    private String pcode;
     private String detailAdr;
     private double mtCde;
     private String commentaireBL;
