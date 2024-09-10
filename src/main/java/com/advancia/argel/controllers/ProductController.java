@@ -19,9 +19,6 @@ public class ProductController {
 
     @PostMapping("/all")
     public List<Produit> getAllProducts(@RequestBody LocalDateTime dateLivraison) {
-//        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-//        LocalDate dateLivraisonParsed = LocalDate.parse(dateLivraison, formatter);
-//        LocalDateTime dateLivraisonParsed2 = dateLivraisonParsed.atStartOfDay();
         return produitService.getAllProduits(dateLivraison);
     }
 }

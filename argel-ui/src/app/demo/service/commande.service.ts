@@ -20,6 +20,7 @@ export class CommandeService {
     }
 
     saveCommande(commande: Commande) {
+      console.log(commande);
         return this.http.post<any>(this.baseUrl + '/api/commandes/save', commande)
     }
 

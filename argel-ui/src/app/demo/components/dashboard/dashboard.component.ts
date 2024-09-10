@@ -88,7 +88,7 @@ export class DashboardComponent implements OnInit {
             this.commande.cp = 'Service CLT ARGEL';
             this.commande.agent = this.userService.getUsername();
         } else {
-            this.getValidTourneesForClient()
+            this.getValidTourneesForClient();
 
         }
         this.userRole = this.userService.getUserRole();
@@ -175,11 +175,11 @@ export class DashboardComponent implements OnInit {
             return
         }
         this.selectedTournee = selectedTournee;
-        this.commande.tournee = selectedTournee.parent.data.tournee;
-        this.commande.dateAppel = new Date(selectedTournee.parent.data.dateButoir);
-        this.commande.secteur = selectedTournee.parent.data.secteur;
+        this.commande.tournee = selectedTournee.data.tournee;
+        this.commande.dateAppel = new Date(selectedTournee.data.dateButoir);
+        this.commande.secteur = selectedTournee.data.secteur;
         this.commande.contrainteH = selectedTournee.data.HeureDebut + ' - ' + selectedTournee.data.HeureFin;
-        this.productService.getProductsByTournee(new Date(this.selectedTournee.parent.data.dateLivraison)).subscribe((data: any) => {
+        this.productService.getProductsByTournee(new Date(this.selectedTournee.data.dateLivraison)).subscribe((data: any) => {
             this.products = data;
             if (this.products.length === 0) {
                 this.messageService.add({
@@ -238,6 +238,10 @@ export class DashboardComponent implements OnInit {
                                 return {
                                     // label: creneau.sLibelle,
                                     data: {
+                                        tournee: tournee.CodTour.slice(4,-1),
+                                        secteur: tournee.CodTour.slice(0,3),
+                                        dateLivraison: tournee.StDatLiv.DatLiv,
+                                        dateButoir: tournee.StDatLiv.DatButoir,
                                         HeureDebut: creneau.HeureDebut.slice(0,5),
                                         HeureFin: creneau.HeureFin.slice(0,5)
                                     }
@@ -245,14 +249,21 @@ export class DashboardComponent implements OnInit {
                             })
                     });
                 }
-
+                console.log(this.tourneeTree);
                 if(this.isEditing){
-                    this.selectedTournee = this.tourneeTree.find((value: TreeNode) => {
-                        value.data.tournee === this.commande.tournee;
-                        value.data.secteur === this.commande.secteur;
-                        value.data.dateButoir === this.commande.dateAppel;
-                        value.data.HeureDebut + ' - ' + value.data.HeureFin === this.commande.contrainteH
-                    });
+                    for (let tournee of this.tourneeTree) {
+                        if(tournee.data.dateButoir === this.commande.dateAppel.toLocaleString().slice(0,10)) {
+                        for (let creneau of tournee.children) {
+                            if(creneau.data.HeureDebut + ' - ' + creneau.data.HeureFin === this.commande.contrainteH) {
+                                this.selectedTournee = creneau;
+                                // this.selectedTournee.parent = tournee;
+                                break;
+                            }
+                        }
+                        }
+                    }
+                    console.log(this.selectedTournee);
+                    this.searchByPostalCode(this.selectedTournee);
                     this.afficheTournes = true;
                     this.messageService.add({
                         severity: 'success',
@@ -368,7 +379,7 @@ export class DashboardComponent implements OnInit {
                 this.ligneCommande.dateCde = this.commande.dateCde;
                 this.ligneCommande.secteur = this.commande.secteur;
                 this.ligneCommande.tournee = this.commande.tournee;
-                this.ligneCommande.dateLivraison = new Date(this.selectedTournee.parent.data.dateLivraison);
+                this.ligneCommande.dateLivraison = new Date(this.selectedTournee.data.dateLivraison);
                 this.commande.ligneCommandes.push(this.ligneCommande);
                 this.ligneCommande = {};
             }

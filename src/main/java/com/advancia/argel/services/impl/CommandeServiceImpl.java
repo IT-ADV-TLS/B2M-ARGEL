@@ -33,7 +33,7 @@ public class CommandeServiceImpl implements CommandeService {
         // Récupération du dernier easycode
         Integer lastEasycode = argelRe.findLastEasycode();
         // Génération du nouveau easycode
-        return lastEasycode == null ? 1 : lastEasycode + 1;
+        return lastEasycode == null ? 99000000 : lastEasycode < 99000000 ? 99000000 : lastEasycode + 1;
     }
 
     public List<Commande> getCommandesByAgent(String agent) {

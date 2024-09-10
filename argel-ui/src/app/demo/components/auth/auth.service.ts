@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import {environment} from "../../../../environments/environment";
+import {Router} from "@angular/router";
 
 @Injectable({
     providedIn: 'root'
@@ -13,7 +14,7 @@ export class AuthService {
     private roleKey = 'userRole';
     private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
 
-    constructor(private http: HttpClient) { }
+    constructor(private http: HttpClient, private router: Router) { }
 
     login(username: string, password: string): Observable<any> {
         const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
@@ -26,8 +27,30 @@ export class AuthService {
                 this.saveToken(response.token);
                 this.saveRole(response.user.role);
                 this.saveUsername(response.user.username);
+                this.setRefreshToken(response.refreshToken);
             })
         );
+    }
+
+    refreshToken(){
+        console.log(this.getRefreshToken())
+        return this.http.post(this.baseUrl + '/api/auth/refresh', {}, {headers: {Authorization: `Bearer ${this.getRefreshToken()}`}}).subscribe((res: any) => {
+            console.log(res)
+            this.saveToken(res.token);
+            this.saveRole(res.user.role);
+            this.saveUsername(res.user.username);
+            this.router.navigateByUrl('/dashboard');
+        }), (err: any) => {
+            this.router.navigateByUrl('/authentication/login');
+        }
+    }
+
+    setRefreshToken(refreshToken: string): void {
+        localStorage.setItem('refreshToken', refreshToken);
+    }
+
+    getRefreshToken(): string | null {
+        return localStorage.getItem('refreshToken');
     }
 
     saveToken(token: string): void {

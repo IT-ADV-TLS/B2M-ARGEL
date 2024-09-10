@@ -94,7 +94,7 @@
                 <label for="prenom">Prénom</label>
             </span>
                             </div>
-                            <div class="field col-12 md:col-4">
+                            <div class="field align-self-center col-12 md:col-4">
             <span class="p-float-label">
                 <textarea
                     id="adresse"
@@ -106,7 +106,7 @@
                 <label for="adresse">Adresse</label>
             </span>
                             </div>
-                            <div class="field col-12 md:col-4">
+                            <div class="field align-self-center col-12 md:col-4">
             <span class="p-float-label">
                 <textarea
                     id="détail_adr"
@@ -130,7 +130,7 @@
                 <label for="pcode">Code Postal</label>
             </span>
                         </p-inputGroup>
-                        <p-inputGroup>
+                        <p-inputGroup class="mt-5">
             <span class="p-float-label">
                 <input #codeIris
                     type="text"
@@ -191,7 +191,7 @@
                 <label for="commentaire">Commentaire</label>
             </span>
                             </div>
-                    <div class="field col-12 md:col-4">
+                    <div class="field align-self-center col-12 md:col-4">
             <span class="p-float-label">
                     <button pButton pRipple [disabled]="!commande.pcode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
@@ -199,15 +199,14 @@
                     </div>
                         </div>
                     </p-panel>
-        <p-divider type="solid" *ngIf="afficheTournes || isEditing">
+        <p-divider type="solid" *ngIf="afficheTournes">
             <b>Dates des livraisons possibles</b>
         </p-divider>
-        <div class="grid p-fluid mt-3 justify-content-center" *ngIf="afficheTournes || isEditing">
+        <div class="grid p-fluid mt-3 justify-content-center" *ngIf="afficheTournes">
 
-            <p-treeTable #treeTable [value]="tourneeTree" [(selection)]="selectedTournee"  selectionMode="single" dataKey="HeureDebut"
+            <p-treeTable #treeTable [value]="tourneeTree" [(selection)]="selectedTournee"  selectionMode="single"
                          [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }"
-                         on
-            (onNodeSelect)="searchByPostalCode(selectedTournee)">
+            (onNodeSelect)="selectedTournee.data.HeureDebut ? searchByPostalCode(selectedTournee) : selectedTournee = null">
                 <ng-template pTemplate="header">
                     <tr>
                         <th>Tournee</th>
@@ -232,7 +231,7 @@
                 </ng-template>
             </p-treeTable>
         </div>
-                    <p-panel class="col-12" header="Données de la commande et de la livraison" [toggleable]="true" *ngIf="afficheCommande || isEditing"
+                    <p-panel class="col-12" header="Données de la commande et de la livraison" [toggleable]="true" *ngIf="afficheCommande"
                              expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
                         <div class="grid p-fluid mt-3">
                     <div class="field col-12 md:col-4">
@@ -273,10 +272,10 @@
                             </div>
                         </div>
                     </p-panel>
-        <p-divider type="solid" *ngIf="selectedProducts.length>0 || isEditing">
+        <p-divider type="solid" *ngIf="selectedProducts.length>0">
             <b>Produits à commander</b>
         </p-divider>
-        <p-table [value]="selectedProducts" *ngIf="selectedProducts.length>0 || isEditing" responsiveLayout="scroll" [rows]="10" [paginator]="true" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix total : {{commande.mtCde | currency:'EUR'}}" [rowsPerPageOptions]="[10,20,30]" dataKey="ref">
+        <p-table [value]="selectedProducts" *ngIf="selectedProducts.length>0" responsiveLayout="scroll" [rows]="10" [paginator]="true" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix total : {{commande.mtCde | currency:'EUR'}}" [rowsPerPageOptions]="[10,20,30]" dataKey="ref">
             <ng-template pTemplate="header">
                 <tr>
                     <th>Référence</th>
@@ -311,15 +310,15 @@
                 </tr>
             </ng-template>
         </p-table>
-        <p-panel class="col-12" header="Liste des produits" [toggleable]="true" *ngIf="productList || isEditing"
+        <p-panel class="col-12" header="Liste des produits" [toggleable]="true" *ngIf="productList"
                  expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
-            <div class="grid p-fluid mt-3" *ngIf="showCategories || isEditing">
+            <div class="grid p-fluid mt-3" *ngIf="showCategories">
                 <p-card class="col-12 md:col-4" *ngFor="let categorie of categorieList"
                         [header]="categorie" [style]="{width: '100%'}"
                 (click)="listProductPerCategory(categorie)">
                 </p-card>
             </div>
-                    <p-table #dt [value]="filteredProducts" *ngIf="showProducts || isEditing" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
+                    <p-table #dt [value]="filteredProducts" *ngIf="showProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
                         <ng-template pTemplate="caption">
                             <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
                                 <button pButton pRipple label="Categories" icon="pi pi-arrow-left"
@@ -359,11 +358,11 @@
                                 </td>
                                 <td>
                                     <span class="p-column-title">Quantité</span>
-                                    <div *ngIf="product.isEditing || isEditing">
+                                    <div *ngIf="product.isEditing">
                                         <input class="mr-2" type="number" [min]="0" pInputText [(ngModel)]="product.quantite" required/>
                                         <button pButton pRipple icon="pi pi-check" class="p-button-success p-button-outlined mr-2" (click)="confirmProduct(product)"></button>
                                     </div>
-                                    <div *ngIf="!product.isEditing || isEditing">
+                                    <div *ngIf="!product.isEditing">
                                         <button pButton pRipple icon="pi pi-plus" class="p-button-danger p-button-outlined mr-2" (click)="addProduct(product)"></button>
                                     </div>
                                 </td>
@@ -374,12 +373,12 @@
         <p-toolbar styleClass="mt-4 mb-4">
             <ng-template pTemplate="left">
                 <div class="my-2">
-                    <h2 *ngIf="selectedProducts.length>0 || isEditing">Total de la commande : {{commande.mtCde | currency:'EUR'}}</h2>
+                    <h2 *ngIf="selectedProducts.length>0">Total de la commande : {{commande.mtCde | currency:'EUR'}}</h2>
                 </div>
             </ng-template>
             <ng-template pTemplate="right">
                     <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
-                    <button *ngIf="selectedProducts.length>0 || isEditing"  pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
+                    <button *ngIf="selectedProducts.length>0"  pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
             </ng-template>
         </p-toolbar>
     </div>
