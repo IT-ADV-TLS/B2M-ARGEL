@@ -270,6 +270,39 @@
                 <label for="commentaire_bl">Commentaire BL</label>
             </span>
                             </div>
+                            <div class="field col-12 md:col-4" *ngIf="userRole === 'ADMIN'">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="motif"
+                    pInputText
+                    [(ngModel)]="commande.motif"
+                />
+                <label for="motif">Motif</label>
+            </span>
+                            </div>
+                            <div class="field col-12 md:col-4" *ngIf="userRole === 'ADMIN'">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="commentaire_qual"
+                    pInputText
+                    [(ngModel)]="commande.commentaireQual"
+                />
+                <label for="commentaire_qual">Commentaire Qualité</label>
+            </span>
+                            </div>
+                            <div class="field col-12 md:col-4">
+            <span class="p-float-label" *ngIf="userRole === 'ADMIN'">
+                <input
+                    type="text"
+                    id="agent"
+                    pInputText
+                    [(ngModel)]="commande.agent"
+                />
+                <label for="agent">Agent</label>
+            </span>
+                            </div>
                         </div>
                     </p-panel>
         <p-divider type="solid" *ngIf="selectedProducts.length>0">
@@ -318,7 +351,7 @@
                 (click)="listProductPerCategory(categorie)">
                 </p-card>
             </div>
-                    <p-table #dt [value]="filteredProducts" *ngIf="showProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
+                    <p-table #dt [value]="filteredProducts" *ngIf="showProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','ref']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
                         <ng-template pTemplate="caption">
                             <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
                                 <button pButton pRipple label="Categories" icon="pi pi-arrow-left"

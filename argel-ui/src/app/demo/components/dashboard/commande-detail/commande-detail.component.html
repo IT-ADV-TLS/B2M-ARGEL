@@ -11,158 +11,210 @@
     </div>
 </p-toolbar>
 
-<p-card>
-    <p-divider type="solid">
-        <b class="card-title">Données Client</b>
-    </p-divider>
-    <div class="grid p-fluid mt-3">
-        <div class="field col-12 md:col-4">
+<div class="mt-4">
+    <p-card>
+        <p-divider type="solid">
+            <b class="card-title">Données Client</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Easycode : {{commande.easycode}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Code Client : {{commande.codeCliargel}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Civilité : {{commande.civilite}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Nom : {{commande.nom}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Prénom : {{commande.prenom}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Ville : {{commande.ville}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Adresse : {{commande.adresse}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Détail Adresse : {{commande.detailAdr}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Code postal : {{commande.pcode}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 N° téléphone : {{commande.telephone}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Commentaire : {{commande.commentaire}}
             </span>
+            </div>
         </div>
-    </div>
-</p-card>
-
-<p-card class="mb-4">
-    <p-divider type="solid">
-        <b class="card-title">Données Commandes</b>
-    </p-divider>
-    <div class="grid p-fluid mt-3">
-        <div class="field col-12 md:col-4">
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card class="mb-4">
+        <p-divider type="solid">
+            <b class="card-title">Données Commandes</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Montant de la commande : {{commande.mtCde | currency:'EUR'}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Commentaire BL : {{commande.commentaireBl}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Règlement : {{commande.reglement}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Etat : {{commande.etat}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Motif : {{commande.motif}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Commentaire Qualité : {{commande.commentaireQual}}
             </span>
-        </div>
-        <div class="field col-12 md:col-4">
+            </div>
+            <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 Label : {{commande.agent}}
             </span>
+            </div>
         </div>
-    </div>
-</p-card>
-
-<p-card>
-    <p-divider type="solid">
-        <b class="card-title">Produits commandés</b>
-    </p-divider>
-    <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
-        <!--        <ng-template pTemplate="caption">-->
-        <!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
-        <!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
-        <!--                    <ng-template let-category pTemplate="item">-->
-        <!--                        <div class="flex align-items-center">-->
-        <!--                            <span class="ml-2">{{category}}</span>-->
-        <!--                        </div>-->
-        <!--                    </ng-template>-->
-        <!--                </p-multiSelect>-->
-        <!--                <span class="block mt-2 md:mt-0 p-input-icon-left">-->
-        <!--                            <i class="pi pi-search"></i>-->
-        <!--                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>-->
-        <!--                        </span>-->
-        <!--            </div>-->
-        <!--        </ng-template>-->
-        <ng-template pTemplate="header">
-            <tr>
-                <th>Référence</th>
-<!--                <th>Produit</th>-->
-                <th>Prix</th>
-<!--                <th>Categorie</th>-->
-                <th>Quantité</th>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-ligne>
-            <tr>
-                <td>{{ligne.ref}}</td>
-<!--                <td>{{ligne.libelle}}</td>-->
-                <td>{{ligne.prixU | currency:'EUR'}}</td>
-<!--                <td>{{ligne.categorie}}</td>-->
-                <td>{{ligne.quantite}}</td>
-            </tr>
-        </ng-template>
-    </p-table>
-</p-card>
-
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card class="mb-4">
+        <p-divider type="solid">
+            <b class="card-title">Données Commandes</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Montant de la commande : {{commande.mtCde | currency:'EUR'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Commentaire BL : {{commande.commentaireBl}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Règlement : {{commande.reglement}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Etat : {{commande.etat}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Motif : {{commande.motif}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Commentaire Qualité : {{commande.commentaireQual}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Label : {{commande.agent}}
+            </span>
+            </div>
+        </div>
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card>
+        <p-divider type="solid">
+            <b class="card-title">Produits commandés</b>
+        </p-divider>
+        <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
+            <!--        <ng-template pTemplate="caption">-->
+            <!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
+            <!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
+            <!--                    <ng-template let-category pTemplate="item">-->
+            <!--                        <div class="flex align-items-center">-->
+            <!--                            <span class="ml-2">{{category}}</span>-->
+            <!--                        </div>-->
+            <!--                    </ng-template>-->
+            <!--                </p-multiSelect>-->
+            <!--                <span class="block mt-2 md:mt-0 p-input-icon-left">-->
+            <!--                            <i class="pi pi-search"></i>-->
+            <!--                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>-->
+            <!--                        </span>-->
+            <!--            </div>-->
+            <!--        </ng-template>-->
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Référence</th>
+                    <!--                <th>Produit</th>-->
+                    <th>Prix</th>
+                    <!--                <th>Categorie</th>-->
+                    <th>Quantité</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-ligne>
+                <tr>
+                    <td>{{ligne.ref}}</td>
+                    <!--                <td>{{ligne.libelle}}</td>-->
+                    <td>{{ligne.prixU | currency:'EUR'}}</td>
+                    <!--                <td>{{ligne.categorie}}</td>-->
+                    <td>{{ligne.quantite}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
 <p-toolbar styleClass="mb-4 mt-4">
     <ng-template pTemplate="left">
         <div class="my-2">

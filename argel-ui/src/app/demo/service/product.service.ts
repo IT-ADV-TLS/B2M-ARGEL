@@ -34,4 +34,8 @@ export class ProductService {
     getProductsByTournee(dateLivraison: Date) {
         return this.http.post<any>(this.baseUrl + '/api/products/all', dateLivraison)
     }
+
+    findByReference(reference: string) {
+        return this.http.get<any>(this.baseUrl + '/api/products/ref/' + reference)
+    }
 }
