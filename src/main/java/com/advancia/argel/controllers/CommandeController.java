@@ -3,6 +3,7 @@ package com.advancia.argel.controllers;
 import com.advancia.argel.dtos.CommandeDto;
 import com.advancia.argel.dtos.UserDto;
 import com.advancia.argel.entities.Commande;
+import com.advancia.argel.repositories.CommandeRepository;
 import com.advancia.argel.services.CommandeService;
 import com.advancia.argel.services.LigneCommandeService;
 import org.apache.catalina.mapper.Mapper;
@@ -12,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
@@ -26,6 +28,9 @@ public class CommandeController {
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Autowired
+    private CommandeRepository commandeRepository;
 
     @PostMapping("/save")
     public CommandeDto addCommande(@RequestBody CommandeDto commandeDto) {
@@ -58,6 +63,17 @@ public class CommandeController {
     public Integer getEasycode() {
         return commandeService.generateNewEasycode();
     }
+
+
+    @GetMapping("/by-easycode/{easycode}")
+    public ResponseEntity<Commande> getCommandeByEasycode(@PathVariable Long easycode) {
+        Optional<Commande> commande = commandeRepository.findByEasycode(easycode);
+        return commande.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+
+
 
 
 }

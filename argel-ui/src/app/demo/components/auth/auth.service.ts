@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import {Observable, BehaviorSubject, throwError} from 'rxjs';
+import {catchError, tap} from 'rxjs/operators';
 import {environment} from "../../../../environments/environment";
 import {Router} from "@angular/router";
 
@@ -32,18 +32,39 @@ export class AuthService {
         );
     }
 
-    refreshToken(){
-        console.log(this.getRefreshToken())
-        return this.http.post(this.baseUrl + '/api/auth/refresh', {}, {headers: {Authorization: `Bearer ${this.getRefreshToken()}`}}).subscribe((res: any) => {
-            console.log(res)
-            this.saveToken(res.token);
-            this.saveRole(res.user.role);
-            this.saveUsername(res.user.username);
-            this.router.navigateByUrl('/dashboard');
-        }), (err: any) => {
-            this.router.navigateByUrl('/authentication/login');
-        }
+    isTokenExpiringSoon(): boolean {
+        const token = this.getToken();
+        if (!token) return false;
+
+        const expiry = (JSON.parse(atob(token.split('.')[1]))).exp;
+        const currentTime = Math.floor(Date.now() / 1000);
+        const bufferTime = 60; // 1 minute avant l'expiration
+        return (expiry - currentTime) < bufferTime;
     }
+
+    refreshToken(): Observable<any> {
+        const refreshToken = this.getRefreshToken();
+        if (!refreshToken) {
+            this.router.navigateByUrl('/auth/login');
+            return throwError('No refresh token available');
+        }
+
+        return this.http.post<any>(`${this.baseUrl}/api/auth/refresh`, {}, {
+            headers:new HttpHeaders({
+                'Authorization': `Bearer ${this.getToken()}` // Assure-toi que getToken() retourne un token valide
+            })
+        }).pipe(
+            tap(res => {
+                this.saveToken(res.accessToken);
+                this.setRefreshToken(res.refreshToken);
+            }),
+            catchError(err => {
+                this.router.navigateByUrl('/auth/login');
+                return throwError(err);
+            })
+        );
+    }
+
 
     setRefreshToken(refreshToken: string): void {
         localStorage.setItem('refreshToken', refreshToken);

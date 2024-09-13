@@ -35,6 +35,11 @@ export class ProductService {
         return this.http.post<any>(this.baseUrl + '/api/products/all', dateLivraison)
     }
 
+    getAllProducts() {
+        return this.http.post<any>(`${this.baseUrl}/api/products/allP`, {});
+    }
+
+
     findByReference(reference: string) {
         return this.http.get<any>(this.baseUrl + '/api/products/ref/' + reference)
     }

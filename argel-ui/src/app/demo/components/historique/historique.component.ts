@@ -73,12 +73,15 @@ export class HistoriqueComponent implements OnInit {
 
 
     onRowClick(commande: any) {
-        if (commande) {
-            this.router.navigate(['/dashboard/commande-detail'], {state: {commande: commande}});
+        if (commande && commande.easycode) {
+            this.router.navigate(['/dashboard/commande-detail', commande.easycode]);
         } else {
-            console.error('Aucune commande sélectionnée ou ID manquant');
+            console.error('Aucune commande sélectionnée ou easycode manquant');
         }
     }
+
+
+
 
 
 

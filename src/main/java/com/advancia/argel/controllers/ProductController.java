@@ -21,4 +21,9 @@ public class ProductController {
     public List<Produit> getAllProducts(@RequestBody LocalDateTime dateLivraison) {
         return produitService.getAllProduits(dateLivraison);
     }
+
+    @PostMapping("/allP")
+    public List<Produit> getAllProducts() {
+        return produitService.getAll();
+    }
 }

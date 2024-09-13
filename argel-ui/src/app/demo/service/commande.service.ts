@@ -28,4 +28,7 @@ export class CommandeService {
         return this.http.get<any>(this.baseUrl + '/api/commandes/easycode')
     }
 
+    getCommandeByEasycode(easycode: number): Observable<Commande> {
+        return this.http.get<any>(this.baseUrl + '/api/commandes/by-easycode/' + easycode);
+    }
 }

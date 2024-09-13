@@ -6,7 +6,7 @@ import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {Table} from "primeng/table";
 import {MultiSelect} from "primeng/multiselect";
 import {Commande} from "../../api/commande";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Tournee} from "../../api/tournee";
 import {TourneeService} from "../../service/tournee.service";
 import {LigneCommande} from "../../api/ligneCommande";
@@ -16,6 +16,7 @@ import {CustomerService} from "../../service/customer.service";
 import {Tree} from "primeng/tree";
 import {TreeTable} from "primeng/treetable";
 import {AuthService} from "../auth/auth.service";
+import {HttpErrorResponse} from "@angular/common/http";
 
 @Component({
     templateUrl: './dashboard.component.html',
@@ -68,17 +69,33 @@ export class DashboardComponent implements OnInit {
 
     constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService,
                 private router: Router, private tourneeService: TourneeService, private clientService: CustomerService,
-                private commandeService: CommandeService, private userService: AuthService ,
-                ) {
-        if (this.router.getCurrentNavigation()?.extras.state) {
-            this.commande = this.router.getCurrentNavigation()?.extras.state['commande'];
-            this.isEditing = true;
-        }
-    }
+                private commandeService: CommandeService, private userService: AuthService , private route: ActivatedRoute
+    ) {}
 
-    ngOnInit() {
-        console.log(this.isEditing);
-        if(!this.isEditing) {
+    ngOnInit(): void {
+        // Get the easycode from the URL
+        const easycode = this.route.snapshot.paramMap.get('easycode');
+        console.log('Easycode:', easycode);
+
+        if (easycode) {
+            this.commandeService.getCommandeByEasycode(+easycode).subscribe({
+                next: (data: Commande) => {
+                    console.log('Data received:', data);
+                    this.commande = data;
+                    this.isEditing = true;
+                    this.getValidTourneesForClient();
+                },
+                error: (err: HttpErrorResponse) => {
+                    console.error('Error fetching commande:', err);
+                    if (err.status === 404) {
+                        console.error('Commande not found');
+                    } else {
+                        console.error('Unexpected error:', err);
+                    }
+                }
+            });
+        } else {
+            this.isEditing = false;
             setInterval(() => {
                 this.dateOuverture = new Date();
             }, 1);
@@ -87,9 +104,8 @@ export class DashboardComponent implements OnInit {
             this.commande.etat = 'Commande';
             this.commande.cp = 'Service CLT ARGEL';
             this.commande.agent = this.userService.getUsername();
-        } else {
-            this.getValidTourneesForClient();
         }
+
         this.userRole = this.userService.getUserRole();
         if (this.userRole === 'ADMIN') {
             this.etats.push(
@@ -98,6 +114,7 @@ export class DashboardComponent implements OnInit {
             );
         }
     }
+
 
 
     openNew() {
@@ -391,7 +408,7 @@ export class DashboardComponent implements OnInit {
                 this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
                     this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Commande mise à jour avec succès' });
                     this.productDialog = false;
-                    this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
+                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
                 }, () => {
                     this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Erreur lors de la mise à jour de la commande' });
                 });
@@ -417,7 +434,7 @@ export class DashboardComponent implements OnInit {
                         summary: 'Succès',
                         detail: 'Commande enregistrée avec succès'
                     });
-                    this.router.navigate(['/dashboard/commande-detail'], {state: {commande: data}});
+                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
                 });
             }
         }

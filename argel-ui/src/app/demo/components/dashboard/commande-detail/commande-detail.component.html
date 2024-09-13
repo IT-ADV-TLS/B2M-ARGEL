@@ -127,47 +127,32 @@
 <div class="mt-4">
     <p-card class="mb-4">
         <p-divider type="solid">
-            <b class="card-title">Données Commandes</b>
+            <b class="card-title">Données Livraison</b>
         </p-divider>
         <div class="grid p-fluid mt-3">
             <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
+                Date de l'appel : {{commande.dateAppel | date: 'dd/MM/yyyy'}}
             </span>
             </div>
             <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Montant de la commande : {{commande.mtCde | currency:'EUR'}}
+                Sécteur de la commande : {{commande.secteur}}
             </span>
             </div>
             <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Commentaire BL : {{commande.commentaireBl}}
+                Date de livraison : {{commande.ligneCommandes[0].dateLivraison | date: 'dd/MM/yyyy'}}
             </span>
             </div>
             <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Règlement : {{commande.reglement}}
+                Tournée : {{commande.tournee}}
             </span>
             </div>
             <div class="field col-12 md:col-4">
             <span class="p-float-label">
-                Etat : {{commande.etat}}
-            </span>
-            </div>
-            <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Motif : {{commande.motif}}
-            </span>
-            </div>
-            <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Commentaire Qualité : {{commande.commentaireQual}}
-            </span>
-            </div>
-            <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                Label : {{commande.agent}}
+                Contrainte horraire : {{commande.contrainteH}}
             </span>
             </div>
         </div>
@@ -179,36 +164,19 @@
             <b class="card-title">Produits commandés</b>
         </p-divider>
         <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
-            <!--        <ng-template pTemplate="caption">-->
-            <!--            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">-->
-            <!--                <p-multiSelect #ms [options]="categorieList"  placeholder="Catégorie" class="w-full sm:w-auto" (onChange)="filterByCategorie(ms)">-->
-            <!--                    <ng-template let-category pTemplate="item">-->
-            <!--                        <div class="flex align-items-center">-->
-            <!--                            <span class="ml-2">{{category}}</span>-->
-            <!--                        </div>-->
-            <!--                    </ng-template>-->
-            <!--                </p-multiSelect>-->
-            <!--                <span class="block mt-2 md:mt-0 p-input-icon-left">-->
-            <!--                            <i class="pi pi-search"></i>-->
-            <!--                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>-->
-            <!--                        </span>-->
-            <!--            </div>-->
-            <!--        </ng-template>-->
             <ng-template pTemplate="header">
                 <tr>
                     <th>Référence</th>
-                    <!--                <th>Produit</th>-->
+                    <th>Produit</th>
                     <th>Prix</th>
-                    <!--                <th>Categorie</th>-->
                     <th>Quantité</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-ligne>
                 <tr>
                     <td>{{ligne.ref}}</td>
-                    <!--                <td>{{ligne.libelle}}</td>-->
+                    <td>{{ligne.libelle}}</td>
                     <td>{{ligne.prixU | currency:'EUR'}}</td>
-                    <!--                <td>{{ligne.categorie}}</td>-->
                     <td>{{ligne.quantite}}</td>
                 </tr>
             </ng-template>

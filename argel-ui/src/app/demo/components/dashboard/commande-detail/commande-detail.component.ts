@@ -12,14 +12,18 @@ import {CalendarModule} from "primeng/calendar";
 import {DropdownModule} from "primeng/dropdown";
 import {InputNumberModule} from "primeng/inputnumber";
 import {CommonModule, CurrencyPipe, DatePipe, NgForOf} from "@angular/common";
-import {Router, RouterLink} from "@angular/router";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {MultiSelectModule} from "primeng/multiselect";
 import {TableModule} from "primeng/table";
 import {ToolbarModule} from "primeng/toolbar";
-import {TourneeService} from "../../../service/tournee.service";
-import {Tournee} from "../../../api/tournee";
+
 import {RadioButtonModule} from "primeng/radiobutton";
 import { AuthService } from '../../auth/auth.service';
+import {Product} from "../../../api/product";
+import {LigneCommande} from "../../../api/ligneCommande";
+import {ProductService} from "../../../service/product.service";
+import {CommandeService} from "../../../service/commande.service";
+import {HttpErrorResponse} from "@angular/common/http";
 
 
 @Component({
@@ -51,27 +55,74 @@ import { AuthService } from '../../auth/auth.service';
   templateUrl: './commande-detail.component.html',
   styleUrl: './commande-detail.component.scss'
 })
-export class CommandeDetailComponent implements OnInit{
-
+export class CommandeDetailComponent implements OnInit {
     commande: Commande = {};
     userRole: string = '';
+    selectedProducts: Product[] = [];
+    products!: Product[];
 
-
-    constructor(private router: Router, private authService: AuthService) {
-        if (this.router.getCurrentNavigation()?.extras.state) {
-            this.commande = this.router.getCurrentNavigation()?.extras.state['commande'];
-        }
-    }
+    constructor(
+        private router: Router,
+        private route: ActivatedRoute,
+        private commandeService: CommandeService,
+        private authService: AuthService,
+        private productService: ProductService
+    ) {}
 
     ngOnInit(): void {
         this.userRole = this.authService.getUserRole();
+
+        const easycode = this.route.snapshot.paramMap.get('easycode');
+        console.log('Easycode:', easycode);
+
+        if (easycode) {
+            this.commandeService.getCommandeByEasycode(+easycode).subscribe({
+                next: (data: Commande) => {
+                    console.log('Data received:', data);
+                    this.commande = data;
+                    this.loadProducts();
+                },
+                error: (err: HttpErrorResponse) => {
+                    console.error('Error fetching commande:', err);
+                    if (err.status === 404) {
+                        console.error('Commande not found');
+                    } else {
+                        console.error('Unexpected error:', err);
+                    }
+                }
+            });
+        }
+    }
+
+
+
+
+
+    loadProducts() {
+        this.productService.getAllProducts().subscribe((data: Product[]) => {
+            this.products = data;
+
+            this.selectedProducts = this.commande.ligneCommandes.map((ligneCommande: LigneCommande) => {
+                const product = this.products.find((product: Product) => product.ref === ligneCommande.ref);
+
+                if (product) {
+                    ligneCommande.libelle = product.libelle;
+                }
+
+                return product;
+            });
+        });
     }
 
     modifier() {
-        this.router.navigate(['/dashboard'], {state: {commande: this.commande}});
-
+        if (this.commande && this.commande.easycode) {
+            this.router.navigate(['dashboard/modifier', this.commande.easycode]);
+        } else {
+            console.error('Commande or Easycode not found');
+        }
     }
 
 
-
 }
+
+

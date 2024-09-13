@@ -1,5 +1,6 @@
 package com.advancia.argel.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,13 +13,15 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "Argel_Commandes")
 public class LigneCommande {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "ID", nullable = false)
     private Long id;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "Easycode")
+    @JsonBackReference
     private Commande easycode;
 
     @Column(name = "Ref", nullable = false, length = 10)

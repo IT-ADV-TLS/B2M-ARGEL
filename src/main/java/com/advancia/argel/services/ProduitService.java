@@ -8,4 +8,5 @@ import java.util.List;
 public interface ProduitService {
 
     List<Produit> getAllProduits(LocalDateTime dateLivraison);
+    List<Produit> getAll();
 }

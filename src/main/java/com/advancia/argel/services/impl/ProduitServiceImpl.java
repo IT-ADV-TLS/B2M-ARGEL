@@ -37,4 +37,11 @@ public class ProduitServiceImpl implements ProduitService {
         return produits;
 //        return produitRepository.findAll();
     }
+
+    @Override
+    public List<Produit> getAll() {
+        return produitRepository.findAll();
+    }
+
+
 }

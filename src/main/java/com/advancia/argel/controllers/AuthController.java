@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,29 +50,29 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public void refresh(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    public ResponseEntity<AuthenticationResponse> refresh(HttpServletRequest request) {
         final String authorizationHeader = request.getHeader("Authorization");
 
-        final String refreshToken;
-
-        final String userEmail;
-
         if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
-            return;
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        refreshToken = authorizationHeader.substring(7);
-        userEmail = jwtUtil.extractUsername(refreshToken);
-        if (userEmail != null) {
-            var userDetails = this.userRepository.findByUsername(userEmail);
-            if (jwtUtil.validateToken(refreshToken, userEmail)) {
-                var accessToken = jwtUtil.generateToken(userEmail);
-                var authenticationResponse = AuthenticationResponse.builder()
-                        .accessToken(accessToken)
-                        .refreshToken(refreshToken)
-                        .build();
-                new ObjectMapper().writeValue(response.getOutputStream(), authenticationResponse);
-            }
+        final String refreshToken = authorizationHeader.substring(7);
+        String userEmail = jwtUtil.extractUsername(refreshToken);
+
+        if (userEmail != null && jwtUtil.validateToken(refreshToken, userEmail)) {
+            String newAccessToken = jwtUtil.generateToken(userEmail);
+            String newRefreshToken = jwtUtil.generateRefreshToken(userEmail);
+
+            AuthenticationResponse response = AuthenticationResponse.builder()
+                    .accessToken(newAccessToken)
+                    .refreshToken(newRefreshToken)
+                    .build();
+
+            return ResponseEntity.ok(response);
         }
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
     }
+
 }
