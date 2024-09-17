@@ -19,9 +19,13 @@ services:
 
   argel-app:
     image: medlaajili97/advancia-argel:argel-back
+    pull_policy: always
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
     container_name: argel-app
     ports:
-      - "8080:8080"
+      - "8181:8181"
     networks:
       - argel-network
     extra_hosts:
@@ -29,11 +33,48 @@ services:
 
   argel-ui:
     image: medlaajili97/advancia-argel:argel-front
+    pull_policy: always
+#    build:
+#      context: ./argel-ui
+#      dockerfile: Dockerfile
     container_name: argel-ui
     ports:
         - "4200:4200"
     networks:
       - argel-network
+
+#  prometheus:
+#    image: prom/prometheus:v2.46.0
+#    ports:
+#      - 9090:9090
+#    volumes:
+#      - ./monitoring/prometheus/tmp:/prometheus
+#      - ./monitoring/prometheus/config:/etc/prometheus
+#    command: --config.file=/etc/prometheus/prometheus.yml --log.level=debug
+#    networks:
+#      - argel-network
+#
+#  grafana:
+#    image: grafana/grafana:10.0.3
+#    ports:
+#      - 3000:3000
+#    volumes:
+#      - ./monitoring/grafana/tmp:/var/lib/grafana
+#      - ./monitoring/grafana/grafana.ini:/etc/grafana/grafana.ini
+#    networks:
+#      - argel-network
+#
+#  alertmanager:
+#    image: prom/alertmanager:v0.25.0
+#    ports:
+#      - "9093:9093"
+#    volumes:
+#      - ./monitoring/alert-manager/tmp:/data
+#      - ./monitoring/alert-manager/config:/config
+#    command: --config.file=/config/alertmanager.yaml --log.level=debug
+#    networks:
+#      - argel-network
+
 networks:
     argel-network:
         driver: bridge

@@ -35,6 +35,7 @@ export class AppTopBarComponent {
 
     onLogout() {
         this.authService.logout();
+        this.toggleDropdown();
         this.router.navigate(['/auth/login']);
         localStorage.clear();
     }

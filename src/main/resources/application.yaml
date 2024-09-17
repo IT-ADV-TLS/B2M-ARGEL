@@ -21,6 +21,6 @@ spring:
 # JWT configuration
 jwt:
   secret: Le1eC1uvpqkGbSXHtzEDEJtghMLaUlKjZi9cmj4QkQgpJyAYR8asWQOiqMnLogOET7aFhZyj0CbcYpSt6tCr/g==
-  expiration-ms: 60000
+  expiration-ms: 86400000
   refresh-expiration-ms: 864000000
 

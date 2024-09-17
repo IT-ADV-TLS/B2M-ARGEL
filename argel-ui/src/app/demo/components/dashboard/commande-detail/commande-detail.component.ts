@@ -60,6 +60,7 @@ export class CommandeDetailComponent implements OnInit {
     userRole: string = '';
     selectedProducts: Product[] = [];
     products!: Product[];
+    modifAgent: boolean = false;
 
     constructor(
         private router: Router,
@@ -67,11 +68,16 @@ export class CommandeDetailComponent implements OnInit {
         private commandeService: CommandeService,
         private authService: AuthService,
         private productService: ProductService
-    ) {}
+    ) {
+
+        if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['role']!==undefined) {
+            this.modifAgent = this.router.getCurrentNavigation()?.extras.queryParams['role'] === 'AGENT' ? true : false;
+        }
+    }
 
     ngOnInit(): void {
         this.userRole = this.authService.getUserRole();
-
+        console.log('ModifAgent:', this.modifAgent);
         const easycode = this.route.snapshot.paramMap.get('easycode');
         console.log('Easycode:', easycode);
 
@@ -120,6 +126,10 @@ export class CommandeDetailComponent implements OnInit {
         } else {
             console.error('Commande or Easycode not found');
         }
+    }
+
+    nouvelleCommande() {
+        this.router.navigate(['/dashboard']);
     }
 
 

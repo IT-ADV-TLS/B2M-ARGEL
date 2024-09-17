@@ -1,7 +1,9 @@
+server:
+  port: 8181
 # database configuration
 spring:
   datasource:
-    url: jdbc:sqlserver://host.docker.internal:49981;encrypt=true;trustServerCertificate=true;databaseName=argel
+    url: jdbc:sqlserver://192.168.0.35:49981;encrypt=true;trustServerCertificate=true;databaseName=argel
     username: sa
     password: 50185440Med*
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
@@ -21,5 +23,25 @@ spring:
 # JWT configuration
 jwt:
   secret: Le1eC1uvpqkGbSXHtzEDEJtghMLaUlKjZi9cmj4QkQgpJyAYR8asWQOiqMnLogOET7aFhZyj0CbcYpSt6tCr/g==
-  expiration-ms: 3600000
+  expiration-ms: 86400000
+  refresh-expiration-ms: 864000000
+
+#Monitoring Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ["prometheus", "health", "info", "metrics", "refresh", "flyway", "liquibase", "httptrace", "loggers", "heapdump", "threaddump", "env", "auditevents", "beans", "caches", "conditions", "configprops", "features", "httptrace", "integrationgraph", "jolokia", "mappings", "scheduledtasks", "sessions", "shutdown", "startup"]
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
 

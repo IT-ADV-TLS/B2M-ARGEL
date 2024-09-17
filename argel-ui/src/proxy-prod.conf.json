@@ -1,6 +1,6 @@
 {
     "/v1": {
-        "target": "http://argel-app:8080",
+        "target": "http://argel-app:8181",
         "secure": false,
         "changeOrigin": true,
         "pathRewrite": {
