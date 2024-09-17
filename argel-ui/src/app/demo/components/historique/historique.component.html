@@ -10,23 +10,106 @@
                      responsiveLayout="scroll">
                 <ng-template pTemplate="caption">
                     <div class="flex justify-content-between flex-column sm:flex-row">
+                        <!-- Section with buttons for "Nouvelle commande", search, and export -->
                         <div class="flex">
-                            <button pButton label="Nouvelle commande" class=" p-button-danger p-button-outlined mb-2 mr-2" icon="pi pi-plus" (click)="nouvelleCommande()"></button>
+                            <!-- "Nouvelle commande" button -->
+                            <button
+                                pButton
+                                label="Nouvelle commande"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                icon="pi pi-plus"
+                                (click)="nouvelleCommande()">
+                            </button>
+
+                            <!-- Search input -->
                             <span class="p-input-icon-left mb-2">
-                            <i class="pi pi-search"></i>
-                            <input pInputText type="text" #filter (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Recherche" class="w-full"/>
-                            </span>
+                <i class="pi pi-search"></i>
+                <input
+                    pInputText
+                    type="text"
+                    #filter
+                    (input)="dt1.filterGlobal($event.target.value, 'contains')"
+                    placeholder="Recherche"
+                    class="w-full" />
+            </span>
+                            <button
+                                pButton
+                                pRipple
+                                label="Rechercher Par Date"
+                                icon="pi pi-search"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                (click)="openNew()">
+                            </button>
+                            <button
+                                pButton
+                                label="Exporter"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                icon="pi pi-file-export"
+                                (click)="exporterTable()">
+                            </button>
                         </div>
-                        <div class="flex">
-                            <p-calendar
-                                [(ngModel)]="selectedDate"
-                                [showIcon]="true"
-                                dateFormat="yy-mm-dd"
-                                (onSelect)="rechercherParDate()">
-                            </p-calendar>
-                        </div>
+                        <p-dialog
+                            [(visible)]="productDialog"
+                            [style]="{width: '600px',height: 'auto'}"
+                            header="Recherche Par Date"
+                            [modal]="true"
+                            class="p-fluid">
+
+                            <ng-template pTemplate="content">
+                                <p-divider type="solid">
+                                    <b>Recherche par date de commande</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDate"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDate()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+
+                                </div>
+                                <p-divider type="solid">
+                                    <b>Recherche par date d'appel</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDateAppel"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDateAppel()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+                                </div>
+                                <p-divider type="solid">
+                                    <b>Recherche par date de Livraison</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDateLivraison"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDateLivraison()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dialog>
                     </div>
                 </ng-template>
+
 
                 <ng-template pTemplate="header">
                     <tr>
@@ -35,7 +118,6 @@
                         <th>Nom</th>
                         <th>Prénom</th>
                         <th>Date commande</th>
-<!--                        <th>Date livraison</th>-->
                         <th>Date appel</th>
                         <th>Montant</th>
                         <th>Etat</th>
@@ -60,9 +142,6 @@
                         <td style="min-width: 50px;">
                             <span class="customer-badge status-{{commande.dateCde}}">{{commande.dateCde | date: 'dd-MM-yyyy HH:mm:ss'}}</span>
                         </td>
-<!--                        <td style="min-width: 50px;">-->
-<!--                            <span class="customer-badge status-{{commande.dateLivraison}}">{{commande.dateLivraison | date:'short'}}</span>-->
-<!--                        </td>-->
                         <td style="min-width: 50px;">
                             <span class="customer-badge status-{{commande.dateAppel}}">{{commande.dateAppel | date: 'dd-MM-yyyy'}}</span>
                         </td>
@@ -75,10 +154,6 @@
                         <td style="min-width: 50px;">
                             <span class="customer-badge status-{{commande.agent}}">{{commande.agent}}</span>
                         </td>
-<!--                        <td>-->
-<!--                            <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-text p-button-sm"></button>-->
-<!--                            <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-text p-button-sm p-button-danger"></button>-->
-<!--                        </td>-->
                     </tr>
                 </ng-template>
 
