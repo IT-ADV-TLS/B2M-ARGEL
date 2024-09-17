@@ -22,7 +22,7 @@ export class AuthService {
         body.set('username', username);
         body.set('password', password);
 
-        return this.http.post<any>(this.baseUrl + 'api/auth/login', body.toString(), { headers }).pipe(
+        return this.http.post<any>(this.baseUrl + '/api/auth/login', body.toString(), { headers }).pipe(
             tap(response => {
                 this.saveToken(response.token);
                 this.saveRole(response.user.role);

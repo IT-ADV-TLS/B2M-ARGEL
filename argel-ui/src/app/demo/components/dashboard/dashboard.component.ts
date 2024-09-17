@@ -118,15 +118,12 @@ export class DashboardComponent implements OnInit {
 
 
     openNew() {
-        this.submitted = false;
         this.productDialog = true;
-        this.isEditing = false;
     }
 
 
     hideDialog() {
         this.productDialog = false;
-        this.submitted = false;
     }
 
     searchByCodeClient() {
@@ -434,7 +431,9 @@ export class DashboardComponent implements OnInit {
                         summary: 'Succès',
                         detail: 'Commande enregistrée avec succès'
                     });
-                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
+                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
+                        queryParams: { role: this.userRole}
+                    });
                 });
             }
         }

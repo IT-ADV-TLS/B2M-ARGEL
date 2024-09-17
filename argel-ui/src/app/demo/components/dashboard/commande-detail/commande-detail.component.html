@@ -4,9 +4,9 @@
         <div>
             <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2"
                     (click)="modifier()"
-                    *ngIf="userRole === 'ADMIN'">
+                    *ngIf="userRole === 'ADMIN' || modifAgent">
             </button>
-            <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined" [routerLink]="['/dashboard']"></button>
+            <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined" (click)="nouvelleCommande()"></button>
         </div>
     </div>
 </p-toolbar>
@@ -107,12 +107,12 @@
             </span>
             </div>
             <div class="field col-12 md:col-4">
-            <span class="p-float-label">
+            <span *ngIf="userRole === 'ADMIN'" class="p-float-label">
                 Motif : {{commande.motif}}
             </span>
             </div>
             <div class="field col-12 md:col-4">
-            <span class="p-float-label">
+            <span *ngIf="userRole === 'ADMIN'" class="p-float-label">
                 Commentaire Qualité : {{commande.commentaireQual}}
             </span>
             </div>
@@ -189,7 +189,7 @@
         </div>
     </ng-template>
     <ng-template pTemplate="right">
-        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']" *ngIf="userRole === 'ADMIN'"></button>
-        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" (click)="modifier()" *ngIf="userRole === 'ADMIN' || modifAgent"></button>
+        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" (click)="nouvelleCommande()"></button>
     </ng-template>
 </p-toolbar>
