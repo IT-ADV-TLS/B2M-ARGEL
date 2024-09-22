@@ -1,15 +1,12 @@
 package com.advancia.argel.controllers;
 
 import com.advancia.argel.dtos.CommandeDto;
-import com.advancia.argel.dtos.UserDto;
 import com.advancia.argel.entities.Commande;
 import com.advancia.argel.repositories.CommandeRepository;
 import com.advancia.argel.services.CommandeService;
 import com.advancia.argel.services.LigneCommandeService;
-import org.apache.catalina.mapper.Mapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -66,14 +63,8 @@ public class CommandeController {
 
 
     @GetMapping("/by-easycode/{easycode}")
-    public ResponseEntity<Commande> getCommandeByEasycode(@PathVariable Long easycode) {
-        Optional<Commande> commande = commandeRepository.findByEasycode(easycode);
-        return commande.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public CommandeDto getCommandeByEasycode(@PathVariable Integer easycode) {
+        Optional<Commande> commande = commandeRepository.findById(easycode);
+        return modelMapper.map(commande, CommandeDto.class);
     }
-
-
-
-
-
 }

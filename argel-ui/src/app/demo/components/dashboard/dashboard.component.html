@@ -21,7 +21,7 @@
                                 </p-inputGroup>
                             </div>
                             <div class="col-3">
-                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"
+                                <button pButton pRipple icon="pi pi-search" class="p-button-danger mr-2"
                                         (click)="searchByCodeClient()" [disabled]="!commande.codeCliargel"></button>
                             </div>
                         </div>
@@ -31,7 +31,7 @@
                         <div class="grid">
                             <div class="col-9">
                                 <p-inputGroup class="mb-2">
-                                    <input type="text" [(ngModel)]="commande.telephone" pInputText placeholder="Numéro de téléphone"/>
+                                    <input type="text " [(ngModel)]="commande.telephone" pInputText placeholder="Numéro de téléphone"/>
                                 </p-inputGroup>
                                 <p-inputGroup class="mb-2">
                                     <input type="text" [(ngModel)]="commande.nom" pInputText placeholder="Nom du client"/>
@@ -41,7 +41,7 @@
                                 </p-inputGroup>
                             </div>
                             <div class="col-3 align-content-center justify-content-center">
-                                <button pButton pRipple icon="pi pi-search" class="p-button-primary mr-2"
+                                <button pButton pRipple icon="pi pi-search" class="p-button-danger mr-2"
                                         (click)="serchByByTelAndNomAndPCode()"
                                         [disabled]="!commande.telephone || !commande.nom || !commande.pcode"></button>
                             </div>
@@ -49,7 +49,7 @@
                     </ng-template>
 
                     <ng-template pTemplate="footer">
-                        <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text p-button-secondary" (click)="hideDialog()"></button>
+                        <button pButton pRipple label="Annuler" icon="pi pi-times" class="p-button-text p-button-secondary" (click)="hideDialog()"></button>
                     </ng-template>
                 </p-dialog>
             </ng-template>
@@ -209,11 +209,11 @@
             (onNodeSelect)="selectedTournee.data.HeureDebut ? searchByPostalCode(selectedTournee) : selectedTournee = null">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th>Tournee</th>
+                        <th>Tournée</th>
                         <th>Date livraison</th>
-                        <th>Date butoir</th>
+                        <th>Date butoire</th>
                         <th>Secteur</th>
-                        <th>Debut</th>
+                        <th>Début</th>
                         <th>Fin</th>
                     </tr>
                 </ng-template>
@@ -231,7 +231,7 @@
                 </ng-template>
             </p-treeTable>
         </div>
-                    <p-panel class="col-12" header="Données de la commande et de la livraison" [toggleable]="true" *ngIf="afficheCommande"
+                    <p-panel class="col-12" header="Données de la commande" [toggleable]="true" *ngIf="afficheCommande"
                              expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
                         <div class="grid p-fluid mt-3">
                     <div class="field col-12 md:col-4">
@@ -314,7 +314,7 @@
                     <th>Référence</th>
                     <th>Produit</th>
                     <th>Prix</th>
-                    <th>Categorie</th>
+                    <th>Catgorie</th>
                     <th>Quantité</th>
                 </tr>
             </ng-template>
@@ -354,12 +354,12 @@
                     <p-table #dt [value]="filteredProducts" *ngIf="showProducts" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','ref']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [(selection)]="selectedProducts" selectionMode="multiple" [rowHover]="true" dataKey="ref">
                         <ng-template pTemplate="caption">
                             <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-                                <button pButton pRipple label="Categories" icon="pi pi-arrow-left"
+                                <button pButton pRipple label="Catégories" icon="pi pi-arrow-left"
                                         class="p-button-secondary p-button-outlined border-0 mr-2"
                                 (click)="backToCategories()"></button>
                                 <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Rechercher"  class="w-full sm:w-auto"/>
                         </span>
                             </div>
                         </ng-template>

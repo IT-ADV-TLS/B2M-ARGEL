@@ -67,7 +67,7 @@ export class UtilisateurComponent implements OnInit {
                 response => {
                     console.log('User updated successfully', response);
                     this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur modifié avec succès' });
-                    this.router.navigate(['/parametre/listeUtilisateur']);
+                    this.router.navigate(['/parametre/utilisateurs']);
                 },
                 error => {
                     console.error('Error updating user', error);
@@ -79,7 +79,7 @@ export class UtilisateurComponent implements OnInit {
                 response => {
                     console.log('User created successfully', response);
                     this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur créé avec succès' });
-                    this.router.navigate(['/parametre/listeUtilisateur']);
+                    this.router.navigate(['/parametre/utilisateurs']);
                 },
                 error => {
                     if (error.status === 409) {
@@ -97,7 +97,7 @@ export class UtilisateurComponent implements OnInit {
 
 
     retour(): void {
-        this.router.navigate(['/parametre/listeUtilisateur']);
+        this.router.navigate(['/parametre/utilisateurs']);
     }
 
     isFormValid(): boolean {

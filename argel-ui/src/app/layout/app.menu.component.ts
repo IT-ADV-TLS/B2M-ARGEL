@@ -20,7 +20,7 @@ export class AppMenuComponent implements OnInit {
                 label: 'Home',
                 items: [
                     {label: 'Prise de commande', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/dashboard']},
-                    {label: 'Historique Commandes', icon: 'pi pi-fw pi-history', routerLink: ['/historique']}
+                    {label: 'Historique des Commandes', icon: 'pi pi-fw pi-history', routerLink: ['/historique']}
                 ]
             }
         ];
@@ -33,13 +33,13 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-briefcase',
                 items: [
                     {
-                        label: 'Paramétres',
+                        label: 'Paramètres',
                         icon: 'pi pi-cog',
                         items: [
                             {
                                 label: 'Utilisateurs',
                                 icon: 'pi pi-fw pi-user',
-                                routerLink: ['/parametre/listeUtilisateur']
+                                routerLink: ['/parametre/utilisateurs']
                             }
                         ]
                     }

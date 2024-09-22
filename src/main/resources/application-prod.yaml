@@ -3,9 +3,9 @@ server:
 # database configuration
 spring:
   datasource:
-    url: jdbc:sqlserver://192.168.0.35:49981;encrypt=true;trustServerCertificate=true;databaseName=argel
-    username: sa
-    password: 50185440Med*
+    url: jdbc:sqlserver://10.10.20.25:1433;encrypt=true;trustServerCertificate=true;databaseName=ARGEL
+    username: ARGEL
+    password: "@rgel@altitude8"
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
