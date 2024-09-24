@@ -1,6 +1,5 @@
 package com.advancia.argel.entities;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,9 +18,8 @@ public class LigneCommande {
     @Column(name = "ID", nullable = false)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "Easycode")
-    @JsonBackReference
     private Commande easycode;
 
     @Column(name = "Ref", nullable = false, length = 10)

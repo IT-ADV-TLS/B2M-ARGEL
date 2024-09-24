@@ -1,6 +1,5 @@
 package com.advancia.argel.entities;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
@@ -96,8 +95,7 @@ public class Commande {
     @Column(name = "Fichier", length = 20)
     private String fichier;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "easycode", fetch = FetchType.EAGER)
-    @JsonManagedReference
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "easycode", fetch = FetchType.LAZY)
     private List<LigneCommande> ligneCommandes;
 
 }
