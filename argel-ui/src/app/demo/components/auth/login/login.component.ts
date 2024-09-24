@@ -19,7 +19,7 @@ export class LoginComponent {
             next: (response) => {
                 console.log('Login successful');
                 this.authService.saveToken(response.token);
-                this.router.navigate(['/dashboard']);
+                this.router.navigate(['/statistique']);
                 this.errorMessage = null;
 
             },
@@ -35,5 +35,9 @@ export class LoginComponent {
                 }
             }
         });
+    }
+
+    onForgotPassword() {
+        this.router.navigate(['/forgot-password']);
     }
 }

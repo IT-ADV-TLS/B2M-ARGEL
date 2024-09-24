@@ -32,7 +32,6 @@ export class TableDemoComponent implements OnInit {
             data => {
                 this.users = data;
                 this.filteredUsers = data;
-                console.log(this.users);
             },
             error => {
                 console.error('Erreur lors du chargement des utilisateurs', error);

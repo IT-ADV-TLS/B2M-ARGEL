@@ -110,7 +110,7 @@ export class DashboardComponent implements OnInit {
         if (this.userRole === 'ADMIN') {
             this.etats.push(
                 { name: 'Annulé Qualité' },
-                { name: 'Hors_contraintes_ NOK' }
+                { name: 'Hors_contraintes_NOK' }
             );
         }
     }

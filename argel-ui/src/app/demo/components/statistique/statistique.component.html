@@ -1,0 +1,109 @@
+    <div class="grid">
+        <div class="col-12"  *ngIf="userRole === 'ADMIN'">
+            <div class="card">
+                <h5 style="font-size: 1.5rem; font-weight: bold;">Rechercher un utilisateur</h5>
+                <p-autoComplete
+                    [(ngModel)]="selectedUser"
+                    [suggestions]="filteredUsers"
+                    (completeMethod)="filterUsers($event)"
+                    (onSelect)="onUserSelect($event)"
+                    field="username"
+                    [dropdown]="true"
+                    placeholder="Saisir le nom d'utilisateur">
+                </p-autoComplete>
+
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Nombre total de commandes</span>
+                        <div class="text-900 font-medium text-xl">{{ totalCommandes }}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-blue-100 border-round" [ngStyle]="{width: '2.5rem', height: '2.5rem'}">
+                        <i class="pi pi-shopping-cart text-blue-500 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Revenues totales </span>
+                        <div class="text-900 font-medium text-xl">{{ montantTotal | currency:'EUR' }}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-blue-100 border-round" [ngStyle]="{width: '2.5rem', height: '2.5rem'}">
+                        <i class="pi pi-money-bill text-blue-500 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Commande"</span>
+                        <div class="text-900 font-medium text-xl">{{ commandesEtatCommande }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Hors_contraintes"</span>
+                        <div class="text-900 font-medium text-xl">{{ commandesEtatHorsContraintes }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Annulé Qualité"</span>
+                        <div class="text-900 font-medium text-xl">{{ commandesEtatAnnuleQualite }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+                <div class="flex justify-content-between mb-3">
+                    <div>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes "NOK"</span>
+                        <div class="text-900 font-medium text-xl">{{ commandesEtatHors_contraintes_NOK }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 xl:col-9">
+            <div class="card">
+                <h5 *ngIf="userRole === 'AGENT'" style="font-size: 1.5rem; font-weight: bold;">Commandes de {{username}}</h5>
+                <h5 *ngIf="userRole === 'ADMIN'" style="font-size: 1.5rem; font-weight: bold;">Toutes les commandes</h5>
+                <p-dropdown
+                    [options]="timePeriods"
+                    [(ngModel)]="selectedTimePeriod"
+                    (onChange)="onTimePeriodChange()">
+                </p-dropdown>
+                <p-dropdown
+                    *ngIf="selectedTimePeriod === 'month'"
+                    [options]="months"
+                    [(ngModel)]="selectedMonth"
+                    (onChange)="updateChartData()">
+                </p-dropdown>
+                    <p-dropdown
+                        *ngIf="userRole === 'ADMIN'"
+                        [options]="dateTypes"
+                        [(ngModel)]="selectedDateType"
+                        (onChange)="updateChartData()"
+                        placeholder="Select Date Type">
+                    </p-dropdown>
+                <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
+            </div>
+        </div>
+    </div>
+

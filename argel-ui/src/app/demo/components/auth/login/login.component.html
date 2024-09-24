@@ -16,6 +16,9 @@
                     <div *ngIf="errorMessage" class="error-message mt-3">
                         {{ errorMessage }}
                     </div>
+                    <div class="mt-3 text-center">
+                        <button pButton label="Mot de passe oublié ?" class="p-button-link" (click)="onForgotPassword()"></button>
+                    </div>
                 </div>
             </div>
         </div>

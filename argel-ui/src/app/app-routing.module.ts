@@ -6,13 +6,14 @@ import { AuthGuard } from './demo/components/auth/authGard';
 
 const routes: Routes = [
     {
-        path: '', redirectTo: 'dashboard', pathMatch: 'full'
+        path: '', redirectTo: 'statistique', pathMatch: 'full'
     },
     {
         path: '', component: AppLayoutComponent,
         canActivate: [AuthGuard],
         children: [
             { path: 'dashboard', loadChildren: () => import('./demo/components/dashboard/dashboard.module').then(m => m.DashboardModule) },
+            { path: 'statistique', loadChildren: () => import('./demo/components/statistique/statistique.module').then(m => m.StatistiqueModule) },
             { path: 'parametre', loadChildren: () => import('./demo/components/parametres/user.module').then(m => m.UserModule) },
             { path: 'historique', loadChildren: () => import('./demo/components/historique/historique.module').then(m => m.HistoriqueModule) },
             { path: 'documentation', loadChildren: () => import('./demo/components/documentation/documentation.module').then(m => m.DocumentationModule) },

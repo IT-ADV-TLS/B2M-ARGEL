@@ -15,17 +15,18 @@ export class AppMenuComponent implements OnInit {
     constructor(public layoutService: LayoutService, private authService: AuthService) { }
 
     ngOnInit() {
+        const userRole = this.authService.getUserRole();
+
         this.model = [
             {
                 label: 'Home',
                 items: [
+                    { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/statistique'] },
                     {label: 'Prise de commande', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/dashboard']},
                     {label: 'Historique Commandes', icon: 'pi pi-fw pi-history', routerLink: ['/historique']}
                 ]
             }
         ];
-
-        const userRole = this.authService.getUserRole();
 
         if (userRole === 'ADMIN') {
             this.model.push({
