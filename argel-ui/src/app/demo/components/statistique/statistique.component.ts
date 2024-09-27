@@ -27,6 +27,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     montantTotal: number = 0;
     commandesEtatAnnuleQualite: number = 0;
     commandesEtatHors_contraintes_NOK : number =0;
+    userInAdmin : boolean;
 
 
     timePeriods = [
@@ -114,12 +115,23 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             this.selectedUser = user.username;
             this.username = user.username;
             this.userRole = user.role;
+            this.userInAdmin = true;
             console.log("User selected: ", this.selectedUser);
         } else {
             console.log("No user selected");
         }
         this.getCommandes();
     }
+
+    onUserUnselect() {
+            this.selectedUser = null;
+            this.username = this.userService.getUsername();
+            this.userRole = this.userService.getUserRole();
+            this.userInAdmin = false;
+            console.log("User unselected");
+            this.getCommandes();
+    }
+
 
 
 

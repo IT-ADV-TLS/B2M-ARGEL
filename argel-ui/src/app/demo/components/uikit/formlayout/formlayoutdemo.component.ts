@@ -94,7 +94,7 @@ export class FormLayoutDemoComponent implements OnInit {
                 );
             }, error => {
                 console.error('Error checking username existence', error);
-                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Le nom d\'utilisateur existe déjà.' });
+                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'erreur lors de la création.' });
             });
         }
     }

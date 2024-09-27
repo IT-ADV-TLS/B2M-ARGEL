@@ -11,7 +11,16 @@
                     [dropdown]="true"
                     placeholder="Saisir le nom d'utilisateur">
                 </p-autoComplete>
-
+            </div>
+        </div>
+        <div class="col-12"  *ngIf="userInAdmin === true">
+            <div class="card">
+                <button pButton
+                        type="button"
+                        label="Désélectionner l'utilisateur"
+                        class="p-button-danger mt-3"
+                        (click)="onUserUnselect()">
+                </button>
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3">
@@ -31,7 +40,7 @@
             <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
                 <div class="flex justify-content-between mb-3">
                     <div>
-                        <span class="block text-500 font-medium mb-3">Revenues totales </span>
+                        <span class="block text-500 font-medium mb-3">Revenues totales des commandes </span>
                         <div class="text-900 font-medium text-xl">{{ montantTotal | currency:'EUR' }}</div>
                     </div>
                     <div class="flex align-items-center justify-content-center bg-blue-100 border-round" [ngStyle]="{width: '2.5rem', height: '2.5rem'}">
@@ -44,7 +53,7 @@
             <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
                 <div class="flex justify-content-between mb-3">
                     <div>
-                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Commande"</span>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes etat "Commande"</span>
                         <div class="text-900 font-medium text-xl">{{ commandesEtatCommande }}</div>
                     </div>
                 </div>
@@ -54,7 +63,7 @@
             <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
                 <div class="flex justify-content-between mb-3">
                     <div>
-                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Hors_contraintes"</span>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes etat "Hors_contraintes"</span>
                         <div class="text-900 font-medium text-xl">{{ commandesEtatHorsContraintes }}</div>
                     </div>
                 </div>
@@ -64,7 +73,7 @@
             <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
                 <div class="flex justify-content-between mb-3">
                     <div>
-                        <span class="block text-500 font-medium mb-3">Nombre de commandes "Annulé Qualité"</span>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes etat "Annulé Qualité"</span>
                         <div class="text-900 font-medium text-xl">{{ commandesEtatAnnuleQualite }}</div>
                     </div>
                 </div>
@@ -74,7 +83,7 @@
             <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
                 <div class="flex justify-content-between mb-3">
                     <div>
-                        <span class="block text-500 font-medium mb-3">Nombre de commandes "NOK"</span>
+                        <span class="block text-500 font-medium mb-3">Nombre de commandes etat "NOK"</span>
                         <div class="text-900 font-medium text-xl">{{ commandesEtatHors_contraintes_NOK }}</div>
                     </div>
                 </div>
