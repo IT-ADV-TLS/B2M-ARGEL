@@ -16,6 +16,7 @@ import {ToastModule} from "primeng/toast";
 import {CheckboxModule} from "primeng/checkbox";
 import {UtilisateurComponent} from "./utilisateur.component";
 import {UtilisateurRoutingModule} from "./utilisateur-routing.module";
+import {MessageModule} from "primeng/message";
 
 @NgModule({
     imports: [
@@ -34,7 +35,8 @@ import {UtilisateurRoutingModule} from "./utilisateur-routing.module";
         PasswordModule,
         UtilisateurRoutingModule,
         ToastModule,
-        CheckboxModule
+        CheckboxModule,
+        MessageModule
 
     ],
     declarations: [UtilisateurComponent]

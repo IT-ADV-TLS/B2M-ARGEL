@@ -10,7 +10,7 @@
                     <button pButton
                             [label]="isEditMode ? 'Modifier' : 'Enregistrer'"
                             (click)="saveUser()"
-                            [disabled]="!isFormValid()">
+                            [disabled]="!isFormValid() || !isPasswordValid(user.password)">
                     </button>
                 </div>
             </div>
@@ -38,6 +38,9 @@
                         [(ngModel)]="user.password"
                         [disabled]="isEditMode && !resetPassword">
                     </p-password>
+                    <div class="col-12">
+                        <p-message *ngIf="!isPasswordValid(user.password) && user.password" severity="error" text="Le mot de passe doit contenir au moins 8 caractères, avec une majuscule, une minuscule, un chiffre spécial, et un chiffre"></p-message>
+                    </div>
                     <div class="field col-12 md:col-6">
                         <button
                             pButton

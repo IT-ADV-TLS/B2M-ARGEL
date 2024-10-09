@@ -16,6 +16,7 @@ import {TreeTable} from "primeng/treetable";
 import {AuthService} from "../auth/auth.service";
 import {HttpErrorResponse} from "@angular/common/http";
 
+
 @Component({
     templateUrl: './dashboard.component.html',
     providers: [MessageService]
@@ -30,6 +31,8 @@ export class DashboardComponent implements OnInit {
     showProducts: boolean = false;
     categorieList: String[] = [];
     commande: Commande = {};
+    commandes: any[] = [];
+    lignes: any[] = [];
     selectedProducts: Product[] = [];
     filteredProducts: Product[] = [];
     dateOuverture = new Date();
@@ -39,6 +42,10 @@ export class DashboardComponent implements OnInit {
     ligneCommande: LigneCommande = {};
     userRole: string = '';
     isEditing: boolean = false;
+    showHistorique : boolean = false;
+    HistoriqueDialog: boolean = false;
+    DetailDialog: boolean = false;
+
 
 
     tournees = [];
@@ -133,6 +140,7 @@ export class DashboardComponent implements OnInit {
                     this.commande.pcode = data.Client.sCodPostal;
                     this.commande.codeIris = data.Client.sIris;
                     this.commande.telephone = data.Client.tabTel[0].NUMERO;
+                    this.commande.civilite = data.Client.sTitre == 1 ? 'Mr' : data.Client.sTitre == 2 ? 'Mme' : '';
                     this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
                     this.productDialog = false
                     this.getValidTourneesForClient();
@@ -157,6 +165,7 @@ export class DashboardComponent implements OnInit {
                 this.commande.ville = data.Client.sVille;
                 this.commande.pcode = data.Client.sCodPostal;
                 this.commande.codeIris = data.Client.sIris;
+                this.commande.civilite = data.Client.sTitre == 1 ? 'Mr' : data.Client.sTitre == 2 ? 'Mme' : '';
                 this.commande.telephone = data.Client.tabTel[0].NUMERO;
                 this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Client trouvé avec succès'});
                 this.productDialog = false
@@ -294,6 +303,7 @@ export class DashboardComponent implements OnInit {
                     });
                 } else {
                     this.afficheTournes = true;
+                    this.showHistorique = true;
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
@@ -445,4 +455,31 @@ export class DashboardComponent implements OnInit {
 
     protected readonly single = single;
     protected readonly Node = Node;
+
+    openHistorique() {
+        this.commandeService.getHistoriqueCommande(this.commande.codeCliargel).subscribe((data: any) => {
+            if (data === null) {
+                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Client non trouvé' });
+                return;
+            } else {
+                this.commandes = data.Commandes;
+            }
+        });
+        this.HistoriqueDialog = true;
+
+    }
+
+    onRowClick (commande: any){
+        this.commandeService.getDetailCommande(commande.sNoCom).subscribe((data: any) => {
+            if (data === null) {
+                this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Detail non trouvé' });
+                return;
+            } else {
+                this.lignes = data.Lignes;
+            }
+        });
+        this.DetailDialog = true;
+
+    }
+
 }

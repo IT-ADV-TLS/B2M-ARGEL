@@ -11,6 +11,7 @@ import { PanelMenuModule } from 'primeng/panelmenu';
 import { DashboardsRoutingModule } from './statistique-routing.module';
 import {DropdownModule} from "primeng/dropdown";
 import {AutoCompleteModule} from "primeng/autocomplete";
+import {CalendarModule} from "primeng/calendar";
 
 @NgModule({
     imports: [
@@ -24,7 +25,8 @@ import {AutoCompleteModule} from "primeng/autocomplete";
         ButtonModule,
         DashboardsRoutingModule,
         DropdownModule,
-        AutoCompleteModule
+        AutoCompleteModule,
+        CalendarModule
     ],
     declarations: [StatistiqueComponent]
 })

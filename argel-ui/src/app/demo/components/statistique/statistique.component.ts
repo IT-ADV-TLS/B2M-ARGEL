@@ -28,6 +28,9 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     commandesEtatAnnuleQualite: number = 0;
     commandesEtatHors_contraintes_NOK : number =0;
     userInAdmin : boolean;
+    startDate :Date ;
+    endDate : Date ;
+
 
 
     timePeriods = [
@@ -85,10 +88,13 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             { label: 'Add New', icon: 'pi pi-fw pi-plus' },
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
         ];
+
         this.username = this.userService.getUsername();
         this.userRole = this.userService.getUserRole();
-        this.getCommandes();
+        this.filterCommandesByDate();
         this.loadUsers();
+        this.startDate =  new Date();
+        this.endDate = new Date(new Date().setDate(new Date().getDate() + 1));
     }
 
     loadUsers() {
@@ -120,7 +126,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         } else {
             console.log("No user selected");
         }
-        this.getCommandes();
+        this.filterCommandesByDate();
     }
 
     onUserUnselect() {
@@ -129,49 +135,56 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             this.userRole = this.userService.getUserRole();
             this.userInAdmin = false;
             console.log("User unselected");
-            this.getCommandes();
+            this.filterCommandesByDate();
     }
 
 
 
 
-    getCommandes() {
-        if (this.userRole === 'ADMIN') {
-            this.commandeService.getCommandes().subscribe((data) => {
-                this.commandes = data;
-                this.totalCommandes = this.commandes.length;
-                this.commandesEtatCommande = this.commandes.filter(c => c.etat === 'Commande').length;
-                this.commandesEtatHorsContraintes = this.commandes.filter(c => c.etat === 'Hors_contraintes').length;
-                this.commandesEtatAnnuleQualite = this.commandes.filter(c => c.etat === 'Annulé Qualité').length;
-                this.commandesEtatHors_contraintes_NOK = this.commandes.filter(c => c.etat === 'Hors_contraintes_NOK').length;
+    filterCommandesByDate() {
+        if (this.startDate && this.endDate) {
+            const start = new Date(this.startDate).getTime();
+            const end = new Date(this.endDate).getTime();
 
+            if (this.userRole === 'ADMIN') {
+                this.commandeService.getCommandes().subscribe((data) => {
+                    this.commandes = data.filter(c => {
+                        const dateCde = new Date(c.dateCde).getTime();
+                        return dateCde >= start && dateCde <= end;
+                    });
 
-                this.montantTotal = this.commandes.reduce((sum, commande) => {
-                    const ligneCommandesTotal = commande.ligneCommandes.reduce((ligneSum, ligne) => {
-                        return ligneSum + (ligne.prixU * ligne.quantite);
-                    }, 0);
-                    return sum + ligneCommandesTotal;
-                }, 0);
-                this.updateChartData();
-            });
-        } else {
-            console.log("ici");
-            this.commandeService.getCommandesByAgent(this.username).subscribe((data) => {
-                this.commandes = data;
-                this.totalCommandes = this.commandes.length;
-                this.commandesEtatCommande = this.commandes.filter(c => c.etat === 'Commande').length;
-                this.commandesEtatHorsContraintes = this.commandes.filter(c => c.etat === 'Hors_contraintes').length;
+                    this.updateCardValues();
+                });
+            } else {
+                this.commandeService.getCommandesByAgent(this.username).subscribe((data) => {
+                    this.commandes = data.filter(c => {
+                        const dateCde = new Date(c.dateCde).getTime();
+                        return dateCde >= start && dateCde <= end;
+                    });
 
-                this.montantTotal = this.commandes.reduce((sum, commande) => {
-                    const ligneCommandesTotal = commande.ligneCommandes.reduce((ligneSum, ligne) => {
-                        return ligneSum + (ligne.prixU * ligne.quantite);
-                    }, 0);
-                    return sum + ligneCommandesTotal;
-                }, 0);
-                this.updateChartData();
-            });
+                    this.updateCardValues();
+                });
+            }
         }
     }
+
+    updateCardValues() {
+        this.totalCommandes = this.commandes.length;
+        this.commandesEtatCommande = this.commandes.filter(c => c.etat === 'Commande').length;
+        this.commandesEtatHorsContraintes = this.commandes.filter(c => c.etat === 'Hors_contraintes').length;
+        if (this.userRole === 'ADMIN') {
+            this.commandesEtatAnnuleQualite = this.commandes.filter(c => c.etat === 'Annulé Qualité').length;
+            this.commandesEtatHors_contraintes_NOK = this.commandes.filter(c => c.etat === 'Hors_contraintes_NOK').length;
+        }
+        this.montantTotal = this.commandes.reduce((sum, commande) => {
+            const ligneCommandesTotal = commande.ligneCommandes.reduce((ligneSum, ligne) => {
+                return ligneSum + (ligne.prixU * ligne.quantite);
+            }, 0);
+            return sum + ligneCommandesTotal;
+        }, 0);
+        this.updateChartData();
+    }
+
 
     updateChartData() {
         let filteredCommandes = this.commandes;

@@ -96,5 +96,10 @@ export class LoginComponent {
         this.productDialog = false;
     }
 
+    isPasswordValid(password: string): boolean {
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        return regex.test(password);
+    }
+
 
 }

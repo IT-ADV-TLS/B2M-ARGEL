@@ -112,4 +112,9 @@ export class UtilisateurComponent implements OnInit {
         this.resetPassword = true;
         this.user.password = '';
     }
+
+    isPasswordValid(password: string): boolean {
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        return regex.test(password);
+    }
 }

@@ -71,6 +71,19 @@
                         </p-inputGroup>
                     </div>
                             <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+
+                                <p-dropdown
+                                    id="civilite"
+                                    [options]="civilite"
+                                    optionLabel="name"
+                                    optionValue="name"
+                                    [(ngModel)]="commande.civilite">
+                                </p-dropdown>
+                <label for="civilite">Civilité</label>
+            </span>
+                            </div>
+                            <div class="field col-12 md:col-4">
                                 <p-inputGroup>
             <span class="p-float-label">
                 <input
@@ -93,6 +106,30 @@
                 />
                 <label for="prenom">Prénom</label>
             </span>
+                            </div>
+                            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="ville"
+                    pInputText
+                    [(ngModel)]="commande.ville"
+                />
+                <label for="ville">Ville</label>
+            </span>
+                            </div>
+                            <div class="field col-12 md:col-4">
+                                <p-inputGroup>
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="telephone"
+                    pInputText
+                    [(ngModel)]="commande.telephone"
+                />
+                <label for="telephone">Téléphone</label>
+            </span>
+                                </p-inputGroup>
                             </div>
                             <div class="field align-self-center col-12 md:col-4">
             <span class="p-float-label">
@@ -118,67 +155,6 @@
                 <label for="détail_adr">Détail adresse</label>
             </span>
                             </div>
-                    <div class="field col-12 md:col-4">
-                        <p-inputGroup class="mb-2">
-            <span class="p-float-label">
-                <input #pCode
-                    type="text"
-                    id="pcode"
-                    pInputText
-                    [(ngModel)]="commande.pcode"
-                />
-                <label for="pcode">Code Postal</label>
-            </span>
-                        </p-inputGroup>
-                        <p-inputGroup class="mt-5">
-            <span class="p-float-label">
-                <input #codeIris
-                    type="text"
-                    id="codeIris"
-                    pInputText
-                    [(ngModel)]="commande.codeIris"
-                />
-                <label for="codeIris">Code Iris</label>
-            </span>
-                        </p-inputGroup>
-                    </div>
-                    <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="ville"
-                    pInputText
-                    [(ngModel)]="commande.ville"
-                />
-                <label for="ville">Ville</label>
-            </span>
-                    </div>
-                    <div class="field col-12 md:col-4">
-                        <p-inputGroup>
-            <span class="p-float-label">
-                <input
-                    type="text"
-                    id="telephone"
-                    pInputText
-                    [(ngModel)]="commande.telephone"
-                />
-                <label for="telephone">Téléphone</label>
-            </span>
-                        </p-inputGroup>
-                    </div>
-                            <div class="field col-12 md:col-4">
-            <span class="p-float-label">
-
-                                <p-dropdown
-                                    id="civilite"
-                                    [options]="civilite"
-                                    optionLabel="name"
-                                    optionValue="name"
-                                    [(ngModel)]="commande.civilite">
-                                </p-dropdown>
-                <label for="civilite">Civilité</label>
-            </span>
-                            </div>
                             <div class="field col-12 md:col-4">
             <span class="p-float-label">
                 <textarea
@@ -191,14 +167,147 @@
                 <label for="commentaire">Commentaire</label>
             </span>
                             </div>
+                            <div class="field col-12 md:col-4">
+                                <p-inputGroup class="mb-2">
+            <span class="p-float-label">
+                <input #pCode
+                       type="text"
+                       id="pcode"
+                       pInputText
+                       [(ngModel)]="commande.pcode"
+                />
+                <label for="pcode">Code Postal</label>
+            </span>
+                                </p-inputGroup>
+                                <p-inputGroup class="mt-5">
+            <span class="p-float-label">
+                <input #codeIris
+                       type="text"
+                       id="codeIris"
+                       pInputText
+                       [(ngModel)]="commande.codeIris"
+                />
+                <label for="codeIris">Code Iris</label>
+            </span>
+                                </p-inputGroup>
+                            </div>
                     <div class="field align-self-center col-12 md:col-4">
             <span class="p-float-label">
                     <button pButton pRipple [disabled]="!commande.pcode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
                     </div>
+                            <div class="field align-self-center col-12 md:col-4" *ngIf="showHistorique">
+                                <button pButton pRipple
+                                        type="button"
+                                        label="Historique Client"
+                                        class="p-button-danger p-button-outlined mr-2"
+                                        (click)="openHistorique()">
+                                </button>
+                                <p-dialog [maximizable] = "true"
+                                    [(visible)]="HistoriqueDialog"
+                                    [style]="{width: 'auto', height: 'auto'}"
+                                    header="Historique client"
+                                    [modal]="true"
+                                    class="p-fluid">
+                                        <p-table [value]="commandes">
+                                            <ng-template pTemplate="header">
+                                                <tr>
+                                                    <th pSortableColumn="sNoCom">Numéro<p-sortIcon field="sNoCom"></p-sortIcon></th>
+                                                    <th>Date commande</th>
+                                                    <th>Date livraison</th>
+                                                    <th>Canal</th>
+                                                    <th>Statut</th>
+                                                    <th>Total TTC</th>
+                                                </tr>
+                                            </ng-template>
+
+                                            <ng-template pTemplate="body" let-commandeH>
+                                                <tr  (click)="onRowClick(commandeH)">
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.sNoCom}}">{{commandeH.sNoCom}}</span>
+                                                    </td>
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.dDateCom}}">{{commandeH.dDateCom | date: 'dd-MM-yyyy'}}</span>
+                                                    </td>
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.dDateLiv}}">{{commandeH.dDateLiv | date: 'dd-MM-yyyy'}}</span>
+                                                    </td>
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.sCanal}}">{{commandeH.sCanal}}</span>
+                                                    </td>
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.sStatutCom}}">{{commandeH.sStatutCom}}</span>
+                                                    </td>
+                                                    <td style="min-width: 50px;">
+                                                        <span class="customer-badge status-{{commandeH.xTotTTC}}">{{commandeH.xTotTTC | currency:'EUR'}}</span>
+                                                    </td>
+                                                </tr>
+                                            </ng-template>
+
+                                            <ng-template pTemplate="emptymessage">
+                                                <tr>
+                                                    <td colspan="9">Pas de commande enregistrée</td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-table>
+                                </p-dialog>
+                                <p-dialog [maximizable] = "true"
+                                          [(visible)]="DetailDialog"
+                                    [style]="{width: 'auto', height: 'auto'}"
+                                    header="Detail commande"
+                                    [modal]="true"
+                                    class="p-fluid">
+                                    <p-table [value]="lignes">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th pSortableColumn="sNoCom">Numéro<p-sortIcon field="sNoCom"></p-sortIcon></th>
+                                                <th>Code article</th>
+                                                <th>N° ligne</th>
+                                                <th>Désignation article</th>
+                                                <th>Quantité commande</th>
+                                                <th>Quantité préparée</th>
+                                                <th>Montant TTC</th>
+                                            </tr>
+                                        </ng-template>
+
+                                        <ng-template pTemplate="body" let-ligne>
+                                            <tr>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.sNoCom}}">{{ligne.sNoCom}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.nNoLign}}">{{ligne.nNoLign}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.sCodArt}}">{{ligne.sCodArt}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.sDesArt}}">{{ligne.sDesArt}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.xQteCde}}">{{ligne.xQteCde}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.xQteLiv}}">{{ligne.xQteLiv}}</span>
+                                                </td>
+                                                <td style="min-width: 50px;">
+                                                    <span class="customer-badge status-{{ligne.xMtTtc}}">{{ligne.xMtTtc | currency:'EUR'}}</span>
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+
+                                        <ng-template pTemplate="emptymessage">
+                                            <tr>
+                                                <td colspan="9">Pas de commande enregistrée</td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </p-dialog>
+                            </div>
                         </div>
                     </p-panel>
+
         <p-divider type="solid" *ngIf="afficheTournes">
             <b>Dates des livraisons possibles</b>
         </p-divider>

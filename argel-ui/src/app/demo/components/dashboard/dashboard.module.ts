@@ -30,6 +30,7 @@ import {MultiSelectModule} from "primeng/multiselect";
 import {CommandeDetailComponent} from "./commande-detail/commande-detail.component";
 import {ToastModule} from "primeng/toast";
 import {TreeTableModule} from "primeng/treetable";
+import {MessageModule} from "primeng/message";
 
 @NgModule({
     imports: [
@@ -62,7 +63,8 @@ import {TreeTableModule} from "primeng/treetable";
         MultiSelectModule,
         CommandeDetailComponent,
         ToastModule,
-        TreeTableModule
+        TreeTableModule,
+        MessageModule
     ],
     declarations: [DashboardComponent]
 })

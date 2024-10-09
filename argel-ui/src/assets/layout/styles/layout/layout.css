@@ -391,6 +391,7 @@ a {
     height: 100vh;
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
+      background-color: #f5f5f5;
   }
   .layout-wrapper.layout-overlay.layout-overlay-active .layout-sidebar {
     transform: translateX(0);
@@ -496,7 +497,7 @@ h6 {
 }
 
 mark {
-  background: #FFF8E1;
+    background-color: #f5f5f5;
   padding: 0.25rem 0.4rem;
   border-radius: 12px;
   font-family: monospace;

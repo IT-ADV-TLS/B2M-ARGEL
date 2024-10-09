@@ -1,7 +1,7 @@
 <div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
     <div class="flex flex-column align-items-center justify-content-center">
         <img src="assets/demo/images/login/logo.png" alt="Image" height="50" class="mb-3">
-        <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+        <div style="border-radius:56px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 50%);">
             <div class="w-full surface-card py-8 px-5 sm:px-8" style="border-radius:53px">
                 <div>
                     <label for="email1" class="block text-900 text-xl font-medium mb-3">Nom d'utilisateur</label>
@@ -49,8 +49,14 @@
 
                                 <div class="grid formgrid">
                                     <div class="col-12">
+                                        <!-- Message d'erreur si les mots de passe ne correspondent pas -->
                                         <p-message *ngIf="newPassword !== newPassword2 && newPassword2" severity="error" text="Les nouveaux mots de passe ne correspondent pas"></p-message>
+
+                                        <!-- Message d'erreur si le nouveau mot de passe est le même que l'ancien -->
                                         <p-message *ngIf="newPassword === password && newPassword" severity="error" text="Le nouveau mot de passe doit être différent de l'ancien"></p-message>
+
+                                        <!-- Message d'erreur si le nouveau mot de passe ne correspond pas aux exigences -->
+                                        <p-message *ngIf="!isPasswordValid(newPassword) && newPassword" severity="error" text="Le mot de passe doit contenir au moins 8 caractères, avec une majuscule, une minuscule, un chiffre spécial, et un chiffre"></p-message>
                                     </div>
                                 </div>
 
@@ -62,10 +68,13 @@
                                 </div>
                             </ng-template>
                         </p-dialog>
-
+                        <div>
+                            <img src="assets/demo/images/login/ARGEL.png" alt="Image" height="150" class="mb-3">
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
     </div>
 </div>

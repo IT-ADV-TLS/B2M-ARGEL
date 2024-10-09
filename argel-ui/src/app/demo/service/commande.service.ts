@@ -13,6 +13,12 @@ export class CommandeService {
     baseUrl = environment.baseUrl;
     wsUrl = environment.wsUrl;
 
+    httpOptions = {
+        headers: {
+            'even-apikey': 'JkLmNo-4PrsTu-VwXyZa-BcD5Ef'
+        }
+    }
+
   constructor(private http: HttpClient) { }
 
     getCommandes() {
@@ -30,5 +36,13 @@ export class CommandeService {
 
     getCommandeByEasycode(easycode: number): Observable<Commande> {
         return this.http.get<any>(this.baseUrl + '/api/commandes/by-easycode/' + easycode);
+    }
+
+    getHistoriqueCommande(codeclient : string){
+      return this.http.get<any>(this.wsUrl + '/Argel/Listecommandes/' + codeclient + '/ALL/12', this.httpOptions);
+    }
+
+    getDetailCommande(codecommande : string){
+        return this.http.get<any>(this.wsUrl + '/Argel/Detailcommande/' + codecommande , this.httpOptions);
     }
 }
