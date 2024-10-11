@@ -6,7 +6,7 @@
                     (click)="modifier()"
                     *ngIf="userRole === 'ADMIN' || modifAgent">
             </button>
-            <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined" (click)="nouvelleCommande()"></button>
+            <button pButton pRipple label="Fermer" class="p-button-danger p-button-outlined" (click)="nouvelleCommande()"></button>
         </div>
     </div>
 </p-toolbar>
@@ -190,6 +190,6 @@
     </ng-template>
     <ng-template pTemplate="right">
         <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" (click)="modifier()" *ngIf="userRole === 'ADMIN' || modifAgent"></button>
-        <button pButton pRipple label="Nouvelle Commande" class="p-button-danger p-button-outlined mr-2" (click)="nouvelleCommande()"></button>
+        <button pButton pRipple label="Fermer" class="p-button-danger p-button-outlined mr-2" (click)="nouvelleCommande()"></button>
     </ng-template>
 </p-toolbar>

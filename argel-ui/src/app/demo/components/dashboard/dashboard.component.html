@@ -65,8 +65,9 @@
                     id="code_cliargel"
                     pInputText
                     [(ngModel)]="commande.codeCliargel"
+                    [disabled] = "isEditing"
                 />
-                <label for="code_cliargel">Code Client</label>
+                <label for="code_cliargel"  style="font-weight: bold;">Code Client</label>
             </span>
                         </p-inputGroup>
                     </div>
@@ -80,7 +81,7 @@
                                     optionValue="name"
                                     [(ngModel)]="commande.civilite">
                                 </p-dropdown>
-                <label for="civilite">Civilité</label>
+                <label for="civilite"  style="font-weight: bold;">Civilité</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -92,7 +93,7 @@
                     pInputText
                     [(ngModel)]="commande.nom"
                 />
-                <label for="nom">Nom</label>
+                <label for="nom"  style="font-weight: bold;">Nom</label>
             </span>
                                 </p-inputGroup>
                             </div>
@@ -104,7 +105,7 @@
                     pInputText
                     [(ngModel)]="commande.prenom"
                 />
-                <label for="prenom">Prénom</label>
+                <label for="prenom"  style="font-weight: bold;">Prénom</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -115,7 +116,7 @@
                     pInputText
                     [(ngModel)]="commande.ville"
                 />
-                <label for="ville">Ville</label>
+                <label for="ville"  style="font-weight: bold;">Ville</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -127,7 +128,7 @@
                     pInputText
                     [(ngModel)]="commande.telephone"
                 />
-                <label for="telephone">Téléphone</label>
+                <label for="telephone"  style="font-weight: bold;">Téléphone</label>
             </span>
                                 </p-inputGroup>
                             </div>
@@ -140,7 +141,7 @@
                     [(ngModel)]="commande.adresse"
                     pInputTextarea
                 ></textarea>
-                <label for="adresse">Adresse</label>
+                <label for="adresse"  style="font-weight: bold;">Adresse</label>
             </span>
                             </div>
                             <div class="field align-self-center col-12 md:col-4">
@@ -152,7 +153,7 @@
                     [(ngModel)]="commande.detailAdr"
                     pInputTextarea
                 ></textarea>
-                <label for="détail_adr">Détail adresse</label>
+                <label for="détail_adr"  style="font-weight: bold;">Détail adresse</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -164,7 +165,7 @@
                     [(ngModel)]="commande.commentaire"
                     pInputTextarea
                 ></textarea>
-                <label for="commentaire">Commentaire</label>
+                <label for="commentaire"  style="font-weight: bold;">Commentaire</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -176,7 +177,7 @@
                        pInputText
                        [(ngModel)]="commande.pcode"
                 />
-                <label for="pcode">Code Postal</label>
+                <label for="pcode"  style="font-weight: bold;">Code Postal</label>
             </span>
                                 </p-inputGroup>
                                 <p-inputGroup class="mt-5">
@@ -187,12 +188,12 @@
                        pInputText
                        [(ngModel)]="commande.codeIris"
                 />
-                <label for="codeIris">Code Iris</label>
+                <label for="codeIris"  style="font-weight: bold;">Code Iris</label>
             </span>
                                 </p-inputGroup>
                             </div>
                     <div class="field align-self-center col-12 md:col-4">
-            <span class="p-float-label">
+            <span class="p-float-label" *ngIf="!showHistorique">
                     <button pButton pRipple [disabled]="!commande.pcode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
@@ -352,7 +353,7 @@
                     optionLabel="name"
                     optionValue="name"
                 ></p-dropdown>
-                <label for="reglement">Règlement</label>
+                <label for="reglement"  style="font-weight: bold;">Règlement</label>
             </span>
                     </div>
                     <div class="field col-12 md:col-4">
@@ -364,7 +365,7 @@
                     [(ngModel)]="commande.etat"
                     optionLabel="name"
                 ></p-dropdown>
-                <label for="etat">État</label>
+                <label for="etat"  style="font-weight: bold;">État</label>
             </span>
                     </div>
                             <div class="field col-12 md:col-4">
@@ -376,7 +377,7 @@
                     [(ngModel)]="commande.commentaireBl"
                     pInputTextarea
                 ></textarea>
-                <label for="commentaire_bl">Commentaire BL</label>
+                <label for="commentaire_bl"  style="font-weight: bold;">Commentaire BL</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4" *ngIf="userRole === 'ADMIN'">
@@ -387,7 +388,7 @@
                     pInputText
                     [(ngModel)]="commande.motif"
                 />
-                <label for="motif">Motif</label>
+                <label for="motif"  style="font-weight: bold;">Motif</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4" *ngIf="userRole === 'ADMIN'">
@@ -398,7 +399,7 @@
                     pInputText
                     [(ngModel)]="commande.commentaireQual"
                 />
-                <label for="commentaire_qual">Commentaire Qualité</label>
+                <label for="commentaire_qual"  style="font-weight: bold;">Commentaire Qualité</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -409,7 +410,7 @@
                     pInputText
                     [(ngModel)]="commande.agent"
                 />
-                <label for="agent">Agent</label>
+                <label for="agent"  style="font-weight: bold;">Agent</label>
             </span>
                             </div>
                         </div>
