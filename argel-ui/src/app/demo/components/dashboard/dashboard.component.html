@@ -520,7 +520,7 @@
                 </div>
             </ng-template>
             <ng-template pTemplate="right">
-                    <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" [routerLink]="['/dashboard']"></button>
+                    <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" (click)="refreshPage()"></button>
                     <button *ngIf="selectedProducts.length>0"  pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
             </ng-template>
         </p-toolbar>
