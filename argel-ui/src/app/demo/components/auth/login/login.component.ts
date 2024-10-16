@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { DialogModule } from 'primeng/dialog';
@@ -14,7 +14,7 @@ import {User} from "../../../api/user";
     providers: [MessageService]
 
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
     username: string = '';
     password: string = '';
     newPassword: string = '';
@@ -36,6 +36,10 @@ export class LoginComponent {
                 private userService: UserService,
                 private router: Router,
                 private messageService: MessageService,) {}
+
+    ngOnInit(): void {
+        localStorage.clear();
+    }
 
     onLogin() {
         this.authService.login(this.username, this.password).subscribe({

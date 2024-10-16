@@ -79,7 +79,7 @@ export class DashboardComponent implements OnInit {
     ngOnInit(): void {
         // Get the easycode from the URL
         const easycode = this.route.snapshot.paramMap.get('easycode');
-
+        this.commande = {};
         if (easycode) {
             this.commandeService.getCommandeByEasycode(+easycode).subscribe({
                 next: (data: Commande) => {
@@ -104,6 +104,7 @@ export class DashboardComponent implements OnInit {
             this.commande.etat = 'Commande';
             this.commande.cp = 'Service CLT ARGEL';
             this.commande.agent = this.userService.getUsername();
+            console.log(this.commande)
         }
 
         this.userRole = this.userService.getUserRole();
@@ -186,6 +187,7 @@ export class DashboardComponent implements OnInit {
     }
 
     searchByPostalCode(selectedTournee: TreeNode) {
+        console.log(selectedTournee)
         if(selectedTournee.data.HeureDebut === undefined || selectedTournee.data.HeureFin === undefined) {
             // new this.treeTable.onNodeExpand({node: selectedTournee});
             this.treeTable.selection = [];
@@ -244,7 +246,7 @@ export class DashboardComponent implements OnInit {
     }
 
     getValidTourneesForClient() {
-        this.tourneeService.getValidTourneesForClient(this.commande.codeCliargel).subscribe((data: any) => {
+        this.tourneeService.getValidTourneesForClient(this.commande.codeCliargel).subscribe(async (data: any) => {
             if(data.Tournees === null) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
                 return;
@@ -285,18 +287,20 @@ export class DashboardComponent implements OnInit {
                         }
                         }
                     }
-                    if(this.selectedTournee === null) {
+                    if(Object.keys(this.selectedTournee).length === 0) {
+                        console.log(this.commande)
                         this.selectedTournee = {
                             data: {
                                 tournee: this.commande.tournee,
                                 secteur: this.commande.secteur,
-                                dateLivraison: this.commande.ligneCommandes[0].toLocaleString().slice(0,10),
+                                dateLivraison: this.commande.ligneCommandes[0].dateLivraison.toLocaleString().slice(0,10),
                                 dateButoir: this.commande.dateAppel.toLocaleString().slice(0,10),
                                 HeureDebut: this.commande.contrainteH.split(' - ')[0],
                                 HeureFin: this.commande.contrainteH.split(' - ')[1]
                             }
 
                         }
+                        this.tourneeTree.unshift(this.selectedTournee);
                     }
                     this.searchByPostalCode(this.selectedTournee);
                     this.afficheTournes = true;
@@ -393,6 +397,15 @@ export class DashboardComponent implements OnInit {
         }
     }
 
+    onChangeQuantite(product: Product) {
+        if (product.quantite >= 0) {
+            this.commande.mtCde = 0;
+            this.selectedProducts.map((value: Product) => {
+                this.commande.mtCde += value.prix * value.quantite;
+            });
+        }
+    }
+
     listProductPerCategory(category: string) {
         this.showCategories = false;
         this.showProducts = true;
@@ -405,7 +418,7 @@ export class DashboardComponent implements OnInit {
     }
 
     saveCommande() {
-        if(this.selectedTournee === null || this.selectedTournee.data.HeureDebut === undefined || this.selectedTournee.data.HeureFin === undefined) {
+        if(Object.keys(this.selectedTournee).length === 0 || this.selectedTournee.data.HeureDebut === undefined || this.selectedTournee.data.HeureFin === undefined) {
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Veuillez sélectionner un créneau horaire'});
         } else {
             if (this.isEditing) {
@@ -490,6 +503,14 @@ export class DashboardComponent implements OnInit {
         });
         this.DetailDialog = true;
 
+    }
+
+    refreshPage() {
+        if(window.location.pathname !== '/dashboard') {
+            this.router.navigate(['/dashboard']);
+        } else {
+            window.location.reload();
+        }
     }
 
 }

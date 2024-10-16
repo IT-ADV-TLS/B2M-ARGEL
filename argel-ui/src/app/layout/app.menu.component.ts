@@ -189,4 +189,6 @@ export class AppMenuComponent implements OnInit {
             // }
         }
     }
+
+    protected readonly window = window;
 }

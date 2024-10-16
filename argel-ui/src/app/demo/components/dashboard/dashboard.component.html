@@ -447,7 +447,7 @@
                     </td>
                     <td>
                         <span class="p-column-title">Quantité</span>
-                            <input class="mr-2" type="number" pInputText [(ngModel)]="product.quantite" (ngModelChange)="onQuantityChange(product)" required/>
+                            <input class="mr-2" type="number" pInputText [(ngModel)]="product.quantite" (ngModelChange)="onChangeQuantite(product)" required/>
                             <button pButton pRipple icon="pi pi-trash" class="p-button-secondary p-button-outlined mr-2" (click)="removeProduct(product)"></button>
                     </td>
                 </tr>
