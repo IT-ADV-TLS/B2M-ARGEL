@@ -116,12 +116,6 @@ export class DashboardComponent implements OnInit {
         }
     }
 
-    refreshPage(){
-        window.location.reload();
-    }
-
-
-
     openNew() {
         this.productDialog = true;
     }
@@ -371,12 +365,6 @@ export class DashboardComponent implements OnInit {
         product.isEditing = true;
     }
 
-    onQuantityChange(product: Product) {
-        if (product.quantite === 0) {
-            this.removeProduct(product);
-        }
-    }
-
     removeProduct(product: Product) {
         product.isEditing = false;
         this.selectedProducts = this.selectedProducts.filter((value: Product) => value !== product);
@@ -398,7 +386,13 @@ export class DashboardComponent implements OnInit {
     }
 
     onChangeQuantite(product: Product) {
-        if (product.quantite >= 0) {
+        if (product.quantite > 0) {
+            this.commande.mtCde = 0;
+            this.selectedProducts.map((value: Product) => {
+                this.commande.mtCde += value.prix * value.quantite;
+            });
+        } else {
+            this.removeProduct(product);
             this.commande.mtCde = 0;
             this.selectedProducts.map((value: Product) => {
                 this.commande.mtCde += value.prix * value.quantite;
