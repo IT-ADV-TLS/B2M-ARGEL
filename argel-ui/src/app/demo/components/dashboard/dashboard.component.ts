@@ -367,6 +367,12 @@ export class DashboardComponent implements OnInit {
         product.isEditing = true;
     }
 
+    onQuantityChange(product: Product) {
+        if (product.quantite === 0) {
+            this.removeProduct(product);
+        }
+    }
+
     removeProduct(product: Product) {
         product.isEditing = false;
         this.selectedProducts = this.selectedProducts.filter((value: Product) => value !== product);

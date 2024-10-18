@@ -128,23 +128,28 @@
             <div class="card">
                 <h5 *ngIf="userRole === 'AGENT'" style="font-size: 1.5rem; font-weight: bold;">Commandes de {{username}}</h5>
                 <h5 *ngIf="userRole === 'ADMIN'" style="font-size: 1.5rem; font-weight: bold;">Toutes les commandes</h5>
-                <p-dropdown
-                    [options]="timePeriods"
-                    [(ngModel)]="selectedTimePeriod"
-                    (onChange)="onTimePeriodChange()">
-                </p-dropdown>
+                <span style = "margin-right: 15px;">
+                    <p-dropdown
+                        [options]="timePeriods"
+                        [(ngModel)]="selectedTimePeriod"
+                        (onChange)="onTimePeriodChange()">
+                    </p-dropdown >
+                </span>
+                <span style = "margin-right: 15px;">
                 <p-dropdown
                     *ngIf="selectedTimePeriod === 'month'"
                     [options]="months"
                     [(ngModel)]="selectedMonth"
                     (onChange)="updateChartData()">
                 </p-dropdown>
+                </span>
                     <p-dropdown
                         *ngIf="userRole === 'ADMIN'"
                         [options]="dateTypes"
                         [(ngModel)]="selectedDateType"
                         (onChange)="updateChartData()"
-                        placeholder="Select Date Type">
+                        placeholder="Select Date Type"
+                    >
                     </p-dropdown>
                 <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
             </div>

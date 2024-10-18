@@ -93,8 +93,6 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         this.userRole = this.userService.getUserRole();
         this.filterCommandesByDate();
         this.loadUsers();
-        this.startDate =  new Date();
-        this.endDate = new Date(new Date().setDate(new Date().getDate() + 1));
     }
 
     loadUsers() {
