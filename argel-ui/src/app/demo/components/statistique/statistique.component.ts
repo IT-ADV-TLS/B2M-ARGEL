@@ -5,7 +5,7 @@ import { Subscription, debounceTime } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import { AuthService } from "../auth/auth.service";
 import { CommandeService } from "../historique/commande.service";
-import {UserService} from "../uikit/formlayout/user.service";
+import {UserService} from "../parametres/user.service"
 import {User} from "../../api/user";
 
 @Component({

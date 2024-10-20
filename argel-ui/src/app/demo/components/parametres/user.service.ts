@@ -31,6 +31,7 @@ export class UserService {
         );
     }
 
+
     getUserById(userId: number): Observable<any> {
         return this.http.get<any>(`${this.baseUrl + '/api/users'}/${userId}`).pipe(
             catchError(error => {
@@ -58,5 +59,23 @@ export class UserService {
         );
     }
 
+    getUserByUsername(username: string): Observable<any> {
+        return this.http.get<any>(`${this.baseUrl}/api/users/by-username/${username}`).pipe(
+             catchError(error => {
+                console.error('Error fetching user by username:', error);
+                return throwError(error);
+            })
+        );
+    }
 
+    updatePassword(userId: number, oldPassword: string, newPassword: string): Observable<any> {
+        const payload = { userId, oldPassword, newPassword };
+        return this.http.post<any>(`${this.baseUrl}/api/users/update-password`, payload).pipe(
+            catchError(error => {
+                console.error('Error updating password:', error);
+                return throwError(error);
+            })
+        );
+    }
+    
 }

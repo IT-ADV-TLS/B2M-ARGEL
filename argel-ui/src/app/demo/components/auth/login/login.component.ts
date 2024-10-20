@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
-import { DialogModule } from 'primeng/dialog';
 import {MessageService} from "primeng/api";
-import {UserService} from "../../uikit/formlayout/user.service";
+import {UserService} from "../../parametres/user.service";
 import {User} from "../../../api/user";
 
 
