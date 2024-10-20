@@ -17,7 +17,7 @@ public class CommandeDto {
     private String pcode;
     private String detailAdr;
     private double mtCde;
-    private String commentaireBL;
+    private String commentaireBl;
     private String reglement;
     private Integer nbFamille;
     private String cuisine;

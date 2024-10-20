@@ -39,7 +39,7 @@ public class Commande {
     private double mtCde;
 
     @Column(name = "Commentaire_BL", length = 150)
-    private String commentaireBL;
+    private String commentaireBl;
 
     @Column(name = "Reglement", length = 15)
     private String reglement;
