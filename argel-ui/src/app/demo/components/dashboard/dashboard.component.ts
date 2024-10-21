@@ -241,7 +241,8 @@ export class DashboardComponent implements OnInit {
 
     getValidTourneesForClient() {
         this.tourneeService.getValidTourneesForClient(this.commande.codeCliargel).subscribe(async (data: any) => {
-            if(data.Tournees === null) {
+            console.log(data)
+            if(data.Tournees.tabStInfosTournées.length === 0) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
                 return;
             } else {
@@ -368,13 +369,23 @@ export class DashboardComponent implements OnInit {
     removeProduct(product: Product) {
         product.isEditing = false;
         this.selectedProducts = this.selectedProducts.filter((value: Product) => value !== product);
-        this.commande.mtCde -= product.prix * product.quantite;
+        this.commande.mtCde = 0;
+        this.selectedProducts.map((value: Product) => {
+            this.commande.mtCde += value.prix * value.quantite;
+        });
     }
 
     confirmProduct(product: Product) {
         if (product.quantite > 0) {
-            this.commande.mtCde += product.prix * product.quantite;
-            this.selectedProducts.push(product);
+            if(this.selectedProducts.find((value: Product) => value === product)){
+                this.selectedProducts.find((value: Product) => value === product).quantite = product.quantite;
+            } else {
+                this.selectedProducts.push(product);
+            }
+            this.commande.mtCde = 0;
+            this.selectedProducts.map((value: Product) => {
+                this.commande.mtCde += value.prix * value.quantite;
+            });
             product.isEditing = false;
         } else {
             this.messageService.add({
@@ -391,11 +402,21 @@ export class DashboardComponent implements OnInit {
             this.selectedProducts.map((value: Product) => {
                 this.commande.mtCde += value.prix * value.quantite;
             });
-        } else {
-            this.removeProduct(product);
+        } else if (product.quantite === 0) {
             this.commande.mtCde = 0;
             this.selectedProducts.map((value: Product) => {
                 this.commande.mtCde += value.prix * value.quantite;
+            });
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Erreur',
+                detail: 'Veuillez saisir une quantité supérieure à 0'
+            });
+        } else {
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Erreur',
+                detail: 'Veuillez saisir une quantité valide'
             });
         }
     }
@@ -412,6 +433,12 @@ export class DashboardComponent implements OnInit {
     }
 
     saveCommande() {
+        for(let product of this.selectedProducts) {
+            if(product.quantite <= 0) {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Vous avez des quantités infèrieures ou égales à 0, veuillez saisir une quantité valide'});
+                return;
+            }
+        }
         if(Object.keys(this.selectedTournee).length === 0 || this.selectedTournee.data.HeureDebut === undefined || this.selectedTournee.data.HeureFin === undefined) {
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Veuillez sélectionner un créneau horaire'});
         } else {

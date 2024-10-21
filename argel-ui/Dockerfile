@@ -1,6 +1,6 @@
 # Angular 17 app dockerfile
 # Build the app
-FROM node:alpine
+FROM node:20.5.0-alpine
 
 WORKDIR /usr/src/app
 

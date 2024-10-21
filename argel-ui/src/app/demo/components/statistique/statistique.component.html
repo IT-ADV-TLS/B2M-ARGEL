@@ -2,36 +2,38 @@
         <div class="col-12"  >
             <div class="card">
                 <h5 style="font-size: 1.5rem; font-weight: bold;" *ngIf="userRole === 'ADMIN'">Rechercher un utilisateur</h5>
-                <p-autoComplete
-                    *ngIf="userRole === 'ADMIN'"
-                    [(ngModel)]="selectedUser"
-                    [suggestions]="filteredUsers"
-                    (completeMethod)="filterUsers($event)"
-                    (onSelect)="onUserSelect($event)"
-                    field="username"
-                    [dropdown]="true"
-                    placeholder="Saisir le nom d'utilisateur">
-                </p-autoComplete>
+                <div class="flex align-items-center mb-1">
+                    <p-autoComplete
+                        *ngIf="userRole === 'ADMIN'"
+                        [(ngModel)]="selectedUser"
+                        [suggestions]="filteredUsers"
+                        (completeMethod)="filterUsers($event)"
+                        (onSelect)="onUserSelect($event)"
+                        field="username"
+                        [dropdown]="true"
+                        placeholder="Saisir le nom d'utilisateur">
+                    </p-autoComplete>
 
-                <div class="p-col-12 p-md-4" *ngIf="userInAdmin === true">
-                    <button pButton
-                            type="button"
-                            label="Désélectionner l'utilisateur"
-                            class="p-button-danger mt-3"
-                            (click)="onUserUnselect()">
-                    </button>
-                </div>
+                    <div class="p-col-12 p-md-4" *ngIf="userInAdmin === true">
+                        <button pButton
+                                type="button"
+                                label="Désélectionner l'utilisateur"
+                                class="p-button-danger mt-3"
+                                (click)="onUserUnselect()">
+                        </button>
+                    </div>
+                    <span class="flex-auto"></span>
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem;">
+                        <label for="startDate" style="margin-right: 0.5rem;">De</label>
+                        <p-calendar [(ngModel)]="startDate" (ngModelChange)="filterCommandesByDate()"
+                                    dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
+                        </p-calendar>
 
-                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem;">
-                    <label for="startDate" style="margin-right: 0.5rem;">De</label>
-                    <p-calendar [(ngModel)]="startDate" (ngModelChange)="filterCommandesByDate()"
-                                dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
-                    </p-calendar>
-
-                    <label for="endDate" style="margin-left: 1rem; margin-right: 0.5rem;">Jusqu'à</label>
-                    <p-calendar [(ngModel)]="endDate" (ngModelChange)="filterCommandesByDate()"
-                                dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
-                    </p-calendar>
+                        <label for="endDate" style="margin-left: 1rem; margin-right: 0.5rem;">Jusqu'à</label>
+                        <p-calendar [(ngModel)]="endDate" (ngModelChange)="filterCommandesByDate()"
+                                    dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
+                        </p-calendar>
+                    </div>
                 </div>
             </div>
         </div>
