@@ -25,6 +25,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     commandesEtatCommande: number = 0;
     commandesEtatHorsContraintes: number = 0;
     montantTotal: number = 0;
+    panierMoyen: number = 0;
     commandesEtatAnnuleQualite: number = 0;
     commandesEtatHors_contraintes_NOK : number =0;
     userInAdmin : boolean;
@@ -180,6 +181,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             }, 0);
             return sum + ligneCommandesTotal;
         }, 0);
+        this.panierMoyen = this.totalCommandes > 0 ? this.montantTotal / this.totalCommandes : 0;
         this.updateChartData();
     }
 
@@ -271,7 +273,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             scales: {
                 x: {
                     ticks: {
-                        color: textColorSecondary
+                        color: textColorSecondary,
                     },
                     grid: {
                         color: surfaceBorder,
@@ -281,9 +283,9 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
                 y: {
                     ticks: {
                         color: textColorSecondary,
-                        callback: function(value: number) {
-                            return value.toFixed(0);
-                        }
+                        // callback: function(value: number) {
+                        //     return value.toFixed(0);
+                        // }
                     },
                     grid: {
                         color: surfaceBorder,

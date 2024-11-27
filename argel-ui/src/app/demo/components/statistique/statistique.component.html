@@ -24,6 +24,14 @@
                     </div>
                     <span class="flex-auto"></span>
                     <div style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem;">
+                        <p-dropdown
+                            *ngIf="userRole === 'ADMIN'"
+                            [options]="dateTypes"
+                            [(ngModel)]="selectedDateType"
+                            (onChange)="updateChartData()"
+                            placeholder="Select Date Type"
+                        >
+                        </p-dropdown>
                         <label for="startDate" style="margin-right: 0.5rem;">De</label>
                         <p-calendar [(ngModel)]="startDate" (ngModelChange)="filterCommandesByDate()"
                                     dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
@@ -39,7 +47,7 @@
         </div>
 
         <div class="col-12 lg:col-6 xl:col-3">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
@@ -55,23 +63,23 @@
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
-                            {{ montantTotal | currency:'EUR' }}
+                            {{ panierMoyen | currency:'EUR' }}
                         </div>
                     </div>
                 </div>
                 <div class="flex justify-content-center align-items-center mb-1">
                         <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
-                        Revenues totales des commandes
+                        Panier moyen
                         </span>
                 </div>
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)'}">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
@@ -85,7 +93,7 @@
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
@@ -99,7 +107,7 @@
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
@@ -113,7 +121,7 @@
             </div>
         </div>
         <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
-            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)' }">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
                 <div class="flex justify-content-center align-items-center mb-1">
                     <div>
                         <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
@@ -130,29 +138,21 @@
             <div class="card">
                 <h5 *ngIf="userRole === 'AGENT'" style="font-size: 1.5rem; font-weight: bold;">Commandes de {{username}}</h5>
                 <h5 *ngIf="userRole === 'ADMIN'" style="font-size: 1.5rem; font-weight: bold;">Toutes les commandes</h5>
-                <span style = "margin-right: 15px;">
-                    <p-dropdown
-                        [options]="timePeriods"
-                        [(ngModel)]="selectedTimePeriod"
-                        (onChange)="onTimePeriodChange()">
-                    </p-dropdown >
-                </span>
-                <span style = "margin-right: 15px;">
-                <p-dropdown
-                    *ngIf="selectedTimePeriod === 'month'"
-                    [options]="months"
-                    [(ngModel)]="selectedMonth"
-                    (onChange)="updateChartData()">
-                </p-dropdown>
-                </span>
-                    <p-dropdown
-                        *ngIf="userRole === 'ADMIN'"
-                        [options]="dateTypes"
-                        [(ngModel)]="selectedDateType"
-                        (onChange)="updateChartData()"
-                        placeholder="Select Date Type"
-                    >
-                    </p-dropdown>
+<!--                <span style = "margin-right: 15px;">-->
+<!--                    <p-dropdown-->
+<!--                        [options]="timePeriods"-->
+<!--                        [(ngModel)]="selectedTimePeriod"-->
+<!--                        (onChange)="onTimePeriodChange()">-->
+<!--                    </p-dropdown >-->
+<!--                </span>-->
+<!--                <span style = "margin-right: 15px;">-->
+<!--                <p-dropdown-->
+<!--                    *ngIf="selectedTimePeriod === 'month'"-->
+<!--                    [options]="months"-->
+<!--                    [(ngModel)]="selectedMonth"-->
+<!--                    (onChange)="updateChartData()">-->
+<!--                </p-dropdown>-->
+<!--                </span>-->
                 <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
             </div>
         </div>
