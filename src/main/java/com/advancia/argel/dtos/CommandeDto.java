@@ -37,4 +37,7 @@ public class CommandeDto {
     private String codeCliargel;
     private String fichier;
     private List<LigneCommandeDto> ligneCommandes;
+    private String Email;
+    private String codeIris;
+
 }

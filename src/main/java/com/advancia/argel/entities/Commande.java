@@ -98,4 +98,10 @@ public class Commande {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "easycode", fetch = FetchType.LAZY)
     private List<LigneCommande> ligneCommandes;
 
+    @Column(name = "Email", length = 50)
+    private String email;
+
+    @Column(name = "code_iris")
+    private String codeIris;
+
 }

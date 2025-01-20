@@ -7,6 +7,7 @@ export interface Commande {
     civilite?: string;
     nom?: string;
     prenom?: string;
+    email?: string;
     adresse?: string;
     detailAdr?: string;
     ville?: string;
