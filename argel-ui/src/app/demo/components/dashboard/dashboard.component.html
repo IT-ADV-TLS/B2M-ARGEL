@@ -112,11 +112,11 @@
             <span class="p-float-label">
                 <input
                     type="text"
-                    id="ville"
+                    id="email"
                     pInputText
-                    [(ngModel)]="commande.ville"
+                    [(ngModel)]="commande.email"
                 />
-                <label for="ville"  style="font-weight: bold;">Ville</label>
+                <label for="email"  style="font-weight: bold;">Adresse mail</label>
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
@@ -169,6 +169,17 @@
             </span>
                             </div>
                             <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                <input
+                    type="text"
+                    id="ville"
+                    pInputText
+                    [(ngModel)]="commande.ville"
+                />
+                <label for="ville"  style="font-weight: bold;">Ville</label>
+            </span>
+                            </div>
+                            <div class="field col-12 md:col-4">
                                 <p-inputGroup class="mb-2">
             <span class="p-float-label">
                 <input #pCode
@@ -192,8 +203,8 @@
             </span>
                                 </p-inputGroup>
                             </div>
-                    <div class="field align-self-center col-12 md:col-4">
-            <span class="p-float-label" *ngIf="!showHistorique">
+                    <div class="field align-self-center col-12 md:col-4" *ngIf="!showHistorique && !commande.codeCliargel">
+            <span class="p-float-label">
                     <button pButton pRipple [disabled]="!commande.pcode || !commande.codeIris" (click)="getValidTourneesForProspect()"
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
@@ -211,6 +222,7 @@
                                     header="Historique client"
                                     [modal]="true"
                                     class="p-fluid">
+                                    <ngx-spinner name="2" [fullScreen]="false" type="timer"></ngx-spinner>
                                         <p-table [value]="commandes">
                                             <ng-template pTemplate="header">
                                                 <tr>
@@ -259,6 +271,7 @@
                                     header="Detail commande"
                                     [modal]="true"
                                     class="p-fluid">
+                                    <ngx-spinner name="2" [fullScreen]="false" type="timer"></ngx-spinner>
                                     <p-table [value]="lignes">
                                         <ng-template pTemplate="header">
                                             <tr>
@@ -526,5 +539,6 @@
         </p-toolbar>
     </div>
 </div>
+<ngx-spinner name="1" type="timer"></ngx-spinner>
 <p-toast></p-toast>
 

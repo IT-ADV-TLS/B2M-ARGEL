@@ -31,6 +31,7 @@ import {CommandeDetailComponent} from "./commande-detail/commande-detail.compone
 import {ToastModule} from "primeng/toast";
 import {TreeTableModule} from "primeng/treetable";
 import {MessageModule} from "primeng/message";
+import {NgxSpinnerComponent} from "ngx-spinner";
 
 @NgModule({
     imports: [
@@ -64,7 +65,8 @@ import {MessageModule} from "primeng/message";
         CommandeDetailComponent,
         ToastModule,
         TreeTableModule,
-        MessageModule
+        MessageModule,
+        NgxSpinnerComponent
     ],
     declarations: [DashboardComponent]
 })

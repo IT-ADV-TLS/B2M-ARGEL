@@ -15,6 +15,7 @@ import {CustomerService} from "../../service/customer.service";
 import {TreeTable} from "primeng/treetable";
 import {AuthService} from "../auth/auth.service";
 import {HttpErrorResponse} from "@angular/common/http";
+import {NgxSpinnerService} from "ngx-spinner";
 
 
 @Component({
@@ -45,10 +46,6 @@ export class DashboardComponent implements OnInit {
     showHistorique : boolean = false;
     HistoriqueDialog: boolean = false;
     DetailDialog: boolean = false;
-
-
-
-    tournees = [];
     tourneeTree: TreeNode[] = [];
 
     reglements = [
@@ -73,7 +70,8 @@ export class DashboardComponent implements OnInit {
 
     constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService,
                 private router: Router, private tourneeService: TourneeService, private clientService: CustomerService,
-                private commandeService: CommandeService, private userService: AuthService , private route: ActivatedRoute
+                private commandeService: CommandeService, private userService: AuthService , private route: ActivatedRoute,
+                private spinner: NgxSpinnerService
     ) {}
 
     ngOnInit(): void {
@@ -84,9 +82,12 @@ export class DashboardComponent implements OnInit {
             this.commandeService.getCommandeByEasycode(+easycode).subscribe({
                 next: (data: Commande) => {
                     this.commande = data;
-                    console.log(this.commande)
                     this.isEditing = true;
-                    this.getValidTourneesForClient();
+                    if(this.commande.codeCliargel) {
+                        this.getValidTourneesForClient();
+                    } else {
+                        this.getValidTourneesForProspect()
+                    }
                 },
                 error: (err: HttpErrorResponse) => {
                     if (err.status === 404) {
@@ -104,7 +105,6 @@ export class DashboardComponent implements OnInit {
             this.commande.etat = 'Commande';
             this.commande.cp = 'Service CLT ARGEL';
             this.commande.agent = this.userService.getUsername();
-            console.log(this.commande)
         }
 
         this.userRole = this.userService.getUserRole();
@@ -126,13 +126,18 @@ export class DashboardComponent implements OnInit {
     }
 
     searchByCodeClient() {
+        this.spinner.show('1');
+        this.commandes = [];
         this.clientService.getCustomerByCodeClient(this.commande.codeCliargel).subscribe((data: any) => {
+            console.log(data)
                 if (data === null) {
                     this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
-                    return;
+                } else if(data.DetailErreur !== "") {
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: data.DetailErreur});
                 } else {
                     this.commande.nom = data.Client.sLibelle;
                     this.commande.prenom = data.Client.sPrenom;
+                    this.commande.email = data.Client.sEmail;
                     this.commande.adresse = data.Client.sAdresse1;
                     this.commande.detailAdr = data.Client.sAdresse2;
                     this.commande.ville = data.Client.sVille;
@@ -144,17 +149,23 @@ export class DashboardComponent implements OnInit {
                     this.productDialog = false
                     this.getValidTourneesForClient();
                 }
+            this.spinner.hide('1');
             }, (error) => {
+            this.spinner.hide('1');
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
             }
         )
     }
 
     serchByByTelAndNomAndPCode() {
+        this.spinner.show('1');
+        this.commandes = [];
         this.clientService.getCustomerByTelAndNomAndPCode(this.commande.telephone, this.commande.nom, this.commande.pcode).subscribe((data: any) => {
             if (data === null) {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
                 return;
+            } else if(data.DetailErreur !== "") {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: data.DetailErreur});
             } else {
                 this.commande.codeCliargel = data.Client.sCodCli;
                 this.commande.nom = data.Client.sLibelle;
@@ -170,7 +181,9 @@ export class DashboardComponent implements OnInit {
                 this.productDialog = false
                 this.getValidTourneesForClient();
             }
+            this.spinner.hide('1');
         }, (error) => {
+            this.spinner.hide('1');
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
         })
     }
@@ -181,12 +194,12 @@ export class DashboardComponent implements OnInit {
     }
 
     searchByPostalCode(selectedTournee: TreeNode) {
-        console.log(selectedTournee)
+        this.spinner.show('1');
+        this.commandes = [];
         if(selectedTournee.data.HeureDebut === undefined || selectedTournee.data.HeureFin === undefined) {
             // new this.treeTable.onNodeExpand({node: selectedTournee});
             this.treeTable.selection = [];
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Veuillez sélectionner un créneau horaire'});
-            return
         }
         this.selectedTournee = selectedTournee;
         this.commande.tournee = selectedTournee.data.tournee;
@@ -201,7 +214,6 @@ export class DashboardComponent implements OnInit {
                     summary: 'Erreur',
                     detail: 'Aucun produit disponible pour cette tournée'
                 });
-                return;
             } else {
                 this.filteredProducts = this.products;
                 for (let product of this.products) {
@@ -212,10 +224,27 @@ export class DashboardComponent implements OnInit {
                     }
                 }
                 if(this.isEditing) {
-                    this.selectedProducts = this.commande.ligneCommandes.map((ligneCommande: LigneCommande) => {
-                        this.products.find((product: Product) => product.ref === ligneCommande.ref).quantite = ligneCommande.quantite;
-                        return this.products.find((product: Product) => product.ref === ligneCommande.ref);
+                    let notFound:String[] = [];
+                    this.commande.mtCde = 0;
+                    this.selectedProducts = [];
+                    this.commande.ligneCommandes.map((ligneCommande: LigneCommande) => {
+                        if(this.products.find((product: Product) => product.ref === ligneCommande.ref)) {
+                            this.products.find((product: Product) => product.ref === ligneCommande.ref).quantite = ligneCommande.quantite;
+                            this.selectedProducts.push(this.products.find((product: Product) => product.ref === ligneCommande.ref));
+                            this.commande.mtCde += ligneCommande.prixU * ligneCommande.quantite;
+                        } else {
+                            notFound.push(ligneCommande.ref);
+                        }
                     });
+                    console.log(this.selectedProducts.length);
+                    if(notFound.length > 0) {
+                        alert('Les articles: ' + notFound.join(', ') + ' ne sont plus disponibles à cette nouvelle date de livraison');
+                        this.messageService.add({
+                            severity: 'error',
+                            summary: 'Erreur',
+                            detail: 'Produits non trouvés: ' + notFound.join(', ')
+                        });
+                    }
                 }
                 this.afficheCommande = true;
                 this.productList = true;
@@ -225,6 +254,7 @@ export class DashboardComponent implements OnInit {
                     detail: 'Produits chargés avec succès'
                 });
             }
+            this.spinner.hide('1');
         });
     }
 
@@ -240,10 +270,37 @@ export class DashboardComponent implements OnInit {
     }
 
     getValidTourneesForClient() {
+        this.spinner.show('1');
         this.tourneeService.getValidTourneesForClient(this.commande.codeCliargel).subscribe(async (data: any) => {
-            console.log(data)
-            if(data.Tournees.tabStInfosTournées.length === 0) {
-                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+            if(data.DetailErreur !== "") {
+            this.messageService.add({severity: 'error', summary: 'Erreur', detail: data.DetailErreur});
+            } else if(data.Tournees.tabStInfosTournées.length === 0) {
+                if(this.isEditing){
+                    if(Object.keys(this.selectedTournee).length === 0) {
+                        this.selectedTournee = {
+                            data: {
+                                tournee: this.commande.tournee,
+                                secteur: this.commande.secteur,
+                                dateLivraison: this.commande.ligneCommandes[0].dateLivraison.toLocaleString().slice(0,10),
+                                dateButoir: this.commande.dateAppel.toLocaleString().slice(0,10),
+                                HeureDebut: this.commande.contrainteH.split(' - ')[0],
+                                HeureFin: this.commande.contrainteH.split(' - ')[1]
+                            }
+
+                        }
+                        this.tourneeTree.unshift(this.selectedTournee);
+                    }
+                    this.searchByPostalCode(this.selectedTournee);
+                    this.afficheTournes = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournées chargées avec succès'
+                    });
+                } else {
+                    this.showHistorique = true;
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+                }
                 return;
             } else {
                 for(let tournee of data.Tournees.tabStInfosTournées) {
@@ -283,7 +340,6 @@ export class DashboardComponent implements OnInit {
                         }
                     }
                     if(Object.keys(this.selectedTournee).length === 0) {
-                        console.log(this.commande)
                         this.selectedTournee = {
                             data: {
                                 tournee: this.commande.tournee,
@@ -314,17 +370,49 @@ export class DashboardComponent implements OnInit {
                     });
                 }
             }
+            this.spinner.hide('1');
         }, error => {
+            this.spinner.hide('1');
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
         })
     }
 
     getValidTourneesForProspect() {
+        this.spinner.show('1');
         this.tourneeService.getValidTourneesForProspect(this.commande.pcode, this.commande.codeIris).subscribe((data: any) => {
-            if(data.Tournees === null) {
-                this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+            console.log(data);
+            if(data.DetailErreur !== "") {
+                this.messageService.add({severity: 'error', summary: 'Erreur', detail: data.DetailErreur});
+            } else if(data.Tournees.tabStInfosTournées.length === 0) {
+                if(this.isEditing){
+                    if(Object.keys(this.selectedTournee).length === 0) {
+                        this.selectedTournee = {
+                            data: {
+                                tournee: this.commande.tournee,
+                                secteur: this.commande.secteur,
+                                dateLivraison: this.commande.ligneCommandes[0].dateLivraison.toLocaleString().slice(0,10),
+                                dateButoir: this.commande.dateAppel.toLocaleString().slice(0,10),
+                                HeureDebut: this.commande.contrainteH.split(' - ')[0],
+                                HeureFin: this.commande.contrainteH.split(' - ')[1]
+                            }
+
+                        }
+                        this.tourneeTree.unshift(this.selectedTournee);
+                    }
+                    this.searchByPostalCode(this.selectedTournee);
+                    this.afficheTournes = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournées chargées avec succès'
+                    });
+                } else {
+                    this.showHistorique = true;
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune tournée disponible'});
+                }
                 return;
             } else {
+                this.tourneeTree = [];
                 for(let tournee of data.Tournees.tabStInfosTournées) {
                     this.tourneeTree.push({
                         data: {
@@ -349,17 +437,54 @@ export class DashboardComponent implements OnInit {
                             })
                     });
                 }
-                this.afficheTournes = true;
-                this.messageService.add({
-                    severity: 'success',
-                    summary: 'Succès',
-                    detail: 'Tournées chargées avec succès'
-                });
+                if(this.isEditing){
+                    for (let tournee of this.tourneeTree) {
+                        if(tournee.data.dateButoir === this.commande.dateAppel.toLocaleString().slice(0,10)) {
+                            for (let creneau of tournee.children) {
+                                if(creneau.data.HeureDebut + ' - ' + creneau.data.HeureFin === this.commande.contrainteH) {
+                                    this.selectedTournee = creneau;
+                                    // this.selectedTournee.parent = tournee;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if(Object.keys(this.selectedTournee).length === 0) {
+                        this.selectedTournee = {
+                            data: {
+                                tournee: this.commande.tournee,
+                                secteur: this.commande.secteur,
+                                dateLivraison: this.commande.ligneCommandes[0].dateLivraison.toLocaleString().slice(0,10),
+                                dateButoir: this.commande.dateAppel.toLocaleString().slice(0,10),
+                                HeureDebut: this.commande.contrainteH.split(' - ')[0],
+                                HeureFin: this.commande.contrainteH.split(' - ')[1]
+                            }
+
+                        }
+                        this.tourneeTree.unshift(this.selectedTournee);
+                    }
+                    this.searchByPostalCode(this.selectedTournee);
+                    this.afficheTournes = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournées chargées avec succès'
+                    });
+                } else {
+                    this.afficheTournes = true;
+                    this.showHistorique = true;
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Succès',
+                        detail: 'Tournées chargées avec succès'
+                    });
+                }
             }
+            this.spinner.hide('1');
         }, error => {
+            this.spinner.hide('1');
             this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'erreur de connexion au serveur'});
-            }
-        )
+        })
     }
 
     addProduct(product: Product) {
@@ -448,6 +573,8 @@ export class DashboardComponent implements OnInit {
                     this.ligneCommande.ref = product.ref;
                     this.ligneCommande.quantite = product.quantite;
                     this.ligneCommande.prixU = product.prix;
+                    this.ligneCommande.libelle = product.libelle;
+                    this.ligneCommande.livreur = '0000'
                     this.ligneCommande.dateCde = this.commande.dateCde;
                     this.ligneCommande.secteur = this.commande.secteur;
                     this.ligneCommande.tournee = this.commande.tournee;
@@ -469,6 +596,8 @@ export class DashboardComponent implements OnInit {
                     this.ligneCommande.ref = product.ref;
                     this.ligneCommande.quantite = product.quantite;
                     this.ligneCommande.prixU = product.prix;
+                    this.ligneCommande.libelle = product.libelle;
+                    this.ligneCommande.livreur = '0000'
                     this.ligneCommande.dateCde = this.commande.dateCde;
                     this.ligneCommande.secteur = this.commande.secteur;
                     this.ligneCommande.tournee = this.commande.tournee;
@@ -476,7 +605,6 @@ export class DashboardComponent implements OnInit {
                     this.commande.ligneCommandes.push(this.ligneCommande);
                     this.ligneCommande = {};
                 }
-                console.log(this.commande)
                 this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
                     this.messageService.add({
                         severity: 'success',
@@ -501,12 +629,14 @@ export class DashboardComponent implements OnInit {
     protected readonly Node = Node;
 
     openHistorique() {
+        this.spinner.show('2');
         this.commandeService.getHistoriqueCommande(this.commande.codeCliargel).subscribe((data: any) => {
             if (data === null) {
                 this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Client non trouvé' });
-                return;
+                this.spinner.hide('2');
             } else {
                 this.commandes = data.Commandes;
+                this.spinner.hide('2');
             }
         });
         this.HistoriqueDialog = true;
@@ -514,6 +644,7 @@ export class DashboardComponent implements OnInit {
     }
 
     onRowClick (commande: any){
+        this.spinner.show('2');
         this.commandeService.getDetailCommande(commande.sNoCom).subscribe((data: any) => {
             if (data === null) {
                 this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Detail non trouvé' });
@@ -521,6 +652,7 @@ export class DashboardComponent implements OnInit {
             } else {
                 this.lignes = data.Lignes;
             }
+            this.spinner.hide('2');
         });
         this.DetailDialog = true;
 
