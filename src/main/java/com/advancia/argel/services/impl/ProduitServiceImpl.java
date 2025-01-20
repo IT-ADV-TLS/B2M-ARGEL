@@ -32,10 +32,9 @@ public class ProduitServiceImpl implements ProduitService {
         List<Periode> periodes = periodeRepository.findAllByDebutLessThanEqualAndFinGreaterThanEqual(dateLivraison, dateLivraison);
         List<Produit> produits = new ArrayList<>();
         for (Periode periode : periodes) {
-            produits.addAll(produitRepository.findAllByCodePeriode(periode.getCodePeriode()));
+            produits.addAll(produitRepository.findAllByCodePeriodeAndAnnee(periode.getCodePeriode(), dateLivraison.getYear()));
         }
         return produits;
-//        return produitRepository.findAll();
     }
 
     @Override

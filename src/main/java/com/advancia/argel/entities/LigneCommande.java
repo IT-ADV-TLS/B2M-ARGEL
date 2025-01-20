@@ -25,6 +25,9 @@ public class LigneCommande {
     @Column(name = "Ref", nullable = false, length = 10)
     private String ref;
 
+    @Column(name = "Libelle", length = 150)
+    private String libelle;
+
     @Column(name = "PrixU")
     private double prixU;
 
@@ -43,6 +46,6 @@ public class LigneCommande {
     @Column(name = "Tournee", length = 10)
     private String tournee;
 
-    @Column(name = "Liveur", length = 10)
-    private String liveur;
+    @Column(name = "Livreur", length = 10)
+    private String livreur;
 }

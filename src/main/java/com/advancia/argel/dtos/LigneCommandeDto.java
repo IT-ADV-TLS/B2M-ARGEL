@@ -16,7 +16,7 @@ public class LigneCommandeDto {
     private LocalDateTime dateLivraison;
     private String secteur;
     private String tournee;
-    private String liveur;
+    private String livreur;
     private String libelle;
     private String categorie;
 }
