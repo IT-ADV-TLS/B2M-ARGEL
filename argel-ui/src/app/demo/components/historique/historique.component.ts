@@ -23,6 +23,7 @@ export class HistoriqueComponent implements OnInit {
     username: string;
     productDialog: boolean = false;
     submitted: boolean = false;
+    ligneAExporter: any[] = [];
 
 
 
@@ -121,10 +122,45 @@ export class HistoriqueComponent implements OnInit {
     }
 
     exporterTable() {
+        this.ligneAExporter = [];
         const commandesToExport = this.dt1.filteredValue ? this.dt1.filteredValue : this.commandes;
-        const commandesSansLignecommande = commandesToExport.map(({ ligneCommandes, nbFamille, cuisine, validationHLiv, motif, ...rest }) => rest);
+        commandesToExport.forEach(commande => {
+            commande.ligneCommandes.forEach(ligne => {
+                this.ligneAExporter.push({
+                    easycode: commande.easycode,
+                    ref: ligne.ref,
+                    libelle: ligne.libelle,
+                    quantite: ligne.quantite,
+                    prixU: ligne.prixU,
+                    livreur: ligne.livreur,
+                    dateLivraison: ligne.dateLivraison,
+                    codeCliargel: commande.codeCliargel,
+                    civilite: commande.civilite,
+                    nom: commande.nom,
+                    prenom: commande.prenom,
+                    adresse: commande.adresse,
+                    detailAdr: commande.detailAdr,
+                    ville: commande.ville,
+                    pcode: commande.pcode,
+                    mtCde: commande.mtCde,
+                    commentaireBl: commande.commentaireBl,
+                    reglement: commande.reglement,
+                    etat: commande.etat,
+                    commentaire: commande.commentaire,
+                    secteur: commande.secteur,
+                    tournee: commande.tournee,
+                    contrainteH: commande.contrainteH,
+                    telephone: commande.telephone,
+                    dateCde: commande.dateCde,
+                    dateAppel: commande.dateAppel,
+                    agent: commande.agent,
+                    fichier: commande.fichier,
+                    cp: commande.cp,
+                });
+            });
+        })
 
-        const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(commandesSansLignecommande);
+        const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.ligneAExporter);
         const workbook: XLSX.WorkBook = { Sheets: { 'Commandes': worksheet }, SheetNames: ['Commandes'] };
 
         const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });

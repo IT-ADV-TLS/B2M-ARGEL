@@ -110,6 +110,7 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th pSortableColumn="easycode">Numéro<p-sortIcon field="easycode"></p-sortIcon></th>
+                        <th>Code client</th>
                         <th>Civilité</th>
                         <th>Nom</th>
                         <th>Prénom</th>
@@ -125,6 +126,9 @@
                     <tr  (click)="onRowClick(commande)">
                         <td style="min-width: 50px;">
                             <span class="customer-badge status-{{commande.easycode}}">{{commande.easycode}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.codeCliargel}}">{{commande.codeCliargel}}</span>
                         </td>
                         <td style="min-width: 50px;">
                             <span class="customer-badge status-{{commande.civilite}}">{{commande.civilite}}</span>
