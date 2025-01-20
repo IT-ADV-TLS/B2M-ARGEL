@@ -14,9 +14,10 @@ import {User} from "../../api/user";
 export class StatistiqueComponent implements OnInit, OnDestroy {
 
     items!: MenuItem[];
-    products!: Product[];
     chartData: any;
     chartOptions: any;
+    histoData: any;
+    options: any;
     subscription!: Subscription;
     userRole: string;
     username: string;
@@ -32,27 +33,22 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     startDate :Date ;
     endDate : Date ;
 
-
-
-    timePeriods = [
-        { label: 'Année', value: 'year' },
-        { label: 'Mois', value: 'month' }
-    ];
-
     months = [
-        { label: 'Janvier', value: '01' },
-        { label: 'Février', value: '02' },
-        { label: 'Mars', value: '03' },
-        { label: 'Avril', value: '04' },
-        { label: 'Mai', value: '05' },
-        { label: 'Juin', value: '06' },
-        { label: 'Juillet', value: '07' },
-        { label: 'Août', value: '08' },
-        { label: 'Septembre', value: '09' },
-        { label: 'Octobre', value: '10' },
-        { label: 'Novembre', value: '11' },
-        { label: 'Décembre', value: '12' }
+        { label: 'Janvier', value: '01', year: 0},
+        { label: 'Février', value: '02', year: 0},
+        { label: 'Mars', value: '03', year: 0},
+        { label: 'Avril', value: '04', year: 0 },
+        { label: 'Mai', value: '05', year: 0 },
+        { label: 'Juin', value: '06', year: 0 },
+        { label: 'Juillet', value: '07', year: 0 },
+        { label: 'Août', value: '08', year: 0 },
+        { label: 'Septembre', value: '09', year: 0 },
+        { label: 'Octobre', value: '10', year: 0 },
+        { label: 'Novembre', value: '11', year: 0 },
+        { label: 'Décembre', value: '12', year: 0 }
     ];
+
+    labelMonths = [];
 
     dateTypes = [
         { label: 'Date de Commande', value: 'dateCommande' },
@@ -61,8 +57,6 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     ];
 
     selectedDateType: string = 'dateCommande';
-    selectedTimePeriod: string = 'year';
-    selectedMonth: string = '01';
     user: User = {
         id: null,
         firstName: '',
@@ -73,6 +67,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         active: false
     };
     users: User[] = [];
+    allUsers: User[] = [];
     filteredUsers: User[] = [];
     selectedUser: User;
 
@@ -94,11 +89,55 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         this.userRole = this.userService.getUserRole();
         this.filterCommandesByDate();
         this.loadUsers();
+
+        const documentStyle = getComputedStyle(document.documentElement);
+        const textColor = documentStyle.getPropertyValue('--text-color');
+        const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
+        const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
+
+        this.options = {
+            maintainAspectRatio: false,
+            aspectRatio: 0.8,
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    labels: {
+                        color: textColor
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    ticks: {
+                        color: textColorSecondary
+                    },
+                    grid: {
+                        color: surfaceBorder,
+                        drawBorder: false
+                    }
+                },
+                y: {
+                    stacked: true,
+                    ticks: {
+                        color: textColorSecondary
+                    },
+                    grid: {
+                        color: surfaceBorder,
+                        drawBorder: false
+                    }
+                }
+            }
+        };
     }
 
     loadUsers() {
         this.userS.getUsers().subscribe(
             data => {
+                this.allUsers = data;
                 this.users = data.filter(user => user.role === 'AGENT');
                 this.filteredUsers = this.users;
             },
@@ -121,9 +160,6 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             this.username = user.username;
             this.userRole = user.role;
             this.userInAdmin = true;
-            console.log("User selected: ", this.selectedUser);
-        } else {
-            console.log("No user selected");
         }
         this.filterCommandesByDate();
     }
@@ -133,33 +169,54 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             this.username = this.userService.getUsername();
             this.userRole = this.userService.getUserRole();
             this.userInAdmin = false;
-            console.log("User unselected");
             this.filterCommandesByDate();
     }
-
-
-
 
     filterCommandesByDate() {
         if (this.startDate && this.endDate) {
             const start = new Date(this.startDate).getTime();
             const end = new Date(this.endDate).getTime();
+            this.LabelChartByPeriod();
 
             if (this.userRole === 'ADMIN') {
                 this.commandeService.getCommandes().subscribe((data) => {
-                    this.commandes = data.filter(c => {
-                        const dateCde = new Date(c.dateCde).getTime();
-                        return dateCde >= start && dateCde <= end;
-                    });
+                    if (this.selectedDateType === 'dateCommande') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.dateCde).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    } else if (this.selectedDateType === 'dateAppel') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.dateAppel).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    } else if (this.selectedDateType === 'dateLivraison') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.ligneCommandes[0].dateLivraison).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    }
 
                     this.updateCardValues();
                 });
             } else {
                 this.commandeService.getCommandesByAgent(this.username).subscribe((data) => {
-                    this.commandes = data.filter(c => {
-                        const dateCde = new Date(c.dateCde).getTime();
-                        return dateCde >= start && dateCde <= end;
-                    });
+                    if (this.selectedDateType === 'dateCommande') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.dateCde).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    } else if (this.selectedDateType === 'dateAppel') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.dateAppel).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    } else if (this.selectedDateType === 'dateLivraison') {
+                        this.commandes = data.filter(c => {
+                            const dateCde = new Date(c.ligneCommandes[0].dateLivraison).getTime();
+                            return dateCde >= start && dateCde <= end;
+                        });
+                    }
 
                     this.updateCardValues();
                 });
@@ -189,33 +246,7 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
     updateChartData() {
         let filteredCommandes = this.commandes;
 
-
-        filteredCommandes = this.commandes.filter(commande => {
-            let dateToCheck: Date;
-
-            if (this.selectedDateType === 'dateCommande') {
-                dateToCheck = new Date(commande.dateCde);
-            } else if (this.selectedDateType === 'dateAppel') {
-                dateToCheck = new Date(commande.dateAppel);
-            } else if (this.selectedDateType === 'dateLivraison') {
-                if (commande.ligneCommandes && commande.ligneCommandes.length > 0) {
-                    dateToCheck = new Date(commande.ligneCommandes[0].dateLivraison);
-                } else {
-                    console.warn('Date de livraison manquante pour la commande', commande);
-                    return false;
-                }
-            }
-
-            if (this.selectedTimePeriod === 'month') {
-                const month = dateToCheck.getMonth() + 1;
-                const monthStr = month < 10 ? `0${month}` : `${month}`;
-                return monthStr === this.selectedMonth;
-            }
-            return true;
-        });
-
-        const groupedData = this.groupByPeriod(filteredCommandes, this.selectedTimePeriod);
-
+        const groupedData = this.groupByPeriod(filteredCommandes);
         this.chartData = {
             labels: groupedData.labels,
             datasets: [
@@ -256,6 +287,47 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
             ]
         };
 
+        const histoData = this.histoDataByPeriod(filteredCommandes);
+        this.histoData = {
+            labels: histoData.labels,
+            datasets: [
+                {
+                    label: 'Commandes',
+                    data: histoData.dataCommande,
+                    fill: false,
+                    backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    tension: 0.4
+                },
+                {
+                    label: 'Hors Contraintes',
+                    data: histoData.dataHorsContraintes,
+                    fill: false,
+                    backgroundColor: 'rgba(93,182,33,0.5)',
+                    borderColor: 'rgb(35,118,18)',
+                    tension: 0.4
+                },
+                ...(this.userRole === 'ADMIN' ? [
+                    {
+                        label: 'Annulé Qualité',
+                        data: histoData.dataAnnuleQualite,
+                        fill: false,
+                        backgroundColor: 'rgba(159,140,19,0.5)',
+                        borderColor: 'rgb(179,166,16)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Hors_contraintes_NOK',
+                        data: histoData.dataNOK,
+                        fill: false,
+                        backgroundColor: 'rgba(115,25,25,0.5)',
+                        borderColor: 'rgb(83,7,7)',
+                        tension: 0.4
+                    }
+                ] : [])
+            ]
+        };
+
 
         const documentStyle = getComputedStyle(document.documentElement);
         const textColor = documentStyle.getPropertyValue('--text-color');
@@ -283,9 +355,6 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
                 y: {
                     ticks: {
                         color: textColorSecondary,
-                        // callback: function(value: number) {
-                        //     return value.toFixed(0);
-                        // }
                     },
                     grid: {
                         color: surfaceBorder,
@@ -296,16 +365,16 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         };
     }
 
-    groupByPeriod(commandes: any[], period: string) {
+    groupByPeriod(commandes: any[]) {
         const groupedData = {
-            labels: [],
-            dataCommande: [],
-            dataHorsContraintes: [],
-            dataAnnuleQualite: [],
-            dataNOK: []
+            labels: this.labelMonths.map(l => {
+                return `${l.label}-${l.year}`
+            }),
+            dataCommande: Array(this.labelMonths.length).fill(0),
+            dataHorsContraintes: Array(this.labelMonths.length).fill(0),
+            dataAnnuleQualite: Array(this.labelMonths.length).fill(0),
+            dataNOK: Array(this.labelMonths.length).fill(0)
         };
-
-        const dataMap = new Map<string, { commande: number, horsContraintes: number, annuleQualite: number, NOK: number }>();
 
         commandes.forEach(commande => {
             let dateField: Date;
@@ -323,55 +392,48 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
                 }
             }
 
-            const dateKey = this.getDateKey(dateField, period);
-
-            if (!dataMap.has(dateKey)) {
-                dataMap.set(dateKey, { commande: 0, horsContraintes: 0, annuleQualite: 0, NOK: 0 });
-            }
-
-            const entry = dataMap.get(dateKey);
-
-            if (commande.etat === 'Commande') {
-                entry.commande += 1;
-            } else if (commande.etat === 'Hors_contraintes') {
-                entry.horsContraintes += 1;
-            } else if (commande.etat === 'Annulé Qualité') {
-                entry.annuleQualite += 1;
-            } else if (commande.etat === 'Hors_contraintes_NOK') {
-                entry.NOK += 1;
-            }
+            groupedData.labels.map((label, index) => {
+                if(label === `${this.months.find(m => m.value === (dateField.getMonth() + 1).toString()).label}-${dateField.getFullYear()}`){
+                    if (commande.etat === 'Commande') {
+                        groupedData.dataCommande[index]++;
+                    } else if (commande.etat === 'Hors_contraintes') {
+                        groupedData.dataHorsContraintes[index]++;
+                    } else if (commande.etat === 'Annulé Qualité') {
+                        groupedData.dataAnnuleQualite[index]++;
+                    } else if (commande.etat === 'Hors_contraintes_NOK') {
+                        groupedData.dataNOK[index]++;
+                    }
+                }
+            });
         });
-
-        dataMap.forEach((values, dateKey) => {
-            groupedData.labels.push(dateKey);
-            groupedData.dataCommande.push(values.commande);
-            groupedData.dataHorsContraintes.push(values.horsContraintes);
-            groupedData.dataAnnuleQualite.push(values.annuleQualite);
-            groupedData.dataNOK.push(values.NOK);
-        });
-
         return groupedData;
     }
 
+    histoDataByPeriod(commandes: any[]) {
+        const groupedData = {
+            labels: this.allUsers.map(u => u.username),
+            dataCommande: Array(this.allUsers.length).fill(0),
+            dataHorsContraintes: Array(this.allUsers.length).fill(0),
+            dataAnnuleQualite: Array(this.allUsers.length).fill(0),
+            dataNOK: Array(this.allUsers.length).fill(0)
+        };
 
-    getDateKey(date: Date, period: string): string {
-        const d = new Date(date);
-        if (period === 'month') {
-            const month = d.getMonth() + 1;
-            const monthStr = month < 10 ? `0${month}` : `${month}`;
-            if (monthStr === this.selectedMonth) {
-                return `${d.getDate()}`;
-            } else {
-                return '';
-            }
-        } else if (period === 'year') {
-            const monthNames = [
-                'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-                'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
-            ];
-            return monthNames[d.getMonth()];
-        }
-        return '';
+        commandes.forEach(commande => {
+            groupedData.labels.map((label, index) => {
+                if(label === commande.agent){
+                    if (commande.etat === 'Commande') {
+                        groupedData.dataCommande[index]++;
+                    } else if (commande.etat === 'Hors_contraintes') {
+                        groupedData.dataHorsContraintes[index]++;
+                    } else if (commande.etat === 'Annulé Qualité') {
+                        groupedData.dataAnnuleQualite[index]++;
+                    } else if (commande.etat === 'Hors_contraintes_NOK') {
+                        groupedData.dataNOK[index]++;
+                    }
+                }
+            });
+        });
+        return groupedData;
     }
 
 
@@ -381,12 +443,28 @@ export class StatistiqueComponent implements OnInit, OnDestroy {
         }
     }
 
-    onTimePeriodChange() {
-        if (this.selectedTimePeriod !== 'month') {
-            this.selectedMonth = '01';
+//     label chart by period between startDate and endDate
+    LabelChartByPeriod() {
+        if (this.startDate && this.endDate) {
+        //     get months between startDate and endDate
+            const start = new Date(this.startDate);
+            const end = new Date(this.endDate);
+            this.getMonthsBetweenDates(start, end);
         }
-        this.updateChartData();
     }
 
-
+    getMonthsBetweenDates(start: Date, end: Date) {
+        this.labelMonths = [];
+        let currentDate = new Date(start.setDate(1));
+        while (currentDate <= end) {
+            const month = currentDate.getMonth() + 1;
+            const monthStr = month < 10 ? `0${month}` : `${month}`;
+            const label = {
+                label : this.months.find(m => m.value === monthStr).label,
+                year : currentDate.getFullYear()
+            };
+            this.labelMonths.push(label);
+            currentDate = new Date(currentDate.setMonth(currentDate.getMonth() + 1));
+        }
+    }
 }
