@@ -3,7 +3,7 @@
     "version": 1,
     "newProjectRoot": "projects",
     "projects": {
-        "sakai-ng": {
+        "Argel": {
             "projectType": "application",
             "schematics": {
                 "@schematics/angular:component": {
@@ -17,7 +17,7 @@
                 "build": {
                     "builder": "@angular-devkit/build-angular:browser",
                     "options": {
-                        "outputPath": "dist/sakai-ng",
+                        "outputPath": "dist/Argel",
                         "index": "src/index.html",
                         "main": "src/main.ts",
                         "polyfills": [
@@ -76,11 +76,11 @@
                     },
                     "configurations": {
                         "production": {
-                            "buildTarget": "sakai-ng:build:production",
+                            "buildTarget": "Argel:build:production",
                             "proxyConfig": "src/proxy-prod.conf.json"
                         },
                         "development": {
-                            "buildTarget": "sakai-ng:build:development"
+                            "buildTarget": "Argel:build:development"
                         }
                     },
                     "defaultConfiguration": "development"
@@ -88,7 +88,7 @@
                 "extract-i18n": {
                     "builder": "@angular-devkit/build-angular:extract-i18n",
                     "options": {
-                        "buildTarget": "sakai-ng:build"
+                        "buildTarget": "Argel:build"
                     }
                 },
                 "test": {

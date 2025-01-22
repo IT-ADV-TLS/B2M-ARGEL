@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
-import { User } from '../../../api/user';
+import { User } from '../../../models/user';
 
 @Component({
     selector: 'app-formlayoutdemo',

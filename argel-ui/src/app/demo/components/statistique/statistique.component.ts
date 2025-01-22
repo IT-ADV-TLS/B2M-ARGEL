@@ -1,12 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MenuItem } from 'primeng/api';
-import { Product } from '../../api/product';
+import { Product } from '../../models/product';
 import { Subscription, debounceTime } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 import { AuthService } from "../auth/auth.service";
 import { CommandeService } from "../historique/commande.service";
 import {UserService} from "../parametres/user.service"
-import {User} from "../../api/user";
+import {User} from "../../models/user";
 
 @Component({
     templateUrl: './statistique.component.html',

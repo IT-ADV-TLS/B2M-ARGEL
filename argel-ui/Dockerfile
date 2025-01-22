@@ -1,14 +1,15 @@
 # Angular 17 app dockerfile
-# Build the app
-FROM node:20.5.0-alpine
-
-WORKDIR /usr/src/app
-
-COPY . /usr/src/app
-
+# Build image
+FROM node:20.5.0-alpine as build
+WORKDIR /app
+COPY . .
 RUN npm install -g @angular/cli
-
 RUN npm install
+RUN npm run build
 
-CMD ["ng", "serve","--configuration", "production", "--host", "0.0.0.0"]
+# Run image
+FROM nginx:alpine
+COPY --from=build /app/dist/Argel /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
 

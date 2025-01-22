@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {Commande} from "../api/commande";
+import {Commande} from "../models/commande";
 import {environment} from "../../../environments/environment";
 import { Observable } from 'rxjs';
 
