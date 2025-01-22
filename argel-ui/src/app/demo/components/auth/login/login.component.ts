@@ -3,8 +3,7 @@ import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import {MessageService} from "primeng/api";
 import {UserService} from "../../parametres/user.service";
-import {User} from "../../../api/user";
-
+import {User} from "../../../models/user";
 
 @Component({
     selector: 'app-login',
@@ -73,7 +72,6 @@ export class LoginComponent implements OnInit {
 
                 this.userService.updatePassword(user.id, this.password, this.newPassword).subscribe(
                     response => {
-                        console.log("succés");
                         this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Mot de passe changé avec succès !' });
                         this.reset ();
                     },
@@ -84,7 +82,6 @@ export class LoginComponent implements OnInit {
                 );
             },
             error => {
-                console.error('Error fetching user:', error);
                 this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Utilisateur non trouvé !' });
                 this.reset ();
             }
