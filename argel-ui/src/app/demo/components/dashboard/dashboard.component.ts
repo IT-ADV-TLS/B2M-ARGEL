@@ -586,13 +586,69 @@ export class DashboardComponent implements OnInit {
                     this.commande.ligneCommandes.push(this.ligneCommande);
                     this.ligneCommande = {};
                 }
-                this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
-                    this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Commande mise à jour avec succès' });
-                    this.productDialog = false;
-                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
-                }, () => {
-                    this.messageService.add({ severity: 'error', summary: 'Erreur', detail: 'Erreur lors de la mise à jour de la commande' });
-                });
+                if(this.commande.etat === 'Annulé Qualité' && this.commande.contextId !== ''){
+                    const body = {
+                        idPoc: 'WEB02',
+                        idPou: 'WEB02',
+                        systemDate: new Date(),
+                        resultContextId: this.commande.contextId,
+                        basketStatus: '0',
+                        codeUser: localStorage.getItem('genUserId')
+                    }
+                    this.generixService.CancelMarketingAnimation(body).subscribe({
+                        next: (data: any) => {
+                            if(data){
+                                this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
+                                    this.messageService.add({
+                                        severity: 'success',
+                                        summary: 'Succès',
+                                        detail: 'Commande mise à jour avec succès'
+                                    });
+                                    this.productDialog = false;
+                                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
+                                }, () => {
+                                    this.messageService.add({
+                                        severity: 'error',
+                                        summary: 'Erreur',
+                                        detail: 'Erreur lors de la mise à jour de la commande'
+                                    });
+                                });
+                            }else{
+                                this.messageService.add({
+                                    severity: 'error',
+                                    summary: 'Erreur',
+                                    detail: 'Erreur lors de l\'annulation de la valorisation'
+                                });
+                            }
+                        },
+                        error: (err: HttpErrorResponse) => {
+                            this.spinner.hide('2');
+                            this.messageService.add({
+                                severity: 'warn',
+                                summary: 'Attention',
+                                detail: 'la connexion a été actualisée, veuillez réessayer'
+                            });
+                        }
+                    });
+                } else {
+                    this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
+                        this.messageService.add({
+                            severity: 'success',
+                            summary: 'Succès',
+                            detail: 'Commande mise à jour avec succès'
+                        });
+                        this.productDialog = false;
+                        this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
+                            queryParams: {valorisation: this.valorisationGenerix}
+                        });
+                    }, () => {
+                        this.messageService.add({
+                            severity: 'error',
+                            summary: 'Erreur',
+                            detail: 'Erreur lors de la mise à jour de la commande'
+                        });
+                    });
+                }
             } else {
                 this.commande.dateCde = this.dateOuverture
                 this.commande.ligneCommandes = [];
