@@ -518,13 +518,31 @@
                         {{product.categorie}}
                     </td>
                     <td>
+                        <span class="p-column-title">Remise</span>
+                        {{product.discount}}
+                    </td>
+                    <td>
                         <span class="p-column-title">Quantité</span>
                             <input class="mr-2" type="number" pInputText [(ngModel)]="product.quantite" (ngModelChange)="onChangeQuantite(product)" required/>
                             <button pButton pRipple icon="pi pi-trash" class="p-button-secondary p-button-outlined mr-2" (click)="removeProduct(product)"></button>
                     </td>
                 </tr>
             </ng-template>
+            <ng-template pTemplate="summary" *ngIf="this.commande.etat !== 'Annulé Qualité'">
+                <div style="display: flex; justify-content: flex-end; background: none;">
+                    <button *ngIf="selectedProducts.length > 0" pButton pRipple label="Valoriser" class="p-button-danger p-button-outlined mr-2" (click)="ValirosationEphemereGenerix()"></button>
+                </div>
+            </ng-template>
         </p-table>
+        <p-divider type="solid" *ngIf="coupons.length>0">
+            <b>Coupons à émettre</b>
+        </p-divider>
+
+        <div pRipple *ngFor="let coupon of coupons" class="p-ripple p-1" style="border: 1px solid #f75965; color: #f75965; border-radius: 5px">
+            <strong>{{coupon.IdMoLink}}: </strong>
+            <span>{{coupon.ListNameCoupon[0].NameIntl}} entre {{coupon.BeginDateCoupon | date: 'dd-MM-yyyy' : '+0100'}} et {{coupon.EndDateCoupon | date: 'dd-MM-yyyy' : '+0100'}}</span>
+        </div>
+
         <p-panel class="col-12" header="Liste des produits" [toggleable]="true" *ngIf="productList"
                  expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
             <div class="grid p-fluid mt-3" *ngIf="showCategories">

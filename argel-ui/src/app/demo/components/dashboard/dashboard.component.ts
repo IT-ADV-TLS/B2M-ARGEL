@@ -1,14 +1,14 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {MessageService, TreeNode} from 'primeng/api';
-import {Product} from '../../api/product';
+import {Product} from '../../models/product';
 import {ProductService} from '../../service/product.service';
 import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {Table} from "primeng/table";
 import {MultiSelect} from "primeng/multiselect";
-import {Commande} from "../../api/commande";
+import {Commande} from "../../models/commande";
 import {ActivatedRoute, Router} from "@angular/router";
 import {TourneeService} from "../../service/tournee.service";
-import {LigneCommande} from "../../api/ligneCommande";
+import {LigneCommande} from "../../models/ligneCommande";
 import {CommandeService} from "../../service/commande.service";
 import {single} from "rxjs";
 import {CustomerService} from "../../service/customer.service";
@@ -16,6 +16,9 @@ import {TreeTable} from "primeng/treetable";
 import {AuthService} from "../auth/auth.service";
 import {HttpErrorResponse} from "@angular/common/http";
 import {NgxSpinnerService} from "ngx-spinner";
+import {GenerixService} from "../../service/generix.service";
+import {SalesBoosterMarketingAnimation} from "../../models/sales-booster-marketing-animation";
+import {ContextLine, MarketingAnimation} from "../../models/marketing-animation";
 
 
 @Component({
@@ -46,6 +49,10 @@ export class DashboardComponent implements OnInit {
     showHistorique : boolean = false;
     HistoriqueDialog: boolean = false;
     DetailDialog: boolean = false;
+    showGetOperations: boolean = false;
+    SalesBoosterDialog: boolean = false;
+    marketingOperations: any[] = [];
+    marketingMsgs: any[] = [];
     tourneeTree: TreeNode[] = [];
     ListContextLines: ContextLine[] = [];
     coupons: any[] = [];
@@ -73,14 +80,20 @@ export class DashboardComponent implements OnInit {
 
     constructor(private productService: ProductService, public layoutService: LayoutService, private messageService: MessageService,
                 private router: Router, private tourneeService: TourneeService, private clientService: CustomerService,
-                private commandeService: CommandeService, private userService: AuthService , private route: ActivatedRoute,
-                private spinner: NgxSpinnerService
-    ) {}
+                private commandeService: CommandeService, private userService: AuthService, private route: ActivatedRoute,
+                private spinner: NgxSpinnerService, private generixService: GenerixService
+    ) {
+    }
 
     ngOnInit(): void {
         // Get the easycode from the URL
         const easycode = this.route.snapshot.paramMap.get('easycode');
         this.commande = {};
+        const genAccessToken = localStorage.getItem('genAccessToken');
+        const genRefreshToken = localStorage.getItem('genRefreshToken');
+        if (!localStorage.getItem('genAccessToken') || !localStorage.getItem('genRefreshToken')) {
+            this.generixService.generixLogin();
+        }
         if (easycode) {
             this.commandeService.getCommandeByEasycode(+easycode).subscribe({
                 next: (data: Commande) => {
@@ -293,6 +306,7 @@ export class DashboardComponent implements OnInit {
                         this.tourneeTree.unshift(this.selectedTournee);
                     }
                     this.searchByPostalCode(this.selectedTournee);
+                    this.showGetOperations = true;
                     this.afficheTournes = true;
                     this.messageService.add({
                         severity: 'success',
@@ -356,6 +370,7 @@ export class DashboardComponent implements OnInit {
                         this.tourneeTree.unshift(this.selectedTournee);
                     }
                     this.searchByPostalCode(this.selectedTournee);
+                    this.showGetOperations = true;
                     this.afficheTournes = true;
                     this.messageService.add({
                         severity: 'success',
@@ -365,6 +380,7 @@ export class DashboardComponent implements OnInit {
                 } else {
                     this.afficheTournes = true;
                     this.showHistorique = true;
+                    this.showGetOperations = true;
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
@@ -382,8 +398,7 @@ export class DashboardComponent implements OnInit {
     getValidTourneesForProspect() {
         this.spinner.show('1');
         this.tourneeService.getValidTourneesForProspect(this.commande.pcode, this.commande.codeIris).subscribe((data: any) => {
-            console.log(data);
-            if(data.DetailErreur !== "") {
+            if (data.DetailErreur !== "") {
                 this.messageService.add({severity: 'error', summary: 'Erreur', detail: data.DetailErreur});
             } else if(data.Tournees.tabStInfosTournées.length === 0) {
                 if(this.isEditing){
@@ -403,6 +418,7 @@ export class DashboardComponent implements OnInit {
                     }
                     this.searchByPostalCode(this.selectedTournee);
                     this.afficheTournes = true;
+                    this.showGetOperations = true;
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
@@ -467,6 +483,7 @@ export class DashboardComponent implements OnInit {
                     }
                     this.searchByPostalCode(this.selectedTournee);
                     this.afficheTournes = true;
+                    this.showGetOperations = true;
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
@@ -475,6 +492,7 @@ export class DashboardComponent implements OnInit {
                 } else {
                     this.afficheTournes = true;
                     this.showHistorique = true;
+                    this.showGetOperations = true;
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
@@ -727,6 +745,46 @@ export class DashboardComponent implements OnInit {
         } else {
             window.location.reload();
         }
+    }
+
+
+    GetSalesBoosterMarketingAnimation() {
+        this.spinner.show('2');
+        const body: SalesBoosterMarketingAnimation = {
+            idPoc: 'WEB02',
+            idPou: '',
+            idLng: 'FR',
+            refDate: new Date(),
+            RefTime: '00:00',
+            DaysCount: 1,
+            listAnimType: ['MO', 'MSG'],
+            codeCategory: '',
+            custIdType: 3,
+            custIdValue: '024' + this.commande.codeCliargel,
+            returnType: 4
+        }
+        this.generixService.GetSalesBoosterMarketingAnimationByClient(body).subscribe({
+            next: (data: any) => {
+                if (data.GetSalesBoosterMarketingAnimation502Result.InfosAnimCustomer.ListInfosAnim.length === 0) {
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune animation trouvée'});
+                    this.spinner.hide('2');
+                    return;
+                } else {
+                    this.marketingOperations = data.GetSalesBoosterMarketingAnimation502Result.InfosAnimCustomer.ListInfosAnim.filter((value: any) => value.AnimType === 'MO');
+                    this.marketingMsgs = data.GetSalesBoosterMarketingAnimation502Result.InfosAnimCustomer.ListInfosAnim.filter((value: any) => value.AnimType === 'MSG');
+                    this.SalesBoosterDialog = true;
+                    this.spinner.hide('2');
+                }
+            },
+            error: (err: HttpErrorResponse) => {
+                this.spinner.hide('2');
+                this.messageService.add({
+                    severity: 'warn',
+                    summary: 'Attention',
+                    detail: 'la connexion a été actualisée, veuillez réessayer'
+                });
+            }
+        });
     }
 
     ValirosationEphemereGenerix() {

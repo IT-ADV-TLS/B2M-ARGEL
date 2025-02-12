@@ -32,6 +32,8 @@ import {ToastModule} from "primeng/toast";
 import {TreeTableModule} from "primeng/treetable";
 import {MessageModule} from "primeng/message";
 import {NgxSpinnerComponent} from "ngx-spinner";
+import {FieldsetModule} from "primeng/fieldset";
+import {ChipModule} from "primeng/chip";
 
 @NgModule({
     imports: [
