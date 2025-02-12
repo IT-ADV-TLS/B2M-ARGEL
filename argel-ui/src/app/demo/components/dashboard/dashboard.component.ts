@@ -47,6 +47,9 @@ export class DashboardComponent implements OnInit {
     HistoriqueDialog: boolean = false;
     DetailDialog: boolean = false;
     tourneeTree: TreeNode[] = [];
+    ListContextLines: ContextLine[] = [];
+    coupons: any[] = [];
+    valorisationGenerix: any;
 
     reglements = [
         {name: 'Chèque'},
@@ -129,7 +132,6 @@ export class DashboardComponent implements OnInit {
         this.spinner.show('1');
         this.commandes = [];
         this.clientService.getCustomerByCodeClient(this.commande.codeCliargel).subscribe((data: any) => {
-            console.log(data)
                 if (data === null) {
                     this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Client non trouvé'});
                 } else if(data.DetailErreur !== "") {
@@ -223,21 +225,21 @@ export class DashboardComponent implements OnInit {
                         this.categorieList.push(product.categorie);
                     }
                 }
-                if(this.isEditing) {
-                    let notFound:String[] = [];
+                if (this.isEditing) {
+                    let notFound: String[] = [];
                     this.commande.mtCde = 0;
                     this.selectedProducts = [];
                     this.commande.ligneCommandes.map((ligneCommande: LigneCommande) => {
-                        if(this.products.find((product: Product) => product.ref === ligneCommande.ref)) {
+                        if (this.products.find((product: Product) => product.ref === ligneCommande.ref)) {
                             this.products.find((product: Product) => product.ref === ligneCommande.ref).quantite = ligneCommande.quantite;
+                            this.products.find((product: Product) => product.ref === ligneCommande.ref).discount = ligneCommande.discount;
                             this.selectedProducts.push(this.products.find((product: Product) => product.ref === ligneCommande.ref));
-                            this.commande.mtCde += ligneCommande.prixU * ligneCommande.quantite;
+                            this.commande.mtCde += ligneCommande.prixU * ligneCommande.quantite - ligneCommande.discount;
                         } else {
                             notFound.push(ligneCommande.ref);
                         }
                     });
-                    console.log(this.selectedProducts.length);
-                    if(notFound.length > 0) {
+                    if (notFound.length > 0) {
                         alert('Les articles: ' + notFound.join(', ') + ' ne sont plus disponibles à cette nouvelle date de livraison');
                         this.messageService.add({
                             severity: 'error',
@@ -496,20 +498,21 @@ export class DashboardComponent implements OnInit {
         this.selectedProducts = this.selectedProducts.filter((value: Product) => value !== product);
         this.commande.mtCde = 0;
         this.selectedProducts.map((value: Product) => {
-            this.commande.mtCde += value.prix * value.quantite;
+            this.commande.mtCde += value.prix * value.quantite - value.discount;
         });
     }
 
     confirmProduct(product: Product) {
         if (product.quantite > 0) {
-            if(this.selectedProducts.find((value: Product) => value === product)){
+            if (this.selectedProducts.find((value: Product) => value === product)) {
                 this.selectedProducts.find((value: Product) => value === product).quantite = product.quantite;
             } else {
+                product.discount = 0;
                 this.selectedProducts.push(product);
             }
             this.commande.mtCde = 0;
             this.selectedProducts.map((value: Product) => {
-                this.commande.mtCde += value.prix * value.quantite;
+                this.commande.mtCde += value.prix * value.quantite - value.discount;
             });
             product.isEditing = false;
         } else {
@@ -525,12 +528,12 @@ export class DashboardComponent implements OnInit {
         if (product.quantite > 0) {
             this.commande.mtCde = 0;
             this.selectedProducts.map((value: Product) => {
-                this.commande.mtCde += value.prix * value.quantite;
+                this.commande.mtCde += value.prix * value.quantite - value.discount;
             });
         } else if (product.quantite === 0) {
             this.commande.mtCde = 0;
             this.selectedProducts.map((value: Product) => {
-                this.commande.mtCde += value.prix * value.quantite;
+                this.commande.mtCde += value.prix * value.quantite - value.discount;
             });
             this.messageService.add({
                 severity: 'error',
@@ -573,6 +576,7 @@ export class DashboardComponent implements OnInit {
                     this.ligneCommande.ref = product.ref;
                     this.ligneCommande.quantite = product.quantite;
                     this.ligneCommande.prixU = product.prix;
+                    this.ligneCommande.discount = product.discount;
                     this.ligneCommande.libelle = product.libelle;
                     this.ligneCommande.livreur = '0000'
                     this.ligneCommande.dateCde = this.commande.dateCde;
@@ -596,6 +600,7 @@ export class DashboardComponent implements OnInit {
                     this.ligneCommande.ref = product.ref;
                     this.ligneCommande.quantite = product.quantite;
                     this.ligneCommande.prixU = product.prix;
+                    this.ligneCommande.discount = product.discount;
                     this.ligneCommande.libelle = product.libelle;
                     this.ligneCommande.livreur = '0000'
                     this.ligneCommande.dateCde = this.commande.dateCde;
@@ -612,7 +617,9 @@ export class DashboardComponent implements OnInit {
                         detail: 'Commande enregistrée avec succès'
                     });
                     this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
-                        queryParams: { role: this.userRole}
+                        queryParams: {
+                            role: this.userRole,
+                            valorisation: this.valorisationGenerix}
                     });
                 });
             }
@@ -666,4 +673,94 @@ export class DashboardComponent implements OnInit {
         }
     }
 
+    ValirosationEphemereGenerix() {
+        this.ListContextLines = [];
+        for(let product of this.selectedProducts) {
+            let contextLine: ContextLine = {
+                ContextLinesTypeArt: {
+                    CodeVat: "03", // Code of the applied VAT
+                    IdArt: product.ref, // Identifier of the article
+                    Quantity: product.quantite, // Quantity of the article
+                    RateVat: 5.5, // Rate of the applied VAT
+                    UnitNumber: "1", // Unit number of the article
+                    UnitPrice: product.prix // Unit price of the article
+                },
+                LineType: "1"
+            }
+            this.ListContextLines.push(contextLine);
+        }
+        this.spinner.show('2');
+        const body: MarketingAnimation = {
+            idPoc: 'WEB02',
+            idPou: '',
+            idLanguage: 'FR',
+            transactionDate: new Date(), // Format: yyyy-MM-dd
+            transactionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
+            custIdType: 3,
+            custIdValue: '024' + this.commande.codeCliargel,
+            context: {
+                ListContextLines: this.ListContextLines,
+                ListDynInfo: [
+                    {
+                        CodeDynInfo: "DATELIV",
+                        ValDynInfo: this.selectedTournee.data.dateLivraison
+                    }
+                ]
+            },
+            systemDate: new Date(),
+            confirmContext: null,
+            makeBasket: null,
+            basketStatus: null,
+            isMomentary: true,
+            resultContextId: null,
+        }
+        if(this.commande.contextId && this.commande.contextId !== ''){
+            body.resultContextId = this.commande.contextId;
+        }
+        this.generixService.ManageMarketingAnimation(body).subscribe({
+            next: (data: any) => {
+                if(data.ManageMarketingAnimation602Result.ListAdvantage.length > 0) {
+                    this.coupons = [];
+                    this.valorisationGenerix = data.ManageMarketingAnimation602Result;
+                    const immediateAdvantage = data.ManageMarketingAnimation602Result.ListAdvantage.find((value: any) => value.MoDetail.ApplyType === 1);
+                    const emmitedAdvantage = data.ManageMarketingAnimation602Result.ListAdvantage.find((value: any) => value.MoDetail.ApplyType === 2);
+                    if(immediateAdvantage) {
+                        if(immediateAdvantage.ListDiscountDispersion.length > 0) {
+                            for(let discount of immediateAdvantage.ListDiscountDispersion) {
+                                this.commande.mtCde = 0
+                                for(let product of this.selectedProducts) {
+                                    if(product.ref === discount.IdArt) {
+                                        product.discount = discount.DiscountValue;
+                                    }
+                                    this.commande.mtCde += (product.prix * product.quantite) - product.discount;
+                                }
+                            }
+                        }
+                    }
+                    if(emmitedAdvantage) {
+                        if(emmitedAdvantage.MoDetail.ListCouponLink.length > 0) {
+                            for(let coupon of emmitedAdvantage.MoDetail.ListCouponLink) {
+                                this.coupons.push(coupon);
+                            }
+                        }
+                    }
+                    this.messageService.add({severity: 'success', summary: 'Succès', detail: 'Les animations commerciales ont été appliquées avec succès'});
+                    this.spinner.hide('2');
+                } else {
+                    this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune animation appliquée'});
+                    this.spinner.hide('2');
+                    return;
+
+                }
+            },
+            error: (err: HttpErrorResponse) => {
+                this.spinner.hide('2');
+                this.messageService.add({
+                    severity: 'warn',
+                    summary: 'Attention',
+                    detail: 'la connexion a été actualisée, veuillez réessayer'
+                });
+            }
+        });
+    }
 }

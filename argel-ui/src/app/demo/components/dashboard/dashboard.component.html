@@ -209,13 +209,71 @@
                             label="Rechercher prospect" class="p-button-danger p-button-outlined mr-2" ></button>
             </span>
                     </div>
-                            <div class="field align-self-center col-12 md:col-4" *ngIf="showHistorique">
-                                <button pButton pRipple
+                            <div class="field align-self-center col-12 md:col-4">
+                                <button pButton pRipple *ngIf="showHistorique"
                                         type="button"
                                         label="Historique Client"
                                         class="p-button-danger p-button-outlined mr-2"
                                         (click)="openHistorique()">
                                 </button>
+                                <button pButton pRipple *ngIf="showGetOperations"
+                                        type="button"
+                                        label="Opérations commerciales"
+                                        class="p-button-danger p-button-outlined mr-2"
+                                        [ngClass]="showHistorique ? 'mt-5' : ''"
+                                (click)="GetSalesBoosterMarketingAnimation()">
+                                </button>
+                                <ngx-spinner name="2" type="timer"></ngx-spinner>
+                                <p-dialog [(visible)]="SalesBoosterDialog"
+                                          [style]="{width: 'auto', height: 'auto'}"
+                                          header="Animation commerciale"
+                                          [modal]="true"
+                                          class="p-fluid">
+                                    <p-fieldset legend="Opérations Commerciales" *ngIf="marketingOperations.length>0">
+                                        <p *ngFor="let mo of marketingOperations">
+                                            {{mo.LabelLng.PocLng}}
+                                        </p>
+                                    </p-fieldset>
+                                    <p-fieldset legend="Messages" *ngIf="marketingMsgs.length>0">
+                                        <p *ngFor="let mo of marketingMsgs">
+                                            {{mo.LabelLng.PocLng}}
+                                        </p>
+                                    </p-fieldset>
+<!--                                    <p-table [value]="commandes">-->
+<!--                                        <ng-template pTemplate="header">-->
+<!--                                            -->
+<!--                                        </ng-template>-->
+
+<!--                                        <ng-template pTemplate="body" let-commandeH>-->
+<!--                                            <tr  (click)="onRowClick(commandeH)">-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.sNoCom}}">{{commandeH.sNoCom}}</span>-->
+<!--                                                </td>-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.dDateCom}}">{{commandeH.dDateCom | date: 'dd-MM-yyyy'}}</span>-->
+<!--                                                </td>-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.dDateLiv}}">{{commandeH.dDateLiv | date: 'dd-MM-yyyy'}}</span>-->
+<!--                                                </td>-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.sCanal}}">{{commandeH.sCanal}}</span>-->
+<!--                                                </td>-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.sStatutCom}}">{{commandeH.sStatutCom}}</span>-->
+<!--                                                </td>-->
+<!--                                                <td style="min-width: 50px;">-->
+<!--                                                    <span class="customer-badge status-{{commandeH.xTotTTC}}">{{commandeH.xTotTTC | currency:'EUR'}}</span>-->
+<!--                                                </td>-->
+<!--                                            </tr>-->
+<!--                                        </ng-template>-->
+
+<!--                                        <ng-template pTemplate="emptymessage">-->
+<!--                                            <tr>-->
+<!--                                                <td colspan="9">Pas de commande enregistrée</td>-->
+<!--                                            </tr>-->
+<!--                                        </ng-template>-->
+<!--                                    </p-table>-->
+                                </p-dialog>
                                 <p-dialog [maximizable] = "true"
                                     [(visible)]="HistoriqueDialog"
                                     [style]="{width: 'auto', height: 'auto'}"
@@ -437,7 +495,8 @@
                     <th>Référence</th>
                     <th>Produit</th>
                     <th>Prix</th>
-                    <th>Catgorie</th>
+                    <th>Catégorie</th>
+                    <th>Remise</th>
                     <th>Quantité</th>
                 </tr>
             </ng-template>
@@ -534,7 +593,7 @@
             </ng-template>
             <ng-template pTemplate="right">
                     <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" (click)="refreshPage()"></button>
-                    <button *ngIf="selectedProducts.length>0"  pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
+                    <button *ngIf="selectedProducts.length>0" [disabled]="valorisationGenerix === undefined && this.commande.etat === 'Commande'" pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
             </ng-template>
         </p-toolbar>
     </div>

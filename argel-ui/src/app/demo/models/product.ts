@@ -6,9 +6,10 @@ export interface Product {
     ref?: string;
     libelle?: string;
     prix?: number;
+    discount?: number;
     categorie?: string;
     annee?: number;
-    codePeriode?: number;
+    codePeriode?: string;
     catalogue?: number;
     debut?: Date;
     fin?: Date;

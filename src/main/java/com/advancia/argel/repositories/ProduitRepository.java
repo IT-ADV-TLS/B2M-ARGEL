@@ -10,5 +10,5 @@ public interface ProduitRepository extends JpaRepository<Produit, String> {
 
     List<Produit> findAllByDebutLessThanEqualAndFinGreaterThanEqual(LocalDateTime debut, LocalDateTime fin);
 
-    List<Produit> findAllByCodePeriodeAndAnnee(Integer codePeriode, Integer annee);
+    List<Produit> findAllByCodePeriodeAndAnnee(String codePeriode, Integer annee);
 }

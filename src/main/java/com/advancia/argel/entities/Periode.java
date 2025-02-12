@@ -14,8 +14,8 @@ import java.time.LocalDateTime;
 public class Periode {
 
     @Id
-    @Column(name = "Code_periode")
-    private Integer codePeriode;
+    @Column(name = "Code_periode", length = 5)
+    private String codePeriode;
 
     @Column(name = "Annee")
     private Integer annee;

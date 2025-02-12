@@ -66,7 +66,9 @@ import {NgxSpinnerComponent} from "ngx-spinner";
         ToastModule,
         TreeTableModule,
         MessageModule,
-        NgxSpinnerComponent
+        NgxSpinnerComponent,
+        FieldsetModule,
+        ChipModule
     ],
     declarations: [DashboardComponent]
 })

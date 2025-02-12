@@ -11,6 +11,7 @@ public class LigneCommandeDto {
 //    private CommandeDto easycode;
     private String ref;
     private double prixU;
+    private double discount;
     private Integer quantite;
     private LocalDateTime dateCde;
     private LocalDateTime dateLivraison;

@@ -33,8 +33,8 @@ public class Produit {
     @Column(name = "catalogue")
     private Integer catalogue;
 
-    @Column(name = "Code_Periode", nullable = false)
-    private Integer codePeriode;
+    @Column(name = "Code_Periode", nullable = false, length = 5)
+    private String codePeriode;
 
     @Column(name = "Annee", nullable = false)
     private Integer annee;

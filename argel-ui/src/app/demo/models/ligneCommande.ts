@@ -5,6 +5,7 @@ export interface LigneCommande {
     ref?: string;
     quantite?: number;
     prixU?: number;
+    discount?: number;
     dateCde?: Date;
     dateLivraison?: Date;
     secteur?: string;

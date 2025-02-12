@@ -48,4 +48,7 @@ public class LigneCommande {
 
     @Column(name = "Livreur", length = 10)
     private String livreur;
+
+    @Column(name = "Remise")
+    private double discount;
 }
