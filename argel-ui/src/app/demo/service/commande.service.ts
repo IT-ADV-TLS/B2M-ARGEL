@@ -11,11 +11,9 @@ import { Observable } from 'rxjs';
 export class CommandeService {
 
     baseUrl = environment.baseUrl;
-    wsUrl = environment.wsUrl;
-
     httpOptions = {
         headers: {
-            'even-apikey': 'JkLmNo-4PrsTu-VwXyZa-BcD5Ef'
+            'even-apikey': localStorage.getItem('WSAPIKEY')
         }
     }
 
@@ -26,7 +24,6 @@ export class CommandeService {
     }
 
     saveCommande(commande: Commande) {
-      console.log(commande);
         return this.http.post<any>(this.baseUrl + '/api/commandes/save', commande)
     }
 
@@ -39,10 +36,10 @@ export class CommandeService {
     }
 
     getHistoriqueCommande(codeclient : string){
-      return this.http.get<any>(this.wsUrl + '/Argel/Listecommandes/' + codeclient + '/ALL/12', this.httpOptions);
+      return this.http.get<any>(localStorage.getItem('WSLCOMCLI') + '/' + codeclient + '/ALL/12', this.httpOptions);
     }
 
     getDetailCommande(codecommande : string){
-        return this.http.get<any>(this.wsUrl + '/Argel/Detailcommande/' + codecommande , this.httpOptions);
+        return this.http.get<any>(localStorage.getItem('WSDCOM') + '/' + codecommande , this.httpOptions);
     }
 }

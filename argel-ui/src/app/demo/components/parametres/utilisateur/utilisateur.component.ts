@@ -65,7 +65,6 @@ export class UtilisateurComponent implements OnInit {
         if (this.isEditMode) {
             this.userService.updateUser(this.user).subscribe(
                 response => {
-                    console.log('User updated successfully', response);
                     this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur modifié avec succès' });
                     this.router.navigate(['/parametre/utilisateurs']);
                 },
@@ -77,7 +76,6 @@ export class UtilisateurComponent implements OnInit {
         } else {
             this.userService.createUser(this.user).subscribe(
                 response => {
-                    console.log('User created successfully', response);
                     this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Utilisateur créé avec succès' });
                     this.router.navigate(['/parametre/utilisateurs']);
                 },
