@@ -24,6 +24,7 @@ import {LigneCommande} from "../../../models/ligneCommande";
 import {ProductService} from "../../../service/product.service";
 import {CommandeService} from "../../../service/commande.service";
 import {HttpErrorResponse} from "@angular/common/http";
+import {GenerixService} from "../../../service/generix.service";
 
 
 @Component({
@@ -61,30 +62,33 @@ export class CommandeDetailComponent implements OnInit {
     selectedProducts: Product[] = [];
     products!: Product[];
     modifAgent: boolean = false;
+    valorisationGen: any;
 
     constructor(
         private router: Router,
         private route: ActivatedRoute,
         private commandeService: CommandeService,
         private authService: AuthService,
-        private productService: ProductService
+        private productService: ProductService,
+        private generixService: GenerixService
     ) {
 
         if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['role']!==undefined) {
             this.modifAgent = this.router.getCurrentNavigation()?.extras.queryParams['role'] === 'AGENT' ? true : false;
         }
+
+        if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['valorisation']!==undefined) {
+            this.valorisationGen = this.router.getCurrentNavigation()?.extras.queryParams['valorisation']
+        }
     }
 
     ngOnInit(): void {
         this.userRole = this.authService.getUserRole();
-        console.log('ModifAgent:', this.modifAgent);
         const easycode = this.route.snapshot.paramMap.get('easycode');
-        console.log('Easycode:', easycode);
 
         if (easycode) {
             this.commandeService.getCommandeByEasycode(+easycode).subscribe({
                 next: (data: Commande) => {
-                    console.log('Data received:', data);
                     this.commande = data;
                     this.loadProducts();
                 },
@@ -129,10 +133,107 @@ export class CommandeDetailComponent implements OnInit {
     }
 
     nouvelleCommande() {
-        this.router.navigate(['/dashboard']);
+        if(this.valorisationGen){
+            if(this.commande.contextId && this.commande.contextId !== ''){
+                const body = {
+                    idPoc: 'WEB02',
+                    idPou: 'WEB02',
+                    systemDate: new Date(),
+                    resultContextId: this.commande.contextId,
+                    basketStatus: '0',
+                    codeUser: localStorage.getItem('genUserId')
+                }
+                this.generixService.CancelMarketingAnimation(body).subscribe({
+                    next: (data: any) => {
+                        this.valorisationGen.idPoc = 'WEB02';
+                        this.valorisationGen.idPou = 'WEB02';
+                        this.valorisationGen.makeBasket = true;
+                        this.valorisationGen.basketStatus = '2';
+                        this.valorisationGen.confirmContext = true;
+                        this.valorisationGen.systemDate = new Date();
+                        this.valorisationGen.transactionDate = new Date();
+                        this.valorisationGen.transactionTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+                        this.generixService.ManageMarketingAnimation(this.valorisationGen).subscribe({
+                            next: (data: any) => {
+                                if(data.ManageMarketingAnimation602Result.ResultContextId){
+                                    this.commande.contextId = data.ManageMarketingAnimation602Result.ResultContextId;
+                                    this.commandeService.saveCommande(this.commande).subscribe({
+                                        next: (data: Commande) => {
+                                            this.router.navigate(['/dashboard']);
+                                        },
+                                        error: (err: HttpErrorResponse) => {
+                                            console.error('Error creating commande:', err);
+                                            if (err.status === 404) {
+                                                console.error('Commande not found');
+                                            } else {
+                                                console.error('Unexpected error:', err);
+                                            }
+                                        }
+                                    });
+                                }
+                            },
+                            error: (err: HttpErrorResponse) => {
+                                console.error('Error managing animation:', err);
+                                if (err.status === 404) {
+                                    console.error('Animation not found');
+                                } else {
+                                    console.error('Unexpected error:', err);
+                                }
+                            }
+                        });
+                    },
+                    error: (err: HttpErrorResponse) => {
+                        console.error('Error cancelling animation:', err);
+                        if (err.status === 404) {
+                            console.error('Animation not found');
+                        } else {
+                            console.error('Unexpected error:', err);
+
+                }
+            }
+        });
+            } else {
+                this.valorisationGen.idPoc = 'WEB02';
+                this.valorisationGen.idPou = 'WEB02';
+                this.valorisationGen.makeBasket = true;
+                this.valorisationGen.basketStatus = '2';
+                this.valorisationGen.confirmContext = true;
+                this.valorisationGen.systemDate = new Date();
+                this.valorisationGen.transactionDate = new Date();
+                this.valorisationGen.transactionTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+                this.generixService.ManageMarketingAnimation(this.valorisationGen).subscribe({
+                    next: (data: any) => {
+                        if(data.ManageMarketingAnimation602Result.ResultContextId){
+                            this.commande.contextId = data.ManageMarketingAnimation602Result.ResultContextId;
+                            this.commandeService.saveCommande(this.commande).subscribe({
+                                next: (data: Commande) => {
+                                    this.router.navigate(['/dashboard']);
+                                },
+                                error: (err: HttpErrorResponse) => {
+                                    console.error('Error creating commande:', err);
+                                    if (err.status === 404) {
+                                        console.error('Commande not found');
+                                    } else {
+                                        console.error('Unexpected error:', err);
+                                    }
+                                }
+                            });
+                        }
+                    },
+                    error: (err: HttpErrorResponse) => {
+                        console.error('Error managing animation:', err);
+                        if (err.status === 404) {
+                            console.error('Animation not found');
+                        } else {
+                            console.error('Unexpected error:', err);
+                        }
+                    }
+                });
+            }
+        } else {
+            this.router.navigate(['/dashboard']);
+        }
     }
-
-
 }
 
 

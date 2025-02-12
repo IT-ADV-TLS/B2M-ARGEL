@@ -179,6 +179,7 @@
                     <th>Référence</th>
                     <th>Produit</th>
                     <th>Prix</th>
+                    <th>Remise</th>
                     <th>Quantité</th>
                 </tr>
             </ng-template>
@@ -187,6 +188,7 @@
                     <td>{{ligne.ref}}</td>
                     <td>{{ligne.libelle}}</td>
                     <td>{{ligne.prixU | currency:'EUR'}}</td>
+                    <td>{{ligne.discount}}</td>
                     <td>{{ligne.quantite}}</td>
                 </tr>
             </ng-template>

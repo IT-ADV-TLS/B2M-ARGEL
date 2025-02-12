@@ -39,5 +39,6 @@ public class CommandeDto {
     private List<LigneCommandeDto> ligneCommandes;
     private String Email;
     private String codeIris;
+    private String contextId;
 
 }

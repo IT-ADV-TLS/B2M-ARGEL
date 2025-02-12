@@ -33,4 +33,5 @@ export interface Commande {
     agent?: string;
     fichier?: string;
     ligneCommandes?: LigneCommande[];
+    contextId?: string;
 }

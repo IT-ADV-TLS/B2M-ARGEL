@@ -104,4 +104,6 @@ public class Commande {
     @Column(name = "code_iris")
     private String codeIris;
 
+    @Column(name = "context_id")
+    private String contextId;
 }
