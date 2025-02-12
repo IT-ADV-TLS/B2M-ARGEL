@@ -4,8 +4,7 @@
 
 export const environment = {
   production: false,
-    baseUrl: '/v1',
-    wsUrl: '/v2'
+    baseUrl: '/v1'
 };
 
 /*

@@ -24,24 +24,24 @@ spring:
 jwt:
   secret: Le1eC1uvpqkGbSXHtzEDEJtghMLaUlKjZi9cmj4QkQgpJyAYR8asWQOiqMnLogOET7aFhZyj0CbcYpSt6tCr/g==
   expiration-ms: 3600000
-  refresh-expiration-ms: 86400000
+  refresh-expiration-ms: 43200000
 
 #Monitoring Configuration
-management:
-  endpoints:
-    web:
-      exposure:
-        include: ["prometheus", "health", "info", "metrics", "refresh", "flyway", "liquibase", "httptrace", "loggers", "heapdump", "threaddump", "env", "auditevents", "beans", "caches", "conditions", "configprops", "features", "httptrace", "integrationgraph", "jolokia", "mappings", "scheduledtasks", "sessions", "shutdown", "startup"]
-  endpoint:
-    prometheus:
-      enabled: true
-    health:
-      show-details: always
-    metrics:
-      enabled: true
-  prometheus:
-    metrics:
-      export:
-        enabled: true
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: ["prometheus", "health", "info", "metrics", "refresh", "flyway", "liquibase", "httptrace", "loggers", "heapdump", "threaddump", "env", "auditevents", "beans", "caches", "conditions", "configprops", "features", "httptrace", "integrationgraph", "jolokia", "mappings", "scheduledtasks", "sessions", "shutdown", "startup"]
+#  endpoint:
+#    prometheus:
+#      enabled: true
+#    health:
+#      show-details: always
+#    metrics:
+#      enabled: true
+#  prometheus:
+#    metrics:
+#      export:
+#        enabled: true
 
 

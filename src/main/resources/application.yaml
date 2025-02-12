@@ -22,5 +22,5 @@ spring:
 jwt:
   secret: Le1eC1uvpqkGbSXHtzEDEJtghMLaUlKjZi9cmj4QkQgpJyAYR8asWQOiqMnLogOET7aFhZyj0CbcYpSt6tCr/g==
   expiration-ms: 3600000
-  refresh-expiration-ms: 86400000
+  refresh-expiration-ms: 43200000
 

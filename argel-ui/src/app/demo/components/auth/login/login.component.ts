@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import {MessageService} from "primeng/api";
 import {UserService} from "../../parametres/user.service";
 import {User} from "../../../models/user";
+import {ParametreService} from "../../../service/parametre.service";
 
 @Component({
     selector: 'app-login',
@@ -33,6 +34,7 @@ export class LoginComponent implements OnInit {
     constructor(private authService: AuthService,
                 private userService: UserService,
                 private router: Router,
+                private paramService: ParametreService,
                 private messageService: MessageService,) {}
 
     ngOnInit(): void {
@@ -42,15 +44,13 @@ export class LoginComponent implements OnInit {
     onLogin() {
         this.authService.login(this.username, this.password).subscribe({
             next: (response) => {
-                console.log('Login successful');
                 this.authService.saveToken(response.token);
+                this.paramService.loadConfig();
                 this.router.navigate(['/statistique']);
                 this.errorMessage = null;
 
             },
             error: (error) => {
-                console.error('Login failed', error);
-
                 if (error.status === 401) {
                     this.errorMessage = 'Nom d utilisateur ou mot de passe incorrect.';
                 } else if (error.status === 0) {

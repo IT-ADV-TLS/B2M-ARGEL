@@ -4,6 +4,7 @@ import {Observable, BehaviorSubject, throwError} from 'rxjs';
 import {catchError, tap} from 'rxjs/operators';
 import {environment} from "../../../../environments/environment";
 import {Router} from "@angular/router";
+import {GenerixService} from "../../service/generix.service";
 
 @Injectable({
     providedIn: 'root'
@@ -14,7 +15,7 @@ export class AuthService {
     private roleKey = 'userRole';
     private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
 
-    constructor(private http: HttpClient, private router: Router) { }
+    constructor(private http: HttpClient, private router: Router, private generixService: GenerixService) { }
 
     login(username: string, password: string): Observable<any> {
         const headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' });
@@ -92,6 +93,7 @@ export class AuthService {
 
     logout(): void {
         this.removeToken();
+        this.generixService.generixLogout(localStorage.getItem('genUserId'));
     }
 
     isAuthenticated(): Observable<boolean> {

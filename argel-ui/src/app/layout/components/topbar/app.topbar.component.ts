@@ -35,7 +35,6 @@ export class AppTopBarComponent {
 
     onLogout() {
         this.authService.logout();
-        this.authService.generixLogout(localStorage.getItem('genUserId'));
         this.toggleDropdown();
         this.router.navigate(['/auth/login']);
         localStorage.clear();
