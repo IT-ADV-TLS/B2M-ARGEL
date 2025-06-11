@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-    baseUrl: '/v1'
+    baseUrl: 'http://localhost:8181',
 };
