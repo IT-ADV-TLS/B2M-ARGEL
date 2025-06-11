@@ -56,7 +56,8 @@ import {NgxSpinnerService} from "ngx-spinner";
         NgForOf
     ],
   templateUrl: './commande-detail.component.html',
-  styleUrl: './commande-detail.component.scss'
+  styleUrl: './commande-detail.component.scss',
+    providers: [MessageService]
 })
 export class CommandeDetailComponent implements OnInit {
     commande: Commande = {};
@@ -81,9 +82,9 @@ export class CommandeDetailComponent implements OnInit {
             this.modifAgent = this.router.getCurrentNavigation()?.extras.queryParams['role'] === 'AGENT' ? true : false;
         }
 
-        if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['valorisation']!==undefined) {
-            this.valorisationGen = this.router.getCurrentNavigation()?.extras.queryParams['valorisation']
-        }
+        // if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['valorisation']!==undefined) {
+        //     this.valorisationGen = this.router.getCurrentNavigation()?.extras.queryParams['valorisation']
+        // }
     }
 
     ngOnInit(): void {

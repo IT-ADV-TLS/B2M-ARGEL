@@ -604,51 +604,51 @@ export class DashboardComponent implements OnInit {
                     this.commande.ligneCommandes.push(this.ligneCommande);
                     this.ligneCommande = {};
                 }
-                if(this.commande.etat === 'Annulé Qualité' && this.commande.contextId !== ''){
-                    const body = {
-                        idPoc: 'WEB02',
-                        idPou: 'WEB02',
-                        systemDate: new Date(),
-                        resultContextId: this.commande.contextId,
-                        basketStatus: '0',
-                        codeUser: localStorage.getItem('genUserId')
-                    }
-                    this.generixService.CancelMarketingAnimation(body).subscribe({
-                        next: (data: any) => {
-                            if(data){
-                                this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
-                                    this.messageService.add({
-                                        severity: 'success',
-                                        summary: 'Succès',
-                                        detail: 'Commande mise à jour avec succès'
-                                    });
-                                    this.productDialog = false;
-                                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
-                                }, () => {
-                                    this.messageService.add({
-                                        severity: 'error',
-                                        summary: 'Erreur',
-                                        detail: 'Erreur lors de la mise à jour de la commande'
-                                    });
-                                });
-                            }else{
-                                this.messageService.add({
-                                    severity: 'error',
-                                    summary: 'Erreur',
-                                    detail: 'Erreur lors de l\'annulation de la valorisation'
-                                });
-                            }
-                        },
-                        error: (err: HttpErrorResponse) => {
-                            this.spinner.hide('2');
-                            this.messageService.add({
-                                severity: 'warn',
-                                summary: 'Attention',
-                                detail: err.error.JsonFaults[0].DetailFault.Message
-                            });
-                        }
-                    });
-                } else {
+                // if(this.commande.etat === 'Annulé Qualité' && this.commande.contextId !== ''){
+                //     const body = {
+                //         idPoc: 'WEB02',
+                //         idPou: 'WEB02',
+                //         systemDate: new Date(),
+                //         resultContextId: this.commande.contextId,
+                //         basketStatus: '0',
+                //         codeUser: localStorage.getItem('genUserId')
+                //     }
+                //     this.generixService.CancelMarketingAnimation(body).subscribe({
+                //         next: (data: any) => {
+                //             if(data){
+                //                 this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
+                //                     this.messageService.add({
+                //                         severity: 'success',
+                //                         summary: 'Succès',
+                //                         detail: 'Commande mise à jour avec succès'
+                //                     });
+                //                     this.productDialog = false;
+                //                     this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
+                //                 }, () => {
+                //                     this.messageService.add({
+                //                         severity: 'error',
+                //                         summary: 'Erreur',
+                //                         detail: 'Erreur lors de la mise à jour de la commande'
+                //                     });
+                //                 });
+                //             }else{
+                //                 this.messageService.add({
+                //                     severity: 'error',
+                //                     summary: 'Erreur',
+                //                     detail: 'Erreur lors de l\'annulation de la valorisation'
+                //                 });
+                //             }
+                //         },
+                //         error: (err: HttpErrorResponse) => {
+                //             this.spinner.hide('2');
+                //             this.messageService.add({
+                //                 severity: 'warn',
+                //                 summary: 'Attention',
+                //                 detail: err.error.JsonFaults[0].DetailFault.Message
+                //             });
+                //         }
+                //     });
+                // } else {
                     this.commandeService.saveCommande(this.commande).subscribe((data: any) => {
                         this.messageService.add({
                             severity: 'success',
@@ -656,9 +656,7 @@ export class DashboardComponent implements OnInit {
                             detail: 'Commande mise à jour avec succès'
                         });
                         this.productDialog = false;
-                        this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
-                            queryParams: {valorisation: this.valorisationGenerix}
-                        });
+                        this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
                     }, () => {
                         this.messageService.add({
                             severity: 'error',
@@ -666,7 +664,7 @@ export class DashboardComponent implements OnInit {
                             detail: 'Erreur lors de la mise à jour de la commande'
                         });
                     });
-                }
+                // }
             } else {
                 this.commande.dateCde = this.dateOuverture
                 this.commande.ligneCommandes = [];
@@ -692,8 +690,7 @@ export class DashboardComponent implements OnInit {
                     });
                     this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
                         queryParams: {
-                            role: this.userRole,
-                            valorisation: this.valorisationGenerix}
+                            role: this.userRole}
                     });
                 });
             }

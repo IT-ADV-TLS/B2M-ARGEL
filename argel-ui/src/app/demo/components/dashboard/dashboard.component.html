@@ -528,20 +528,20 @@
                     </td>
                 </tr>
             </ng-template>
-            <ng-template pTemplate="summary" *ngIf="this.commande.etat !== 'Annulé Qualité'">
-                <div style="display: flex; justify-content: flex-end; background: none;">
-                    <button *ngIf="selectedProducts.length > 0" pButton pRipple label="Valoriser" class="p-button-danger p-button-outlined mr-2" (click)="ValirosationEphemereGenerix()"></button>
-                </div>
-            </ng-template>
+<!--            <ng-template pTemplate="summary" *ngIf="this.commande.etat !== 'Annulé Qualité'">-->
+<!--                <div style="display: flex; justify-content: flex-end; background: none;">-->
+<!--                    <button *ngIf="selectedProducts.length > 0" pButton pRipple label="Valoriser" class="p-button-danger p-button-outlined mr-2" (click)="ValirosationEphemereGenerix()"></button>-->
+<!--                </div>-->
+<!--            </ng-template>-->
         </p-table>
         <p-divider type="solid" *ngIf="coupons.length>0">
             <b>Coupons à émettre</b>
         </p-divider>
 
-        <div pRipple *ngFor="let coupon of coupons" class="p-ripple p-1" style="border: 1px solid #f75965; color: #f75965; border-radius: 5px">
-            <strong>{{coupon.IdMoLink}}: </strong>
-            <span>{{coupon.ListNameCoupon[0].NameIntl}} entre {{coupon.BeginDateCoupon | date: 'dd-MM-yyyy' : '+0100'}} et {{coupon.EndDateCoupon | date: 'dd-MM-yyyy' : '+0100'}}</span>
-        </div>
+<!--        <div pRipple *ngFor="let coupon of coupons" class="p-ripple p-1" style="border: 1px solid #f75965; color: #f75965; border-radius: 5px">-->
+<!--            <strong>{{coupon.IdMoLink}}: </strong>-->
+<!--            <span>{{coupon.ListNameCoupon[0].NameIntl}} entre {{coupon.BeginDateCoupon | date: 'dd-MM-yyyy' : '+0100'}} et {{coupon.EndDateCoupon | date: 'dd-MM-yyyy' : '+0100'}}</span>-->
+<!--        </div>-->
 
         <p-panel class="col-12" header="Liste des produits" [toggleable]="true" *ngIf="productList"
                  expandIcon="pi pi-angle-up" collapseIcon="pi pi-angle-down">
@@ -611,7 +611,7 @@
             </ng-template>
             <ng-template pTemplate="right">
                     <button pButton pRipple label="Annuler" class="p-button-secondary p-button-outlined mr-2" (click)="refreshPage()"></button>
-                    <button *ngIf="selectedProducts.length>0" [disabled]="valorisationGenerix === undefined && this.commande.etat === 'Commande'" pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
+                    <button *ngIf="selectedProducts.length>0" pButton pRipple label="Valider" class="p-button-danger p-button-outlined mr-2" (click)="saveCommande()"></button>
             </ng-template>
         </p-toolbar>
     </div>
