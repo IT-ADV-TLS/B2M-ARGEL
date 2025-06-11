@@ -24,6 +24,10 @@ services:
 #      context: .
 #      dockerfile: Dockerfile
     container_name: argel-app
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://host.docker.internal:1433;encrypt=true;trustServerCertificate=true;databaseName=argel
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=50185440Med*
     ports:
       - "8181:8181"
     networks:
