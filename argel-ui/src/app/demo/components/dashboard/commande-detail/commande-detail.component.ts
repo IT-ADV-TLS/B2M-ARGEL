@@ -25,6 +25,8 @@ import {ProductService} from "../../../service/product.service";
 import {CommandeService} from "../../../service/commande.service";
 import {HttpErrorResponse} from "@angular/common/http";
 import {GenerixService} from "../../../service/generix.service";
+import {MessageService} from "primeng/api";
+import {NgxSpinnerService} from "ngx-spinner";
 
 
 @Component({
@@ -70,7 +72,9 @@ export class CommandeDetailComponent implements OnInit {
         private commandeService: CommandeService,
         private authService: AuthService,
         private productService: ProductService,
-        private generixService: GenerixService
+        private generixService: GenerixService,
+        private messageService: MessageService,
+        private spinner: NgxSpinnerService
     ) {
 
         if (this.router.getCurrentNavigation()?.extras.queryParams !== undefined && this.router.getCurrentNavigation()?.extras.queryParams['role']!==undefined) {
@@ -173,24 +177,23 @@ export class CommandeDetailComponent implements OnInit {
                                 }
                             },
                             error: (err: HttpErrorResponse) => {
-                                console.error('Error managing animation:', err);
-                                if (err.status === 404) {
-                                    console.error('Animation not found');
-                                } else {
-                                    console.error('Unexpected error:', err);
-                                }
+                                this.spinner.hide('2');
+                                this.messageService.add({
+                                    severity: 'warn',
+                                    summary: 'Attention',
+                                    detail: err.error.JsonFaults[0].DetailFault.Message
+                                });
                             }
                         });
                     },
                     error: (err: HttpErrorResponse) => {
-                        console.error('Error cancelling animation:', err);
-                        if (err.status === 404) {
-                            console.error('Animation not found');
-                        } else {
-                            console.error('Unexpected error:', err);
-
-                }
-            }
+                        this.spinner.hide('2');
+                        this.messageService.add({
+                            severity: 'warn',
+                            summary: 'Attention',
+                            detail: err.error.JsonFaults[0].DetailFault.Message
+                        });
+                    }
         });
             } else {
                 this.valorisationGen.idPoc = 'WEB02';
@@ -221,12 +224,12 @@ export class CommandeDetailComponent implements OnInit {
                         }
                     },
                     error: (err: HttpErrorResponse) => {
-                        console.error('Error managing animation:', err);
-                        if (err.status === 404) {
-                            console.error('Animation not found');
-                        } else {
-                            console.error('Unexpected error:', err);
-                        }
+                        this.spinner.hide('2');
+                        this.messageService.add({
+                            severity: 'warn',
+                            summary: 'Attention',
+                            detail: err.error.JsonFaults[0].DetailFault.Message
+                        });
                     }
                 });
             }

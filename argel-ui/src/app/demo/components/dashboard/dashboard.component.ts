@@ -644,7 +644,7 @@ export class DashboardComponent implements OnInit {
                             this.messageService.add({
                                 severity: 'warn',
                                 summary: 'Attention',
-                                detail: 'la connexion a été actualisée, veuillez réessayer'
+                                detail: err.error.JsonFaults[0].DetailFault.Message
                             });
                         }
                     });
@@ -765,6 +765,7 @@ export class DashboardComponent implements OnInit {
         }
         this.generixService.GetSalesBoosterMarketingAnimationByClient(body).subscribe({
             next: (data: any) => {
+                console.log(data)
                 if (data.GetSalesBoosterMarketingAnimation502Result.InfosAnimCustomer.ListInfosAnim.length === 0) {
                     this.messageService.add({severity: 'error', summary: 'Erreur', detail: 'Aucune animation trouvée'});
                     this.spinner.hide('2');
@@ -781,7 +782,7 @@ export class DashboardComponent implements OnInit {
                 this.messageService.add({
                     severity: 'warn',
                     summary: 'Attention',
-                    detail: 'la connexion a été actualisée, veuillez réessayer'
+                    detail: err.error.JsonFaults[0].DetailFault.Message
                 });
             }
         });
@@ -872,7 +873,7 @@ export class DashboardComponent implements OnInit {
                 this.messageService.add({
                     severity: 'warn',
                     summary: 'Attention',
-                    detail: 'la connexion a été actualisée, veuillez réessayer'
+                    detail: err.error.JsonFaults[0].DetailFault.Message
                 });
             }
         });
