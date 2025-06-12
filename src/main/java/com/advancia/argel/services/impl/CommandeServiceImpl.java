@@ -1,6 +1,7 @@
 package com.advancia.argel.services.impl;
 
 import com.advancia.argel.entities.Commande;
+import com.advancia.argel.entities.LigneCommande;
 import com.advancia.argel.repositories.CommandeRepository;
 import com.advancia.argel.repositories.LigneCommandeRepository;
 import com.advancia.argel.services.CommandeService;
@@ -21,9 +22,22 @@ public class CommandeServiceImpl implements CommandeService {
     @Override
     public Commande saveCommande(Commande commande) {
 //        check Lignes Commandes
-        ligneCommandeRepository.findAllByEasycode(commande).forEach(ligneCommande -> ligneCommandeRepository.delete(ligneCommande));
-        for(int i = 0; i < commande.getLigneCommandes().size(); i++) {
-            commande.getLigneCommandes().get(i).setEasycode(commande);
+        if(commande.getEasycode()!= null) {
+            ligneCommandeRepository.findAllByCommande(commande).forEach(ligneCommande -> ligneCommandeRepository.delete(ligneCommande));
+            for (int i = 0; i < commande.getLigneCommandes().size(); i++) {
+                commande.getLigneCommandes().get(i).setCommande(commande);
+            }
+        } else {
+            List<LigneCommande> ligneCommandes = commande.getLigneCommandes();
+            commande.setLigneCommandes(null);
+            commande = argelRe.save(commande);
+            if (ligneCommandes != null) {
+                for (LigneCommande ligneCommande : ligneCommandes) {
+                    ligneCommande.setCommande(commande);
+                    ligneCommandeRepository.save(ligneCommande);
+                };
+                commande.setLigneCommandes(ligneCommandes);
+            }
         }
         return argelRe.save(commande);
     }
