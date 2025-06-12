@@ -92,7 +92,7 @@ export class CommandeDetailComponent implements OnInit {
         const easycode = this.route.snapshot.paramMap.get('easycode');
 
         if (easycode) {
-            this.commandeService.getCommandeByEasycode(+easycode).subscribe({
+            this.commandeService.getCommandeByEasycode(easycode).subscribe({
                 next: (data: Commande) => {
                     this.commande = data;
                     this.loadProducts();

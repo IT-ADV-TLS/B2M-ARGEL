@@ -95,7 +95,7 @@ export class DashboardComponent implements OnInit {
             this.generixService.generixLogin();
         }
         if (easycode) {
-            this.commandeService.getCommandeByEasycode(+easycode).subscribe({
+            this.commandeService.getCommandeByEasycode(easycode).subscribe({
                 next: (data: Commande) => {
                     this.commande = data;
                     this.isEditing = true;
@@ -116,7 +116,7 @@ export class DashboardComponent implements OnInit {
             setInterval(() => {
                 this.dateOuverture = new Date();
             }, 1);
-            this.generateEasyCode();
+            // this.generateEasyCode();
             this.commande.mtCde = 0;
             this.commande.etat = 'Commande';
             this.commande.cp = 'Service CLT ARGEL';
@@ -688,10 +688,7 @@ export class DashboardComponent implements OnInit {
                         summary: 'Succès',
                         detail: 'Commande enregistrée avec succès'
                     });
-                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode], {
-                        queryParams: {
-                            role: this.userRole}
-                    });
+                    this.router.navigate(['/dashboard/commande-detail', this.commande.easycode]);
                 });
             }
         }

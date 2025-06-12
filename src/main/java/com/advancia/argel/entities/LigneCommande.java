@@ -18,9 +18,9 @@ public class LigneCommande {
     @Column(name = "ID", nullable = false)
     private Long id;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "Easycode")
-    private Commande easycode;
+    private Commande commande;
 
     @Column(name = "Ref", nullable = false, length = 10)
     private String ref;
@@ -51,4 +51,7 @@ public class LigneCommande {
 
     @Column(name = "Remise")
     private double discount;
+
+    @Column(name = "Easycode_old")
+    private Integer easycodeOld;
 }

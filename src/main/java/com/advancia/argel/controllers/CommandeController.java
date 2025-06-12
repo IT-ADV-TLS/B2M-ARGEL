@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RestController
@@ -63,7 +64,7 @@ public class CommandeController {
 
 
     @GetMapping("/by-easycode/{easycode}")
-    public CommandeDto getCommandeByEasycode(@PathVariable Integer easycode) {
+    public CommandeDto getCommandeByEasycode(@PathVariable UUID easycode) {
         Optional<Commande> commande = commandeRepository.findById(easycode);
         return modelMapper.map(commande, CommandeDto.class);
     }

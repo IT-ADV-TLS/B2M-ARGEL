@@ -2,7 +2,7 @@ import {Product} from "./product";
 import {LigneCommande} from "./ligneCommande";
 
 export interface Commande {
-    easycode?: number;
+    easycode?: string;
     codeCliargel?: string;
     civilite?: string;
     nom?: string;

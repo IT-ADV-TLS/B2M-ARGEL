@@ -4,11 +4,12 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Data
 public class CommandeDto {
 
-    private Integer easycode;
+    private UUID easycode;
     private String civilite;
     private String nom;
     private String prenom;
@@ -40,5 +41,5 @@ public class CommandeDto {
     private String Email;
     private String codeIris;
     private String contextId;
-
+    private Integer easycodeOld;
 }

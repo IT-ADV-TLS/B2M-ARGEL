@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Data
 @Entity
@@ -12,7 +13,8 @@ public class Commande {
 
     @Id
     @Column(name = "easycode", nullable = false)
-    private Integer easycode;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID easycode;
 
     @Column(name = "Civilite", length = 8)
     private String civilite;
@@ -95,7 +97,7 @@ public class Commande {
     @Column(name = "Fichier", length = 20)
     private String fichier;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "easycode", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LigneCommande> ligneCommandes;
 
     @Column(name = "Email", length = 50)
@@ -106,4 +108,7 @@ public class Commande {
 
     @Column(name = "context_id")
     private String contextId;
+
+    @Column(name = "easycode_old")
+    private Integer easycodeOld;
 }
