@@ -1,5 +1,5 @@
 # Use a lightweight base image
-FROM node:20.5.0-alpine AS build-stage
+FROM node:20.19-alpine AS build-stage
 
 # Set environment variable to minimize logging
 ENV NODE_ENV=production
