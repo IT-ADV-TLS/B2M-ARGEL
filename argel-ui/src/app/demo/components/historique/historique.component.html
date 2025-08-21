@@ -1,0 +1,169 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <h5 style="font-size: 24px; font-weight: bold;">
+                Liste des commandes
+            </h5>
+            <p-table #dt1 [value]="commandes" [paginator]="true" [rows]="10"
+                     [globalFilterFields]="['easycode', 'nom', 'prenom', 'agent']"
+                     [rowHover]="true" styleClass="p-datatable-gridlines"
+                     responsiveLayout="scroll">
+                <ng-template pTemplate="caption">
+                    <div class="flex justify-content-between flex-column sm:flex-row">
+                        <div class="flex">
+                            <button
+                                pButton
+                                label="Nouvelle commande"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                icon="pi pi-plus"
+                                (click)="nouvelleCommande()">
+                            </button>
+                            <span class="p-input-icon-left mb-2">
+                <i class="pi pi-search"></i>
+                <input
+                    pInputText
+                    type="text"
+                    #filter
+                    (input)="dt1.filterGlobal($event.target.value, 'contains')"
+                    placeholder="Recherche"
+                    class="w-full" />
+            </span>
+                            <button
+                                pButton
+                                pRipple
+                                label="Rechercher Par Date"
+                                icon="pi pi-search"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                (click)="openNew()">
+                            </button>
+                            <button
+                                pButton
+                                label="Exporter"
+                                class="p-button-danger p-button-outlined mb-2 mr-2"
+                                icon="pi pi-file-export"
+                                (click)="exporterTable()">
+                            </button>
+                        </div>
+                        <p-dialog
+                            [(visible)]="productDialog"
+                            [style]="{width: '600px',height: 'auto'}"
+                            header="Recherche Par Date"
+                            [modal]="true"
+                            class="p-fluid">
+
+                            <ng-template pTemplate="content">
+                                <p-divider type="solid">
+                                    <b>Recherche par date de commande</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDate"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDate()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+
+                                </div>
+                                <p-divider type="solid">
+                                    <b>Recherche par date d'appel</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDateAppel"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDateAppel()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+                                </div>
+                                <p-divider type="solid">
+                                    <b>Recherche par date de Livraison</b>
+                                </p-divider>
+                                <div class="grid formgrid">
+                                    <div class="col-9">
+                                        <p-calendar
+                                            class="mb-2"
+                                            [(ngModel)]="selectedDateLivraison"
+                                            [showIcon]="true"
+                                            dateFormat="yy-mm-dd"
+                                            placeholder="Sélectionnez une date"
+                                            (onSelect)="rechercherParDateLivraison()"
+                                            appendTo="body">
+                                        </p-calendar>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dialog>
+                    </div>
+                </ng-template>
+
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="easycode">Numéro<p-sortIcon field="easycode"></p-sortIcon></th>
+                        <th>Code client</th>
+                        <th>Civilité</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th pSortableColumn="dateCde">Date commande<p-sortIcon field="dateCde"></p-sortIcon></th>
+                        <th>Date appel</th>
+                        <th>Montant</th>
+                        <th>Etat</th>
+                        <th>Agent</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-commande>
+                    <tr  (click)="onRowClick(commande)">
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.easycode}}">{{commande.easycode}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.codeCliargel}}">{{commande.codeCliargel}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.civilite}}">{{commande.civilite}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.nom}}">{{commande.nom}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.prenom}}">{{commande.prenom}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.dateCde}}">{{commande.dateCde | date: 'dd-MM-yyyy HH:mm:ss'}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.dateAppel}}">{{commande.dateAppel | date: 'dd-MM-yyyy'}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.mtCde}}">{{commande.mtCde | currency:'EUR'}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.etat}}">{{commande.etat}}</span>
+                        </td>
+                        <td style="min-width: 50px;">
+                            <span class="customer-badge status-{{commande.agent}}">{{commande.agent}}</span>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="9">Pas de commande enregistrée</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+<p-toast></p-toast>

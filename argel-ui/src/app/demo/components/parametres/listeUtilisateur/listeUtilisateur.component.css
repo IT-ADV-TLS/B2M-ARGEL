@@ -1,0 +1,14 @@
+::ng-deep .p-datatable-thead > tr > th {
+    text-align: center;
+}
+
+::ng-deep .p-datatable-tbody > tr > td {
+    text-align: center;
+}
+
+::ng-deep .p-datatable-tbody > tr > td > button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 2px;
+}

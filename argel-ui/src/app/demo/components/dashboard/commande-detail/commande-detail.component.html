@@ -1,0 +1,207 @@
+<p-toolbar style="width: 100%;" class="mb-4">
+    <div class="flex justify-content-between align-items-center w-full">
+        <h2 class="m-0">Détails de la commande</h2>
+        <div>
+            <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2"
+                    (click)="modifier()"
+                    *ngIf="userRole === 'ADMIN' || modifAgent">
+            </button>
+            <button pButton pRipple label="Fermer" class="p-button-danger p-button-outlined" (click)="nouvelleCommande()"></button>
+        </div>
+    </div>
+</p-toolbar>
+
+<div class="mt-4">
+    <p-card>
+        <p-divider type="solid">
+            <b class="card-title">Données Client</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Easycode : {{commande.easycode}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Code Client : {{commande.codeCliargel}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Civilité : {{commande.civilite}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Nom : {{commande.nom}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Prénom : {{commande.prenom}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Adresse mail : {{commande.email}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                N° téléphone : {{commande.telephone}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Adresse : {{commande.adresse}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Détail Adresse : {{commande.detailAdr}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Ville : {{commande.ville}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Code postal : {{commande.pcode}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Code Iris : {{commande.codeIris}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Commentaire : {{commande.commentaire}}
+            </span>
+            </div>
+        </div>
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card class="mb-4">
+        <p-divider type="solid">
+            <b class="card-title">Données de la commande</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Date de la commande : {{commande.dateCde | date: 'dd/MM/yyyy'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Montant de la commande : {{commande.mtCde | currency:'EUR'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Commentaire BL : {{commande.commentaireBl}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Règlement : {{commande.reglement}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Etat : {{commande.etat}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span *ngIf="userRole === 'ADMIN'" class="p-float-label">
+                Motif : {{commande.motif}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span *ngIf="userRole === 'ADMIN'" class="p-float-label">
+                Commentaire Qualité : {{commande.commentaireQual}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Agent : {{commande.agent}}
+            </span>
+            </div>
+        </div>
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card class="mb-4">
+        <p-divider type="solid">
+            <b class="card-title">Données de la Livraison</b>
+        </p-divider>
+        <div class="grid p-fluid mt-3">
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Date de l'appel : {{commande.dateAppel | date: 'dd/MM/yyyy'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Secteur de la commande : {{commande.secteur}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Date de livraison : {{commande.ligneCommandes[0].dateLivraison | date: 'dd/MM/yyyy'}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Tournée : {{commande.tournee}}
+            </span>
+            </div>
+            <div class="field col-12 md:col-4">
+            <span class="p-float-label">
+                Contrainte horaire : {{commande.contrainteH}}
+            </span>
+            </div>
+        </div>
+    </p-card>
+</div>
+<div class="mt-4">
+    <p-card>
+        <p-divider type="solid">
+            <b class="card-title">Produits commandés</b>
+        </p-divider>
+        <p-table #dt [value]="commande.ligneCommandes" responsiveLayout="scroll" [rows]="10" [globalFilterFields]="['libelle','categorie']" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="commande.mtCde>0" currentPageReportTemplate="Prix Total : {{commande.mtCde | currency:'EUR'}}" [rowHover]="true" dataKey="ref">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Référence</th>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Remise</th>
+                    <th>Quantité</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-ligne>
+                <tr>
+                    <td>{{ligne.ref}}</td>
+                    <td>{{ligne.libelle}}</td>
+                    <td>{{ligne.prixU | currency:'EUR'}}</td>
+                    <td>{{ligne.discount}}</td>
+                    <td>{{ligne.quantite}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+</div>
+<p-toolbar styleClass="mb-4 mt-4">
+    <ng-template pTemplate="left">
+        <div class="my-2">
+        </div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <button pButton pRipple label="Modifier" class="p-button-secondary p-button-outlined mr-2" (click)="modifier()" *ngIf="userRole === 'ADMIN' || modifAgent"></button>
+        <button pButton pRipple label="Fermer" class="p-button-danger p-button-outlined mr-2" (click)="nouvelleCommande()"></button>
+    </ng-template>
+</p-toolbar>

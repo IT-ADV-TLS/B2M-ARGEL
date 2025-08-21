@@ -1,0 +1,149 @@
+    <div class="grid">
+        <div class="col-12"  >
+            <div class="card">
+                <h5 style="font-size: 1.5rem; font-weight: bold;" *ngIf="userRole === 'ADMIN'">Rechercher un utilisateur</h5>
+                <div class="flex align-items-center mb-1">
+                    <p-autoComplete
+                        *ngIf="userRole === 'ADMIN'"
+                        [(ngModel)]="selectedUser"
+                        [suggestions]="filteredUsers"
+                        (completeMethod)="filterUsers($event)"
+                        (onSelect)="onUserSelect($event)"
+                        field="username"
+                        [dropdown]="true"
+                        placeholder="Saisir le nom d'utilisateur">
+                    </p-autoComplete>
+
+                    <div class="p-col-12 p-md-4" *ngIf="userInAdmin === true">
+                        <button pButton
+                                type="button"
+                                label="Désélectionner l'utilisateur"
+                                class="p-button-danger mt-3"
+                                (click)="onUserUnselect()">
+                        </button>
+                    </div>
+                    <span class="flex-auto"></span>
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem;">
+                        <p-dropdown
+                            *ngIf="userRole === 'ADMIN'"
+                            [options]="dateTypes"
+                            [(ngModel)]="selectedDateType"
+                            (onChange)="updateChartData()"
+                            placeholder="Select Date Type"
+                        >
+                        </p-dropdown>
+                        <label for="startDate" style="margin-right: 0.5rem;">De</label>
+                        <p-calendar [(ngModel)]="startDate" (ngModelChange)="filterCommandesByDate()"
+                                    dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
+                        </p-calendar>
+
+                        <label for="endDate" style="margin-left: 1rem; margin-right: 0.5rem;">Jusqu'à</label>
+                        <p-calendar [(ngModel)]="endDate" (ngModelChange)="filterCommandesByDate()"
+                                    dateFormat="yy-mm-dd" placeholder="Sélectionner une date" style="width: 200px;">
+                        </p-calendar>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ totalCommandes }}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-content-center align-items-center mb-1">
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                            Nombre total de commandes
+                        </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ panierMoyen | currency:'EUR' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-content-center align-items-center mb-1">
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                        Panier moyen
+                        </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px'}">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ commandesEtatCommande }} commandes
+                        </div>
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                            Etat "Commande"
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ commandesEtatHorsContraintes }} commandes
+                        </div>
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                            Etat "Hors_contraintes"
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ commandesEtatAnnuleQualite }} commandes
+                        </div>
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                            Etat "Annulé Qualité"
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 lg:col-6 xl:col-3" *ngIf="userRole==='ADMIN'">
+            <div class="card mb-0" [ngStyle]="{ 'background-color': 'rgb(255,255,255)', 'height': '125px' }">
+                <div class="flex justify-content-center align-items-center mb-1">
+                    <div>
+                        <div class="text-1500 font-medium text-xl" style="background: linear-gradient(to right, #C6093B 30%, #5a5a5a 100%); -webkit-background-clip: text; color: transparent; font-weight: bold;">
+                            {{ commandesEtatHors_contraintes_NOK }} commandes
+                        </div>
+                        <span class="block text-500 font-small mb-1" style="background: linear-gradient(to right, #7e0202, #473d3d); -webkit-background-clip: text; color: transparent;">
+                            Etat "NOK"
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" *ngIf="endDate && startDate">
+            <div class="card">
+                <h5 *ngIf="userRole === 'AGENT'" style="font-size: 1.5rem; font-weight: bold;">Commandes de {{username}}</h5>
+                <h5 *ngIf="userRole === 'ADMIN'" style="font-size: 1.5rem; font-weight: bold;">Toutes les commandes</h5>
+                <p-chart type="line" [data]="chartData" [options]="chartOptions"></p-chart>
+            </div>
+            <div class="card" *ngIf="userRole === 'ADMIN'">
+                <h5 style="font-size: 1.5rem; font-weight: bold;">Performance des agents</h5>
+                <p-chart type="bar" [data]="histoData" [options]="options"></p-chart>
+            </div>
+        </div>
+    </div>
+
